@@ -2,32 +2,25 @@ from audio_recorder import record_audio
 from stt_whisper import WhisperSTT
 from tts_coqui import CoquiTTS
 
-AUDIO_FILE = "temp_audio.wav"
-
-# Initialize agents
-stt = WhisperSTT(model_name="base")
+# Init
+stt = WhisperSTT()
 tts = CoquiTTS()
 
-print("\n🤖 Mocking Agent Ready! (Say something... or say 'exit' to quit.)")
+print("\n🤖 Mocking Agent Ready! (say 'exit' to quit)\n")
 
 while True:
-    # Record input
-    record_audio(filename=AUDIO_FILE, duration=4)
-    text = stt.transcribe(AUDIO_FILE)
+    audio_data = record_audio(duration=4)
+    text = stt.transcribe(audio_data)
 
     if not text:
         print("🤔 Didn't catch that.")
         continue
 
     print(f"👂 You said: {text}")
-
-    # Exit condition
-    if "exit" in text.lower() or "quit" in text.lower():
-        print("👋 Exiting. Bye!")
-        tts.speak("Alright, I'm done. Goodbye!")
+    if "stop" in text.lower():
+        tts.speak("Fine. Be that way.")
         break
 
-    # Mocking response
     response = f"{text}, huh? That's what you're going with?"
     print(f"🗣️ Responding: {response}")
     tts.speak(response)

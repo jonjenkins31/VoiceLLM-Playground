@@ -1,9 +1,8 @@
 import sounddevice as sd
-from scipy.io.wavfile import write
+import numpy as np
 
-def record_audio(filename="temp_audio.wav", duration=4, samplerate=16000):
-    print("🎤 Recording...")
-    audio = sd.rec(int(duration * samplerate), samplerate=samplerate, channels=1, dtype='int16')
+def record_audio(duration=4, sample_rate=16000):
+    print("🎙️ Listening...")
+    audio = sd.rec(int(duration * sample_rate), samplerate=sample_rate, channels=1, dtype='float32')
     sd.wait()
-    write(filename, samplerate, audio)
-    print("🎧 Recording saved.")
+    return audio.flatten()
