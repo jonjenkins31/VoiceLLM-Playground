@@ -1,41 +1,55 @@
-Here’s a note file with all the key steps to activate your virtual environment and run main.py:
+MockingAgent Setup Instructions (Working Version)
 
-⸻
+1. Environment Setup (Python 3.10, VSCode)
+------------------------------------------
+- Open the MockingAgent folder in VSCode.
+- Use the interpreter selector in the bottom left to create a new virtual environment:
+  • Choose "venv"
+  • Select Python 3.10.x (installed via pyenv or Homebrew)
 
-🧠 How to Run main.py in the Virtual Environment
-
-✅ 1. Activate the Virtual Environment
-
-From inside your project folder (where .venv is located), run:
-
-source .venv/bin/activate
-
-You should now see your terminal prompt change to show (.venv) — this means you’re inside the environment.
-
-⸻
-
-✅ 2. Run Your Python File
-
-Once activated, run your main script:
-
-python main.py
-
-If your file is in a different directory, use the full path:
-
-python /full/path/to/your/project/main.py
+- Make sure the ".venv" folder is created.
+- Activate it:
+    source .venv/bin/activate
 
 
+2. Install Dependencies
+------------------------
+While the environment is active, run:
 
-⸻
+    pip install -r requirements.txt
 
-📌 Helpful Tips
-	•	You only need to activate the virtual environment once per terminal session.
-	•	To exit the environment, type:
+Your requirements.txt should include:
+    sounddevice
+    scipy
+    TTS
+    git+https://github.com/openai/whisper.git
 
-deactivate
 
-	•	Make sure all your packages are installed inside the virtual environment (e.g. pip install after activation).
+3. Running the Agent
+---------------------
+Run the main script using:
 
-⸻
+    python main.py
 
-Would you like me to save this as a .txt file for you?
+The agent will begin listening and mocking what you say every few seconds.
+
+Say something like:
+    "I like turtles"
+
+And the agent will respond:
+    "I like turtles, huh? That’s what you're going with?"
+
+
+4. Exiting the Agent
+---------------------
+Just say "stop" or "quit" out loud. The agent will detect it and shut down automatically.
+
+
+5. How It Works
+----------------
+- Uses OpenAI Whisper for Speech-to-Text (STT) via the Python API (not whisper.cpp).
+- Uses Coqui TTS VITS model for Text-to-Speech (TTS).
+- Audio recording and playback happen entirely in memory using sounddevice.
+- No .wav files are created or stored, improving speed and cleanliness.
+
+This is your real-time mocking AI voice loop. Enjoy!
