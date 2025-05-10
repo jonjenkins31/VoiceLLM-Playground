@@ -1,0 +1,41 @@
+Here’s a note file with all the key steps to activate your virtual environment and run main.py:
+
+⸻
+
+🧠 How to Run main.py in the Virtual Environment
+
+✅ 1. Activate the Virtual Environment
+
+From inside your project folder (where .venv is located), run:
+
+source .venv/bin/activate
+
+You should now see your terminal prompt change to show (.venv) — this means you’re inside the environment.
+
+⸻
+
+✅ 2. Run Your Python File
+
+Once activated, run your main script:
+
+python main.py
+
+If your file is in a different directory, use the full path:
+
+python /full/path/to/your/project/main.py
+
+
+
+⸻
+
+📌 Helpful Tips
+	•	You only need to activate the virtual environment once per terminal session.
+	•	To exit the environment, type:
+
+deactivate
+
+	•	Make sure all your packages are installed inside the virtual environment (e.g. pip install after activation).
+
+⸻
+
+Would you like me to save this as a .txt file for you?

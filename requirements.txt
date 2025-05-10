@@ -1,0 +1,4 @@
+sounddevice
+scipy
+TTS
+git+https://github.com/openai/whisper.git
