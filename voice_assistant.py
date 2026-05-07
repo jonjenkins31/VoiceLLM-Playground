@@ -63,15 +63,18 @@ VAD_AGGRESSIVENESS = 2
 
 PRE_ROLL_MS = 240             # capture speech onset
 POST_PADDING_MS = 250         # capture trailing word — fixes "what time is it" → "time is in"
-SILENCE_HANGOVER_MS = 1000    # tolerate natural pauses (was 800; 700 felt twitchy)
+SILENCE_HANGOVER_MS = 700     # match the working command listener
 MIN_SPEECH_MS = 400
-MAX_SPEECH_MS = 12000
+MAX_SPEECH_MS = 8000
 
 SYSTEM_PROMPT = (
     "You are a helpful voice assistant. Answer in 1–2 short sentences "
     "in plain conversational English. No markdown, no code blocks, no "
     "emojis, no lists. If you don't know, say so briefly."
 )
+
+# Cap rolling chat history so prompt size (and latency) stays bounded.
+MAX_HISTORY_TURNS = 8
 
 
 # ── short chime so the user knows we're listening ──────────────────────
@@ -252,6 +255,14 @@ def load_llm():
     return llm
 
 
+def trim_history(history: list[dict], max_turns: int = MAX_HISTORY_TURNS) -> list[dict]:
+    # history[0] is system; the rest is user/assistant pairs appended by think().
+    # Slicing from the tail in pairs keeps the boundary on a user message.
+    if len(history) <= 1 + max_turns * 2:
+        return history
+    return history[:1] + history[-max_turns * 2:]
+
+
 def think(llm, history: list[dict], user_text: str) -> str:
     history.append({"role": "user", "content": user_text})
     out = llm.create_chat_completion(
@@ -282,6 +293,13 @@ def load_tts():
     return pipe
 
 
+def drain_phrase_queue(q: queue.Queue) -> None:
+    """Discard phrases the VAD finalized while we were speaking — otherwise the
+    follow-up window would treat stale buffered speech as a fresh command."""
+    with q.mutex:
+        q.queue.clear()
+
+
 def play_audio_with_mic_paused(mic: MicStream, audio: np.ndarray, sr: int = 24000) -> None:
     """Play to speakers; mic capture is suppressed so we don't transcribe ourselves."""
     mic.paused = True
@@ -294,17 +312,47 @@ def play_audio_with_mic_paused(mic: MicStream, audio: np.ndarray, sr: int = 2400
         mic.paused = False
 
 
-def speak(pipe, mic: MicStream, text: str) -> None:
+def speak(pipe, mic: MicStream, text: str, sr: int = 24000) -> None:
+    """Stream Kokoro chunks: play chunk N while chunk N+1 is still generating.
+    Mic stays paused across the whole stream so we never re-capture our own voice.
+    """
     if not text:
         return
-    audio_chunks = [r.audio for r in pipe(text, voice=KOKORO_VOICE) if r.audio is not None]
-    if not audio_chunks:
-        return
-    audio = np.concatenate([np.asarray(c, dtype=np.float32) for c in audio_chunks])
-    play_audio_with_mic_paused(mic, audio, sr=24000)
+    mic.paused = True
+    started = False
+    try:
+        for r in pipe(text, voice=KOKORO_VOICE):
+            if r.audio is None:
+                continue
+            chunk = np.asarray(r.audio, dtype=np.float32)
+            if started:
+                sd.wait()  # block until previous chunk finishes
+            sd.play(chunk, samplerate=sr)
+            started = True
+        if started:
+            sd.wait()
+            time.sleep(0.12)              # let the speaker drain
+    finally:
+        mic.drain()
+        mic.paused = False
 
 
 # ── main loop ──────────────────────────────────────────────────────────
+def warm_stt(model, label: str) -> None:
+    """Prime pywhispercpp once so the first real phrase avoids setup latency."""
+    warm_audio = np.zeros(SAMPLE_RATE, dtype=np.float32)
+    print(f"[{label}] warming up...", flush=True)
+    t0 = time.perf_counter()
+    try:
+        list(model.transcribe(warm_audio, language="en"))
+    except Exception as exc:
+        # Some Whisper builds dislike pure silence. Startup should continue;
+        # the model is still loaded and ready for normal speech.
+        print(f"[{label}] warm-up skipped: {exc}", file=sys.stderr, flush=True)
+    else:
+        print(f"[{label}] primed ({time.perf_counter()-t0:.1f}s)", flush=True)
+
+
 def main() -> int:
     from pywhispercpp.model import Model as STTModel
 
@@ -315,24 +363,19 @@ def main() -> int:
         single_segment=True, no_context=True,
     )
     print(f"[stt-fast] ready ({time.perf_counter()-t0:.1f}s)", flush=True)
+    warm_stt(fast_stt, "stt-fast")
 
-    accurate_stt: STTModel | None = None  # lazy-loaded on first wake match
-
-    def get_accurate():
-        nonlocal accurate_stt
-        if accurate_stt is None:
-            print(f"[stt-accurate] loading {STT_ACCURATE} (one-time)...", flush=True)
-            t0 = time.perf_counter()
-            accurate_stt = STTModel(
-                STT_ACCURATE, print_realtime=False, print_progress=False,
-                single_segment=True, no_context=True,
-            )
-            print(f"[stt-accurate] ready ({time.perf_counter()-t0:.1f}s)", flush=True)
-        return accurate_stt
+    print(f"[stt-accurate] loading {STT_ACCURATE}...", flush=True)
+    t0 = time.perf_counter()
+    accurate_stt = STTModel(
+        STT_ACCURATE, print_realtime=False, print_progress=False,
+        single_segment=True, no_context=True,
+    )
+    print(f"[stt-accurate] ready ({time.perf_counter()-t0:.1f}s)", flush=True)
+    warm_stt(accurate_stt, "stt-accurate")
 
     def transcribe_accurate(audio: np.ndarray) -> str:
-        m = get_accurate()
-        segments = m.transcribe(audio, language="en")
+        segments = accurate_stt.transcribe(audio, language="en")
         return " ".join(s.text for s in segments).strip()
 
     llm = load_llm()
@@ -392,6 +435,7 @@ def main() -> int:
                     else:
                         # Wake-only utterance: chime, then wait for the command.
                         play_audio_with_mic_paused(mic, BEEP)
+                        drain_phrase_queue(phrase_queue)
                         try:
                             cmd_audio, cmd_fast = phrase_queue.get(timeout=6.0)
                         except queue.Empty:
@@ -407,13 +451,16 @@ def main() -> int:
                 print(f"[think]  {command!r}")
                 t0 = time.perf_counter()
                 reply = think(llm, history, command)
+                history = trim_history(history)
                 print(f"[reply]  {reply!r}  ({time.perf_counter()-t0:.2f}s)")
 
                 # Speak (mic paused inside)
                 speak(tts, mic, reply)
+                drain_phrase_queue(phrase_queue)
 
                 # Open follow-up window
                 play_audio_with_mic_paused(mic, DOUBLE_BEEP)
+                drain_phrase_queue(phrase_queue)
                 state = "FOLLOWUP"
                 followup_deadline = time.time() + FOLLOWUP_WINDOW_S
                 print(f"[follow-up open for {FOLLOWUP_WINDOW_S:.0f}s — keep talking]")
