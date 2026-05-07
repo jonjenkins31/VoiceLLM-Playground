@@ -1,0 +1,25 @@
+# Core speech-to-text demos
+pywhispercpp
+numpy
+sounddevice
+webrtcvad-wheels
+
+# Benchmarks and transcript quality checks
+jiwer
+
+# RealtimeSTT / OpenAI Whisper experiments
+RealtimeSTT
+SpeechRecognition
+openai-whisper
+torch
+PyAudio
+
+# GUI demos
+PySide6
+
+# Local assistant and Kokoro TTS demos
+requests
+scipy
+markdown
+beautifulsoup4
+kokoro

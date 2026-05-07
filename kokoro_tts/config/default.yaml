@@ -1,0 +1,43 @@
+plugin: jaeger.tts.kokoro
+instances:
+  - id: tts_kokoro
+    host: jetson
+    model: kokoro-v1
+    engine: kokoro
+    repo_id: hexgrad/Kokoro-82M
+    hf_cache_dir:
+    hf_local_files_only: false
+    voice: af_heart
+    lang_code: a
+    sample_rate: 24000
+    device: auto
+    normalize_text: true
+    chunk_size: 4096
+    playback_local: false
+    playback_tail_silence_ms: 300
+    poll_timeout_ms: 25
+    transport:
+      pipeline/tts/input:
+        kind: zmq_pull
+        endpoint: tcp://127.0.0.1:6101
+        bind: false
+      pipeline/tts/output:
+        kind: zmq_push
+        endpoint: tcp://127.0.0.1:6102
+        bind: false
+      event/tts/ready:
+        kind: zmq_pub
+        endpoint: tcp://127.0.0.1:6103
+        bind: false
+      event/tts/speaking:
+        kind: zmq_pub
+        endpoint: tcp://127.0.0.1:6104
+        bind: false
+      event/tts/done:
+        kind: zmq_pub
+        endpoint: tcp://127.0.0.1:6105
+        bind: false
+      sensor/audio/speaker_out:
+        kind: udp
+        host: 127.0.0.1
+        port: 6200

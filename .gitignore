@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Build / dist
+build/
+dist/
+*.so
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local model cache (kept on disk via LM Studio / Ollama, not in repo)
+*.gguf
+*.safetensors
+*.onnx
+*.bin
+
+# Ad-hoc audio output
+outputs/
+*.wav

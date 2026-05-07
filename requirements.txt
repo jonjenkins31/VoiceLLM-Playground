@@ -1,4 +1,33 @@
-sounddevice
+# ── Core / shared ─────────────────────────────────────────────
+numpy>=1.26
 scipy
-TTS
-git+https://github.com/openai/whisper.git
+sounddevice>=0.4.6
+requests
+
+# ── Local LLM chat backends (ollamacpp/chat_*.py) ─────────────
+llama-cpp-python
+mlx-lm; sys_platform == "darwin" and platform_machine == "arm64"
+
+# ── PywisperCpp: speech-to-text demos ─────────────────────────
+pywhispercpp
+webrtcvad-wheels
+jiwer
+RealtimeSTT
+SpeechRecognition
+openai-whisper
+torch
+PyAudio
+
+# ── GUI demos (PywisperCpp/gui) ───────────────────────────────
+PySide6
+
+# ── Local assistant / web scraping helpers ────────────────────
+markdown
+beautifulsoup4
+
+# ── Kokoro TTS (kokoro_tts + PywisperCpp local_assistant) ─────
+kokoro>=0.9.4
+msgpack>=1.0.8
+pyyaml>=6.0.1
+pyzmq>=25.1.2
+
