@@ -1,0 +1,8 @@
+faster-whisper
+numpy
+sounddevice
+webrtcvad-wheels
+jiwer
+requests
+kokoro
+scipy
