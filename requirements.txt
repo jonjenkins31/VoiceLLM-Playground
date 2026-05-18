@@ -2,6 +2,7 @@
 numpy>=1.26
 scipy
 sounddevice>=0.4.6
+pyaec>=1.0.1
 requests
 
 # ── Local LLM chat backends (ollamacpp/chat_*.py) ─────────────
@@ -21,6 +22,9 @@ PyAudio
 
 # ── GUI demos (PywisperCpp/gui) ───────────────────────────────
 PySide6
+
+# ── Test runner ───────────────────────────────────────────────
+pytest
 
 # ── Local assistant / web scraping helpers ────────────────────
 markdown
