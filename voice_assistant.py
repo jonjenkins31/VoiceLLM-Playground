@@ -36,7 +36,7 @@ import webrtcvad
 # ── config ─────────────────────────────────────────────────────────────
 LLM_MODEL_PATH = Path(
     "/Users/jonathanjenkins/.lmstudio/models/lmstudio-community/"
-    "gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q4_K_M.gguf"
+    "gemma-4-26B-A4B-it-QAT-GGUF/gemma-4-26B-A4B-it-QAT-Q4_0.gguf"
 )
 
 # Two-pass STT: fast model runs every phrase to detect wake words. Accurate

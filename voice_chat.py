@@ -35,7 +35,7 @@ from scipy.signal import resample_poly
 # -- config -----------------------------------------------------------------
 LLM_MODEL_PATH = Path(
     "/Users/jonathanjenkins/.lmstudio/models/lmstudio-community/"
-    "gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q4_K_M.gguf"
+    "gemma-4-26B-A4B-it-QAT-GGUF/gemma-4-26B-A4B-it-QAT-Q4_0.gguf"
 )
 
 # Fast STT runs first so short false positives are cheap. Accurate STT is used
