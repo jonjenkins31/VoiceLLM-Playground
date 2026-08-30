@@ -1,0 +1,57 @@
+[
+  {
+    "wer": 37.77,
+    "edits": 366,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay.npz",
+    "scale": "divided",
+    "seconds": 58.9
+  },
+  {
+    "wer": 37.36,
+    "edits": 362,
+    "words": 969,
+    "empty": 0,
+    "sample": "Miss Coulter is the apostol of the underworld classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay.step002500.npz",
+    "scale": "divided",
+    "seconds": 54.9
+  },
+  {
+    "wer": 34.78,
+    "edits": 337,
+    "words": 969,
+    "empty": 0,
+    "sample": "Miss Coulter is the apostol of the underworld classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay.step005000.npz",
+    "scale": "divided",
+    "seconds": 54.2
+  },
+  {
+    "wer": 34.37,
+    "edits": 333,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay.step007500.npz",
+    "scale": "divided",
+    "seconds": 53.8
+  },
+  {
+    "wer": 37.77,
+    "edits": 366,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay.step010000.npz",
+    "scale": "divided",
+    "seconds": 53.9
+  }
+]

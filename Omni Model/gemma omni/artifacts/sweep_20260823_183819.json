@@ -1,0 +1,24 @@
+[
+  {
+    "wer": 18.76,
+    "edits": 82,
+    "words": 437,
+    "empty": 0,
+    "sample": "MR KELLER IS THE APOSTLE OF THE LITTLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+    "gain": 1.0,
+    "checkpoint": "adapter_ce_kl.step000500.npz",
+    "scale": "divided",
+    "seconds": 38.4
+  },
+  {
+    "wer": 18.08,
+    "edits": 79,
+    "words": 437,
+    "empty": 0,
+    "sample": "MR KEULER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+    "gain": 1.0,
+    "checkpoint": "adapter_ce_kl.step001000.npz",
+    "scale": "divided",
+    "seconds": 30.2
+  }
+]

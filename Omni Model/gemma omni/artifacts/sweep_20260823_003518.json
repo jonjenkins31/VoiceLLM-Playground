@@ -1,0 +1,35 @@
+[
+  {
+    "wer": 92.61,
+    "edits": 188,
+    "words": 203,
+    "empty": 0,
+    "sample": "Mr Porter is the apost of the undertakers and I would like to attend his chostle",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_v1.npz",
+    "scale": "divided",
+    "seconds": 45.8
+  },
+  {
+    "wer": 92.61,
+    "edits": 188,
+    "words": 203,
+    "empty": 0,
+    "sample": "Mr Porter is the apost on the intellects and we are glad to attend his chostle",
+    "gain": 1.5,
+    "checkpoint": "adapter_distill_v1.npz",
+    "scale": "divided",
+    "seconds": 36.3
+  },
+  {
+    "wer": 90.64,
+    "edits": 184,
+    "words": 203,
+    "empty": 0,
+    "sample": "Mr Porter is the apostle of the intellects and we are liable to condemn his gospel",
+    "gain": 2.0,
+    "checkpoint": "adapter_distill_v1.npz",
+    "scale": "divided",
+    "seconds": 33.5
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-20T20:39:15.726912-07:00",
+  "question": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/Minicpm 4.5o /assets/question.wav",
+  "expected_answer": "Paris",
+  "results": [
+    {
+      "model": "original",
+      "phase": "duplex",
+      "ok": true,
+      "returncode": 0,
+      "process_wall_s": 50.285270791035146,
+      "frames_pushed": 15,
+      "listen_decisions": 12,
+      "speak_decisions": 3,
+      "speak_pass": true,
+      "decision_median_ms": 250.0,
+      "decision_p95_ms": 458.0,
+      "text": "The capital of France is Paris. [listen]    440ms  ",
+      "text_preview": "The capital of France is Paris. [listen] 440ms",
+      "semantic_pass": true,
+      "repetition_4gram_fraction": 0.0
+    },
+    {
+      "model": "hybrid",
+      "phase": "duplex",
+      "ok": true,
+      "returncode": 0,
+      "process_wall_s": 32.664590375032276,
+      "frames_pushed": 15,
+      "listen_decisions": 3,
+      "speak_decisions": 11,
+      "speak_pass": true,
+      "decision_median_ms": 736.5,
+      "decision_p95_ms": 1514.0,
+      "text": "\ufffd\ufffd <unit>\ufffd \ufffd\ufffd\ufffd\u00a0\u00a0\ufffd\u00a0\u00a0\ufffd\u00a0\u00a0<unit>\u00a0 \ufffd\u00a0\u00a0\ufffd\ufffd\u00a0\u00a0\u00a0\u00a0\ufffd\u00a0\u00a0\u00a0<unit>\ufffd \ufffd\u00a0\u00a0\ufffd\ufffd\u00a0\u00a0\u00a0\u00a0\ufffd\u00a0\u00a0\u00a0<unit>\ufffd \ufffd\ufffd\u00a0\u00a0\u00a0\u00a0\u00a0\ufffd\u00a0\u00a0<unit>\u00a0 \ufffd\u00a0\u00a0\ufffd\ufffd\u00a0\u00a0\u00a0\u00a0\ufffd\ufffd\u00a0\u00a0\ufffd<unit>\ufffd \ufffd\ufffd\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0<unit>\ufffd \ufffd\ufffd\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0<unit>\ufffd \ufffd\u00a0\u00a0\ufffd\ufffd\u00a0\u00a0\u00a0\u00a0\ufffd\ufffd\u00a0\u00a0\u00a0<unit \ufffd\u00a0\u00a0\ufffd\ufffd\ufffd\u00a0\u00a0\u00a0\ufffd\ufffd\ufffd\u00a0\u00a0\u00a0<unit",
+      "text_preview": "\ufffd\ufffd <unit>\ufffd \ufffd\ufffd\ufffd \ufffd \ufffd <unit> \ufffd \ufffd\ufffd \ufffd <unit>\ufffd \ufffd \ufffd\ufffd \ufffd <unit>\ufffd \ufffd\ufffd \ufffd <unit> \ufffd \ufffd\ufffd \ufffd\ufffd \ufffd<unit>\ufffd \ufffd\ufffd <unit>\ufffd \ufffd\ufffd \u2026",
+      "semantic_pass": false,
+      "repetition_4gram_fraction": 0.8571428571428572
+    }
+  ]
+}

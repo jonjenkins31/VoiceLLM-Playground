@@ -4,8 +4,8 @@ MockingAgent is a local voice AI playground. The repository collects speech to
 text, text to speech, and local LLM examples, then ties the strongest pieces
 together into two runnable voice applications:
 
-- `voice_assistant.py`: wake-word, half-duplex assistant flow.
-- `voice_chat.py`: continuous, full-duplex voice chat flow with echo
+- `production/voice_companion_sequential_halfduplex.py`: wake-word, half-duplex assistant flow.
+- `production/voice_sequential_fullduplex.py`: wake-gated, full-duplex voice chat flow with echo
   cancellation and barge-in.
 
 The code is intended for experimentation on a local machine with a microphone,
@@ -19,15 +19,14 @@ speakers, and local model files. It is not packaged as a production service yet.
 - Keep reference code organized so working ideas can graduate into the two main
   voice applications.
 - Preserve two different interaction models:
-  - `voice_assistant.py` for command-style assistant use.
-  - `voice_chat.py` for continuous conversational voice chat.
+  - `production/voice_companion_sequential_halfduplex.py` for command-style assistant use.
+  - `production/voice_sequential_fullduplex.py` for conversational voice chat you can interrupt.
 
 ## Repository Map
 
 | Path | Purpose |
 | --- | --- |
-| `voice_assistant.py` | Main wake-word assistant. Uses VAD, two-pass STT, local LLM chat, and Kokoro TTS. The mic is paused while TTS plays. |
-| `voice_chat.py` | Main continuous voice chat testbed. Uses full-duplex audio, Speex AEC through `pyaec`, VAD, two-pass STT, local LLM chat, streamed Kokoro TTS, and barge-in. |
+| `production/` | The two runnable voice apps plus the shared noise/wake gate. Start here — see `production/README.md`. |
 | `PywisperCpp/` | PyWhisperCpp STT examples, live microphone demos, command listeners, and local assistant experiments. |
 | `FasterWhisper/` | Faster Whisper examples and comparison benchmarks. |
 | `kokoro_tts/` | Kokoro TTS node/demo code and its test suite. |
@@ -36,7 +35,7 @@ speakers, and local model files. It is not packaged as a production service yet.
 
 ## Main Apps
 
-### `voice_assistant.py`
+### `production/voice_companion_sequential_halfduplex.py`
 
 This is the simpler assistant-style app:
 
@@ -45,22 +44,24 @@ This is the simpler assistant-style app:
 - Sends the command to a local llama.cpp model.
 - Speaks the reply with Kokoro.
 - Pauses microphone capture during TTS to avoid hearing itself.
-- Opens a short follow-up window after each reply.
+- Opens a 15s follow-up window after each reply.
+- Gates on an auto-calibrated room noise floor (`production/voice_gate.py`).
 
 Run:
 
 ```bash
-./.venv/bin/python voice_assistant.py
+cd production && ../.venv/bin/python voice_companion_sequential_halfduplex.py
 ```
 
-### `voice_chat.py`
+### `production/voice_sequential_fullduplex.py`
 
-This is the continuous full-duplex chat testbed:
+This is the full-duplex chat testbed:
 
-- No wake word. It listens continuously.
+- Same wake phrase as the assistant, then a 15s follow-up window so you only
+  say it once per conversation.
 - Uses fast STT to finalize phrases and accurate STT before sending text to the
   LLM.
-- Keeps the same simple local conversation loop as `voice_assistant.py`.
+- Keeps the same local conversation policy as `production/voice_companion_sequential_halfduplex.py`.
 - Uses `sounddevice.Stream` in full duplex mode.
 - Uses `pyaec` Speex acoustic echo cancellation so the mic can stay live while
   TTS is playing.
@@ -70,7 +71,7 @@ This is the continuous full-duplex chat testbed:
 Run:
 
 ```bash
-./.venv/bin/python voice_chat.py
+cd production && ../.venv/bin/python voice_sequential_fullduplex.py
 ```
 
 ## Setup
@@ -95,21 +96,22 @@ If your model is elsewhere, update `LLM_MODEL_PATH` in the app you are running.
 Run these checks before testing live microphone behavior:
 
 ```bash
-./.venv/bin/python -m py_compile voice_assistant.py voice_chat.py
-./.venv/bin/python -c "import voice_assistant, voice_chat; print('voice modules import ok')"
+./.venv/bin/python -m py_compile production/*.py
+(cd production && ../.venv/bin/python -c "import voice_companion_sequential_halfduplex, voice_sequential_fullduplex; print('voice modules import ok')")
+(cd production && ../.venv/bin/python test_voice_gate.py)
 ./.venv/bin/python -m pip check
 ./.venv/bin/python -m pytest kokoro_tts/tests
 ```
 
 For live system validation:
 
-1. Run `voice_assistant.py`.
+1. Run `production/voice_companion_sequential_halfduplex.py`.
 2. Confirm wake phrases are detected.
 3. Confirm the command is re-transcribed by the accurate STT model.
 4. Confirm the LLM reply is spoken by Kokoro.
 5. Confirm TTS does not feed back into the mic while the assistant speaks.
-6. Run `voice_chat.py`.
-7. Speak without a wake word and confirm continuous phrase detection.
+6. Run `production/voice_sequential_fullduplex.py`.
+7. Confirm the wake phrase opens it and the 15s follow-up window holds.
 8. Speak during TTS playback and confirm barge-in stops the reply.
 9. Confirm the next utterance is processed as a new conversational turn.
 
@@ -118,12 +120,13 @@ For live system validation:
 The following checks have been run successfully in the project venv:
 
 ```bash
-./.venv/bin/python -m py_compile voice_assistant.py voice_chat.py ollamacpp/chat_llama.py ollamacpp/chat_mlx.py kokoro_tts/minimal_demo.py kokoro_tts/cli.py
-./.venv/bin/python -c "import voice_assistant, voice_chat; print('voice modules import ok')"
+./.venv/bin/python -m py_compile production/*.py ollamacpp/chat_llama.py ollamacpp/chat_mlx.py kokoro_tts/minimal_demo.py kokoro_tts/cli.py
+(cd production && ../.venv/bin/python -c "import voice_companion_sequential_halfduplex, voice_sequential_fullduplex; print('voice modules import ok')")
+(cd production && ../.venv/bin/python test_voice_gate.py)
 ./.venv/bin/python -m pip check
 ./.venv/bin/python -m pytest kokoro_tts/tests
 ./.venv/bin/python -c "import sounddevice as sd; print(sd.query_devices())"
-./.venv/bin/python -c "import time, voice_chat; a=voice_chat.AudioIO(); a.__enter__(); time.sleep(0.3); a.__exit__(None, None, None); print('AudioIO smoke ok')"
+(cd production && ../.venv/bin/python -c "import time, voice_sequential_fullduplex; a=voice_sequential_fullduplex.AudioIO(); a.__enter__(); time.sleep(0.3); a.__exit__(None, None, None); print('AudioIO smoke ok')")
 ```
 
 Observed test result: `kokoro_tts/tests` passed with 46 tests, 1 skipped test,
@@ -135,8 +138,8 @@ together.
 
 ## Notes
 
-- `voice_chat.py` intentionally avoids the advanced agent/tool layer so STT,
+- `production/voice_sequential_fullduplex.py` intentionally avoids the advanced agent/tool layer so STT,
   TTS, AEC, and full-duplex behavior can be tested in isolation.
-- `voice_chat.py` depends on a full-duplex audio device that supports 16 kHz
+- `production/voice_sequential_fullduplex.py` depends on a full-duplex audio device that supports 16 kHz
   `int16` input and output with low-latency callbacks.
 - `pyaec` is currently required for the full-duplex echo cancellation path.

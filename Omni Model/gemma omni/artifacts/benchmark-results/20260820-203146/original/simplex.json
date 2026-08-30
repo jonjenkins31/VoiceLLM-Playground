@@ -1,0 +1,64 @@
+{
+  "model": "original",
+  "model_path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+  "phase": "simplex",
+  "ok": true,
+  "components": {
+    "llm": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+      "exists": true,
+      "bytes": 8707877536
+    },
+    "audio": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf",
+      "exists": true,
+      "bytes": 660167904
+    },
+    "vision": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/vision/MiniCPM-o-4_5-vision-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/vision/MiniCPM-o-4_5-vision-F16.gguf",
+      "exists": true,
+      "bytes": 1095113184
+    },
+    "tts": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-tts-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-tts-F16.gguf",
+      "exists": true,
+      "bytes": 1157244416
+    },
+    "tts_projector": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-projector-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-projector-F16.gguf",
+      "exists": true,
+      "bytes": 14948640
+    }
+  },
+  "prompt_mode": "engine_qwen_english",
+  "load_s": 28.66105733299628,
+  "reference_prefill_s": 0.559385167201981,
+  "question_prefill_s": 0.5182726660277694,
+  "decode_s": 0.366804082877934,
+  "drain_s": 0.7191139159258455,
+  "total_inference_s": 2.21055308310315,
+  "first_audio_s": null,
+  "decode_ok": true,
+  "drain_ok": true,
+  "text": "Paris is the capital of France.",
+  "text_preview": "Paris is the capital of France.",
+  "text_chunks": 1,
+  "word_count": 6,
+  "unique_word_ratio": 1.0,
+  "repetition_4gram_fraction": 0.0,
+  "template_markers": [],
+  "expected_answer": "Paris",
+  "semantic_pass": true,
+  "audio_pass": false,
+  "usable_pass": false,
+  "peak_rss_mb": 6160.84375,
+  "wav_count": 0,
+  "readable_wav_count": 0,
+  "audio_duration_s": 0.0,
+  "audio_bytes": 0
+}

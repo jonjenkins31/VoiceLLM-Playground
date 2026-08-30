@@ -1,0 +1,208 @@
+{
+  "transcript": "we choose to go to the moon in this decade and do the other things that depend upon it because god go well serve to organize and measure the best of our energies and skills because that challenge is one that we're willing to accept ONE WE ARE UNWILLING TO POST ONE and one we intend to win and the others too",
+  "commits": [
+    [
+      0,
+      "we choose to go to the moon in this decade and do the other things that depend upon it"
+    ],
+    [
+      1,
+      "because god go"
+    ],
+    [
+      2,
+      "well serve to organize and measure the best"
+    ],
+    [
+      3,
+      "of our energies and skills"
+    ],
+    [
+      4,
+      "because that challenge is one that we're willing to accept"
+    ],
+    [
+      5,
+      "ONE WE ARE UNWILLING TO POST ONE"
+    ],
+    [
+      6,
+      "and one we intend to win and the others too"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 8.25,
+      "hard_split": false,
+      "queue_wait_s": 0.00011224998161196709,
+      "completion_s": 0.8483359590172768,
+      "text": "we choose to go to the moon in this decade and do the other things that depend upon it",
+      "timing": {
+        "audio_s": 8.25,
+        "audio_tokens": 82,
+        "generated_tokens": 19,
+        "front_end_s": 0.24530912493355572,
+        "prepare_s": 0.2602562920656055,
+        "ttft_s": 0.2221479162108153,
+        "generation_s": 0.5873669581487775,
+        "total_s": 0.8479917920194566
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.98,
+      "hard_split": false,
+      "queue_wait_s": 4.345807246863842e-05,
+      "completion_s": 0.2784077499527484,
+      "text": "because god go",
+      "timing": {
+        "audio_s": 1.98,
+        "audio_tokens": 19,
+        "generated_tokens": 3,
+        "front_end_s": 0.06597033399157226,
+        "prepare_s": 0.07390033407136798,
+        "ttft_s": 0.14664837485179305,
+        "generation_s": 0.20429537491872907,
+        "total_s": 0.2782477920409292
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 3.45,
+      "hard_split": false,
+      "queue_wait_s": 4.912493750452995e-05,
+      "completion_s": 0.39399779099039733,
+      "text": "well serve to organize and measure the best",
+      "timing": {
+        "audio_s": 3.45,
+        "audio_tokens": 34,
+        "generated_tokens": 8,
+        "front_end_s": 0.07359266700223088,
+        "prepare_s": 0.08342470787465572,
+        "ttft_s": 0.15740470890887082,
+        "generation_s": 0.31035599997267127,
+        "total_s": 0.39383020787499845
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 2.04,
+      "hard_split": false,
+      "queue_wait_s": 4.2457832023501396e-05,
+      "completion_s": 0.3363744579255581,
+      "text": "of our energies and skills",
+      "timing": {
+        "audio_s": 2.04,
+        "audio_tokens": 20,
+        "generated_tokens": 5,
+        "front_end_s": 0.06656291685067117,
+        "prepare_s": 0.07610916695557535,
+        "ttft_s": 0.15682699996978045,
+        "generation_s": 0.2600523750297725,
+        "total_s": 0.3362084999680519
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 3.99,
+      "hard_split": false,
+      "queue_wait_s": 5.63750509172678e-05,
+      "completion_s": 0.49121020804159343,
+      "text": "because that challenge is one that we're willing to accept",
+      "timing": {
+        "audio_s": 3.99,
+        "audio_tokens": 40,
+        "generated_tokens": 12,
+        "front_end_s": 0.08178616617806256,
+        "prepare_s": 0.09777291608043015,
+        "ttft_s": 0.16067174985073507,
+        "generation_s": 0.3931743330322206,
+        "total_s": 0.49099354119971395
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 2.73,
+      "hard_split": false,
+      "queue_wait_s": 4.133302718400955e-05,
+      "completion_s": 0.42250845790840685,
+      "text": "ONE WE ARE UNWILLING TO POST ONE",
+      "timing": {
+        "audio_s": 2.73,
+        "audio_tokens": 27,
+        "generated_tokens": 9,
+        "front_end_s": 0.07176691689528525,
+        "prepare_s": 0.0809563749935478,
+        "ttft_s": 0.17018850008025765,
+        "generation_s": 0.3413437500130385,
+        "total_s": 0.422343541868031
+      }
+    },
+    {
+      "index": 6,
+      "audio_s": 4.47,
+      "hard_split": false,
+      "queue_wait_s": 5.154102109372616e-05,
+      "completion_s": 0.44562341598793864,
+      "text": "and one we intend to win and the others too",
+      "timing": {
+        "audio_s": 4.47,
+        "audio_tokens": 44,
+        "generated_tokens": 10,
+        "front_end_s": 0.08598020812496543,
+        "prepare_s": 0.09624450001865625,
+        "ttft_s": 0.15792445908300579,
+        "generation_s": 0.34914870909415185,
+        "total_s": 0.44544350006617606
+      }
+    }
+  ],
+  "packets": 903,
+  "samples_published": 433424,
+  "samples_endpoint_processed": 433424,
+  "samples_modelled": 430560,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 2864,
+  "turn_queue_high_watermark": 2,
+  "hard_splits": 0,
+  "vad_backend": "silero",
+  "vad_mode": null,
+  "silero_model": "/Users/jonathanjenkins/models/gemma-audio-adapter/silero_vad_16k_op15.onnx",
+  "silero_threshold": 0.3,
+  "silero_release_threshold": 0.125,
+  "silero_energy_release": true,
+  "silero_probability_mean": 0.4562100968091591,
+  "silero_probability_max": 0.9890269041061401,
+  "vad_speech_frames": 722,
+  "vad_non_speech_frames": 181,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 7,
+  "start_max_spectral_flatness": 0.04,
+  "start_quality_pass_frames": 31,
+  "start_quality_rejected_frames": 0,
+  "endpoint_rms": 0.015,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/PywisperCpp/samples/jfk_moon.wav",
+  "audio_s": 27.089,
+  "model_load_s": 6.875267083989456,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 27.099165291059762,
+  "drain_s": 0.4460704999510199,
+  "paced": true,
+  "microphone": null,
+  "capture_wav": null,
+  "calibration": null,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills, because that challenge is one that we are willing to accept, one we are unwilling to postpone, and one which we intend to win, and the others, too.",
+  "word_edits": 17,
+  "reference_words": 69,
+  "wer": 0.2463768115942029
+}

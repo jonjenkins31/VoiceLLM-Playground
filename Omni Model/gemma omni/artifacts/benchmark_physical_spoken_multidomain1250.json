@@ -1,0 +1,274 @@
+{
+  "transcript": "it varies by plan some need direct sunlight while others prefer shade research is important i see do diethyl ether plants YES BUT NOT TOO OFTEN OVER FERTILIZING CAN HARM PLANTS WHAT KIND OF POTS DO YOU USE JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT SOME PERFER PLASTIC POTS THAT RETRAIN MOISTURE BETTER interesting how do you deal with pests on your plants I use neem oil spray it's natural and effective against many common pests conversation three organ",
+  "commits": [
+    [
+      0,
+      "it varies by plan some need direct sunlight while others prefer shade research is important i see"
+    ],
+    [
+      1,
+      "do diethyl ether plants"
+    ],
+    [
+      2,
+      "YES BUT NOT TOO OFTEN"
+    ],
+    [
+      3,
+      "OVER FERTILIZING CAN HARM PLANTS"
+    ],
+    [
+      4,
+      "WHAT KIND OF POTS DO YOU USE"
+    ],
+    [
+      5,
+      "JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT"
+    ],
+    [
+      6,
+      "SOME PERFER PLASTIC POTS THAT RETRAIN MOISTURE BETTER"
+    ],
+    [
+      7,
+      "interesting"
+    ],
+    [
+      8,
+      "how do you deal with pests on your plants I use neem oil spray it's natural and effective against many common pests"
+    ],
+    [
+      9,
+      "conversation three organ"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 9.51,
+      "hard_split": true,
+      "queue_wait_s": 7.587485015392303e-05,
+      "completion_s": 1.5692374580539763,
+      "text": "it varies by plan some need direct sunlight while others prefer shade research is important i see",
+      "timing": {
+        "audio_s": 9.51,
+        "audio_tokens": 95,
+        "generated_tokens": 17,
+        "front_end_s": 0.26778429187834263,
+        "prepare_s": 0.34153474983759224,
+        "ttft_s": 0.8952474999241531,
+        "generation_s": 1.2259469998534769,
+        "total_s": 1.5689355838112533
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.8,
+      "hard_split": false,
+      "queue_wait_s": 1.5600537080317736,
+      "completion_s": 1.813560999929905,
+      "text": "do diethyl ether plants",
+      "timing": {
+        "audio_s": 1.8,
+        "audio_tokens": 18,
+        "generated_tokens": 4,
+        "front_end_s": 0.06093116709962487,
+        "prepare_s": 0.06289170915260911,
+        "ttft_s": 0.11517216707579792,
+        "generation_s": 0.19045429211109877,
+        "total_s": 0.25338316708803177
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 2.61,
+      "hard_split": false,
+      "queue_wait_s": 1.802859874907881,
+      "completion_s": 2.083008792018518,
+      "text": "YES BUT NOT TOO OFTEN",
+      "timing": {
+        "audio_s": 2.61,
+        "audio_tokens": 26,
+        "generated_tokens": 6,
+        "front_end_s": 0.048073333920910954,
+        "prepare_s": 0.04906066693365574,
+        "ttft_s": 0.1167722090613097,
+        "generation_s": 0.2309293751604855,
+        "total_s": 0.28001350001432
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 2.61,
+      "hard_split": false,
+      "queue_wait_s": 2.072740166913718,
+      "completion_s": 2.4002985418774188,
+      "text": "OVER FERTILIZING CAN HARM PLANTS",
+      "timing": {
+        "audio_s": 2.61,
+        "audio_tokens": 26,
+        "generated_tokens": 9,
+        "front_end_s": 0.03702908311970532,
+        "prepare_s": 0.03800808312371373,
+        "ttft_s": 0.11791000002995133,
+        "generation_s": 0.2893840840552002,
+        "total_s": 0.32741691707633436
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 2.52,
+      "hard_split": false,
+      "queue_wait_s": 2.3901830830145627,
+      "completion_s": 2.7096979999914765,
+      "text": "WHAT KIND OF POTS DO YOU USE",
+      "timing": {
+        "audio_s": 2.52,
+        "audio_tokens": 25,
+        "generated_tokens": 8,
+        "front_end_s": 0.050847292179241776,
+        "prepare_s": 0.05169362504966557,
+        "ttft_s": 0.11517933406867087,
+        "generation_s": 0.26767700002528727,
+        "total_s": 0.3193917500320822
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 6.03,
+      "hard_split": false,
+      "queue_wait_s": 2.6848231670446694,
+      "completion_s": 3.267349834088236,
+      "text": "JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT",
+      "timing": {
+        "audio_s": 6.03,
+        "audio_tokens": 60,
+        "generated_tokens": 19,
+        "front_end_s": 0.06956612505018711,
+        "prepare_s": 0.07077691704034805,
+        "ttft_s": 0.14773054188117385,
+        "generation_s": 0.511540750041604,
+        "total_s": 0.5823415000922978
+      }
+    },
+    {
+      "index": 6,
+      "audio_s": 3.81,
+      "hard_split": false,
+      "queue_wait_s": 3.25162316695787,
+      "completion_s": 3.693822167115286,
+      "text": "SOME PERFER PLASTIC POTS THAT RETRAIN MOISTURE BETTER",
+      "timing": {
+        "audio_s": 3.81,
+        "audio_tokens": 38,
+        "generated_tokens": 14,
+        "front_end_s": 0.05446408409625292,
+        "prepare_s": 0.05550716700963676,
+        "ttft_s": 0.11933762510307133,
+        "generation_s": 0.38650783291086555,
+        "total_s": 0.4420364999677986
+      }
+    },
+    {
+      "index": 7,
+      "audio_s": 1.47,
+      "hard_split": false,
+      "queue_wait_s": 3.6873254170641303,
+      "completion_s": 3.83533712499775,
+      "text": "interesting",
+      "timing": {
+        "audio_s": 1.47,
+        "audio_tokens": 14,
+        "generated_tokens": 1,
+        "front_end_s": 0.03968891687691212,
+        "prepare_s": 0.04048608290031552,
+        "ttft_s": 0.08850262500345707,
+        "generation_s": 0.10739329201169312,
+        "total_s": 0.14790391689166427
+      }
+    },
+    {
+      "index": 8,
+      "audio_s": 8.97,
+      "hard_split": false,
+      "queue_wait_s": 3.7987433339003474,
+      "completion_s": 4.529879749985412,
+      "text": "how do you deal with pests on your plants I use neem oil spray it's natural and effective against many common pests",
+      "timing": {
+        "audio_s": 8.97,
+        "audio_tokens": 89,
+        "generated_tokens": 24,
+        "front_end_s": 0.09407504112459719,
+        "prepare_s": 0.09581695799715817,
+        "ttft_s": 0.17653233418241143,
+        "generation_s": 0.6350925001315773,
+        "total_s": 0.730938166147098
+      }
+    },
+    {
+      "index": 9,
+      "audio_s": 2.52,
+      "hard_split": false,
+      "queue_wait_s": 4.508607165887952,
+      "completion_s": 4.717862832825631,
+      "text": "conversation three organ",
+      "timing": {
+        "audio_s": 2.52,
+        "audio_tokens": 25,
+        "generated_tokens": 3,
+        "front_end_s": 0.03526554093696177,
+        "prepare_s": 0.03614470805041492,
+        "ttft_s": 0.11528004193678498,
+        "generation_s": 0.17299108393490314,
+        "total_s": 0.20915624988265336
+      }
+    }
+  ],
+  "packets": 1495,
+  "samples_published": 717600,
+  "samples_endpoint_processed": 717600,
+  "samples_modelled": 669600,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 48000,
+  "turn_queue_high_watermark": 10,
+  "hard_splits": 1,
+  "vad_backend": "silero",
+  "vad_mode": null,
+  "silero_model": "/Users/jonathanjenkins/models/gemma-audio-adapter/silero_vad_16k_op15.onnx",
+  "silero_threshold": 0.3,
+  "silero_release_threshold": 0.125,
+  "silero_energy_release": true,
+  "silero_probability_mean": 0.49241374372239893,
+  "silero_probability_max": 0.9993438124656677,
+  "vad_speech_frames": 857,
+  "vad_non_speech_frames": 638,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 10,
+  "start_max_spectral_flatness": 0.04,
+  "start_quality_pass_frames": 44,
+  "start_quality_rejected_frames": 0,
+  "endpoint_rms": 0.008138981647789478,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_acceptance.wav",
+  "audio_s": 44.85,
+  "model_load_s": 9.128987916978076,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 0.18514779093675315,
+  "drain_s": 4.718181333038956,
+  "paced": false,
+  "microphone": null,
+  "capture_wav": null,
+  "calibration": null,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "It varies by plant. Some need direct sunlight, while others prefer shade. Research is important. I see. Do you fertilize your plants? Yes, but not too often. Overfertilizing can harm plants. What kind of pots do you use? Just standard terracotta pots. Is there a better option? Depends on the plant. Some prefer plastic pots that retain moisture better. Interesting. How do you deal with pests on your plants? I use neem oil spray. It's natural and effective against many common pests. Conversation 3. Organize your plants.",
+  "word_edits": 12,
+  "reference_words": 88,
+  "wer": 0.13636363636363635
+}

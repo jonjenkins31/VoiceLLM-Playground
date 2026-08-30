@@ -1,0 +1,65 @@
+{
+  "format": "gemma-mlx-audio-timing-v1",
+  "architecture": {
+    "graph": "cached_MiniCPM_frontend->linear2->Gemma_MLX_4bit",
+    "cache_excludes_audio_encoder": false,
+    "live_audio_front_end": true,
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+    "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_multidomain_28h.step001250.npz",
+    "adapter_sha256": "d88dff6e78d17272d4346223c453caa6621d3895feab7e181febc0d6b93f037a",
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "repetition_context": 20,
+    "thinking_suppressed": true,
+    "prompt_instruction": "Transcribe the speech verbatim. Output only the transcript."
+  },
+  "evaluation_data": {
+    "split": "validation",
+    "start": 105,
+    "requested_examples": 1,
+    "sources": [
+      "librispeech:validation"
+    ],
+    "licenses": [
+      "CC-BY-4.0"
+    ]
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 4,
+    "word_edits": 78,
+    "wer": 19.5,
+    "word_retention": 0.0,
+    "exact_utterances": 0,
+    "exact_ratio": 0.0,
+    "generated_tokens": 128,
+    "excess_repeated_4grams": 0,
+    "utterances_without_eos": 1,
+    "model_load_s": 5.398961,
+    "front_end_load_s": 4.639595,
+    "evaluation_s": 2.612747
+  },
+  "rows": [
+    {
+      "id": "2035-147960-0015",
+      "source": "librispeech:validation",
+      "dataset": "openslr/librispeech_asr",
+      "license": "CC-BY-4.0",
+      "reference": "OTTO WINKED AT ME",
+      "hypothesis": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user wants me to transcribe the provided audio snippet verbatim.\n2.  **Analyze the Audio (Self-Correction/Simulation):** Since I cannot hear the audio, I must assume the audio is present and needs transcription. I will simulate the process of listening to the audio.\n3.  **Listen/Transcribe:** (Assuming the audio is \"Otto winked at me\")\n4.  **Review and Refine:** Check the transcription against the audio for accuracy, punctuation, and capitalization (if necessary).\n5.  **Final Output",
+      "edits": 78,
+      "reference_words": 4,
+      "audio_frames": 15,
+      "generated_tokens": 128,
+      "reached_eos": false,
+      "excess_repeated_4grams": 0,
+      "front_end_s": 0.17522,
+      "prepare_s": 0.188678,
+      "ttft_s": 0.174122,
+      "decode_after_first_s": 2.24931,
+      "generation_s": 2.423431,
+      "total_s": 2.61211
+    }
+  ]
+}

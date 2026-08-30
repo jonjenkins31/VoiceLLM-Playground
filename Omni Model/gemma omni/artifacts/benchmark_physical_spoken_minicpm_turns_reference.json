@@ -1,0 +1,111 @@
+{
+  "format": "minicpm-native-audio-reference-v1",
+  "architecture": "PCM->MiniCPM_Whisper->native_projector->Qwen->text",
+  "transcript_runtime_handoff": false,
+  "evaluation_only": true,
+  "model": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+  "audio": [
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0000.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0001.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0002.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0003.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0004.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0005.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0006.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0007.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0008.wav",
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0009.wav"
+  ],
+  "prompt": "You are an exact English speech transcription engine. Transcribe every spoken word verbatim. Output only the transcript, with no commentary.",
+  "load_s": 3.624155,
+  "audio_prefill_s": 2.084285,
+  "decode_s": 4.716325,
+  "ttft_median_s": 0.414809,
+  "transcript": "I see. Do you fertilize your plants? Yes, but not too often. Over fertilizing can harm plants. What kind of pots do you use? Just standard terracotta pots. Is there a better option? Depends on the plant. Some prefer plastic pots that retain moisture better. Interesting.  Conversation three, organ.",
+  "turns": [
+    {
+      "index": 0,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0000.wav",
+      "audio_prefill_s": 0.313598,
+      "decode_s": 0.558812,
+      "ttft_s": 0.556806,
+      "transcript": "I see."
+    },
+    {
+      "index": 1,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0001.wav",
+      "audio_prefill_s": 0.17756,
+      "decode_s": 0.415567,
+      "ttft_s": 0.414809,
+      "transcript": "Do you fertilize your plants?"
+    },
+    {
+      "index": 2,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0002.wav",
+      "audio_prefill_s": 0.190732,
+      "decode_s": 0.410554,
+      "ttft_s": 0.408847,
+      "transcript": "Yes, but not too often."
+    },
+    {
+      "index": 3,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0003.wav",
+      "audio_prefill_s": 0.193096,
+      "decode_s": 0.411039,
+      "ttft_s": 0.409491,
+      "transcript": "Over fertilizing can harm plants."
+    },
+    {
+      "index": 4,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0004.wav",
+      "audio_prefill_s": 0.196653,
+      "decode_s": 0.437943,
+      "ttft_s": 0.437459,
+      "transcript": "What kind of pots do you use?"
+    },
+    {
+      "index": 5,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0005.wav",
+      "audio_prefill_s": 0.209765,
+      "decode_s": 0.845361,
+      "ttft_s": 0.594063,
+      "transcript": "Just standard terracotta pots. Is there a better option? Depends on the plant."
+    },
+    {
+      "index": 6,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0006.wav",
+      "audio_prefill_s": 0.198715,
+      "decode_s": 0.594962,
+      "ttft_s": 0.593317,
+      "transcript": "Some prefer plastic pots that retain moisture better."
+    },
+    {
+      "index": 7,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0007.wav",
+      "audio_prefill_s": 0.179266,
+      "decode_s": 0.273004,
+      "ttft_s": 0.271306,
+      "transcript": "Interesting."
+    },
+    {
+      "index": 8,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0008.wav",
+      "audio_prefill_s": 0.236716,
+      "decode_s": 0.360076,
+      "ttft_s": 0.0,
+      "transcript": ""
+    },
+    {
+      "index": 9,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0009.wav",
+      "audio_prefill_s": 0.188184,
+      "decode_s": 0.409007,
+      "ttft_s": 0.408101,
+      "transcript": "Conversation three, organ."
+    }
+  ],
+  "reference": "It varies by plant. Some need direct sunlight, while others prefer shade. Research is important. I see. Do you fertilize your plants? Yes, but not too often. Overfertilizing can harm plants. What kind of pots do you use? Just standard terracotta pots. Is there a better option? Depends on the plant. Some prefer plastic pots that retain moisture better. Interesting. How do you deal with pests on your plants? I use neem oil spray. It's natural and effective against many common pests. Conversation 3. Organize your plants.",
+  "reference_words": 88,
+  "word_edits": 44,
+  "wer": 0.5
+}

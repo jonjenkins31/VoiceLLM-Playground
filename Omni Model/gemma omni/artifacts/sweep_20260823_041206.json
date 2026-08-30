@@ -1,0 +1,79 @@
+[
+  {
+    "wer": 38.29,
+    "edits": 371,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the lunatic classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_balanced15k.npz",
+    "scale": "divided",
+    "seconds": 58.8
+  },
+  {
+    "wer": 76.26,
+    "edits": 739,
+    "words": 969,
+    "empty": 0,
+    "sample": "which couriers the epistle to the lord caeses and we are laid to account his caeses",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_balanced15k.step002500.npz",
+    "scale": "divided",
+    "seconds": 48.7
+  },
+  {
+    "wer": 62.33,
+    "edits": 604,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Currer is the author of the Undertaker's and we are glad to own his ghost.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_balanced15k.step005000.npz",
+    "scale": "divided",
+    "seconds": 52.0
+  },
+  {
+    "wer": 57.69,
+    "edits": 559,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Kohler is the apostol of the order classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_balanced15k.step007500.npz",
+    "scale": "divided",
+    "seconds": 53.0
+  },
+  {
+    "wer": 48.81,
+    "edits": 473,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostol of the middle classes and we are glad to honour his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_balanced15k.step010000.npz",
+    "scale": "divided",
+    "seconds": 54.7
+  },
+  {
+    "wer": 41.07,
+    "edits": 398,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostol of the middle classes and we are glad to honour his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_balanced15k.step012500.npz",
+    "scale": "divided",
+    "seconds": 54.1
+  },
+  {
+    "wer": 38.29,
+    "edits": 371,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the lunatic classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_balanced15k.step015000.npz",
+    "scale": "divided",
+    "seconds": 54.1
+  }
+]

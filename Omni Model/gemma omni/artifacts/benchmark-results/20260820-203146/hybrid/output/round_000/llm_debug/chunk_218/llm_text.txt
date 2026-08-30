@@ -1,0 +1,5 @@
+think>
+
+<|tts_bos|>
+
+<|im_end|>

@@ -1,0 +1,65 @@
+{
+  "format": "gemma-mlx-audio-timing-v1",
+  "architecture": {
+    "graph": "cached_MiniCPM_frontend->linear2->Gemma_MLX_4bit",
+    "cache_excludes_audio_encoder": false,
+    "live_audio_front_end": true,
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+    "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_multidomain_28h.step001250.npz",
+    "adapter_sha256": "d88dff6e78d17272d4346223c453caa6621d3895feab7e181febc0d6b93f037a",
+    "temperature": 0.0,
+    "repetition_penalty": 1.05,
+    "repetition_context": 20,
+    "thinking_suppressed": true,
+    "prompt_instruction": ""
+  },
+  "evaluation_data": {
+    "split": "validation",
+    "start": 68,
+    "requested_examples": 1,
+    "sources": [
+      "librispeech:validation"
+    ],
+    "licenses": [
+      "CC-BY-4.0"
+    ]
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 13,
+    "word_edits": 3,
+    "wer": 0.23076923076923078,
+    "word_retention": 0.7692307692307692,
+    "exact_utterances": 0,
+    "exact_ratio": 0.0,
+    "generated_tokens": 20,
+    "excess_repeated_4grams": 0,
+    "utterances_without_eos": 0,
+    "model_load_s": 5.627074,
+    "front_end_load_s": 4.615232,
+    "evaluation_s": 0.728911
+  },
+  "rows": [
+    {
+      "id": "2277-149897-0037",
+      "source": "librispeech:validation",
+      "dataset": "openslr/librispeech_asr",
+      "license": "CC-BY-4.0",
+      "reference": "IF HE DIDN'T GO AND SEE THEM THEY WOULD SUE HIM PROMPTLY",
+      "hypothesis": "IF HE DIDN'T GO AND SEE THEM THEY WOULDN'T HAVE HIM PROMPTLY",
+      "edits": 3,
+      "reference_words": 13,
+      "audio_frames": 30,
+      "generated_tokens": 20,
+      "reached_eos": true,
+      "excess_repeated_4grams": 0,
+      "front_end_s": 0.166176,
+      "prepare_s": 0.187031,
+      "ttft_s": 0.189562,
+      "decode_after_first_s": 0.351901,
+      "generation_s": 0.541463,
+      "total_s": 0.728496
+    }
+  ]
+}

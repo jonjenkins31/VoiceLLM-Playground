@@ -1,0 +1,13 @@
+[
+  {
+    "wer": 41.55,
+    "edits": 4113,
+    "words": 9899,
+    "empty": 0,
+    "sample": "Pourrais-tu m'aider \u00e0 souhaiter bonne chance \u00e0 Jordanne Khan?",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096_short_lr25.npz",
+    "scale": "divided",
+    "seconds": 439.1
+  }
+]

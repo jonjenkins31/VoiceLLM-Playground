@@ -1,0 +1,20 @@
+[chunk_0] Hidden States (shape: [6, 4096]):
+  Token 0: -0.289322 0.742906 0.281025 ... (first 3 values)
+  Token 1: -0.225762 0.322509 1.202785 ... (first 3 values)
+  Token 2: 0.600734 -0.609826 -0.244567 ... (first 3 values)
+  Token 3: -0.179550 0.495699 1.261927 ... (first 3 values)
+  Token 4: 0.383744 -0.429635 1.284966 ... (first 3 values)
+  Token 5: 0.436622 0.462735 0.389961 ... (first 3 values)
+[chunk_1] Hidden States (shape: [3, 4096]):
+  Token 0: -0.093090 -0.247825 0.638851 ... (first 3 values)
+  Token 1: -0.895957 0.892954 0.459044 ... (first 3 values)
+  Token 2: -1.275119 0.037260 0.889455 ... (first 3 values)
+[chunk_2] Hidden States (shape: [3, 4096]):
+  Token 0: -0.571464 1.044110 0.702803 ... (first 3 values)
+  Token 1: -0.722290 0.261189 1.230685 ... (first 3 values)
+  Token 2: 0.152437 -0.531235 0.091907 ... (first 3 values)
+[chunk_3] Hidden States (shape: [4, 4096]):
+  Token 0: -0.297592 0.851623 1.439101 ... (first 3 values)
+  Token 1: 0.505311 -0.465318 1.172332 ... (first 3 values)
+  Token 2: 0.414705 0.006926 0.332607 ... (first 3 values)
+  Token 3: -0.305002 -0.797736 0.474830 ... (first 3 values)

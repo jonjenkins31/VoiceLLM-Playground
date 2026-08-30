@@ -1,0 +1,8 @@
+{
+  "engine": "gemma built-in tower (native, 10s chunks)",
+  "approx_wer_pct": 15.05,
+  "word_edits": 28,
+  "reference_words": 186,
+  "decode_wall_s": 36.7,
+  "transcript": "Yes that would be pop can we compare last too conversation 48 cloud storage listen and practice i'm running out of storage space on my device cloud storage can help with that have you used any cloud services before i've heard of them but i'm not sure how they work are they secure most reputable services is strong encryption what type of files do you need to store mostly photos and documents how much space cloud services usually offer a very but many offer three plans with several gigabytes how to compare popular cloud storage options thanks is good can i access files from different devices yes that's one of the benefits but how to set up a sync on devices conversation 49 miochi services listen and practice have you ever tried a meal kit service no but i'm serious how do they work exactly they deliver pre-portioned ingredients and recipes no you heard of any specific services i've seen ads for hello refresh have you used that i have"
+}

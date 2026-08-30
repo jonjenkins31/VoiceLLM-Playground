@@ -92,6 +92,7 @@ class LiveStream:
         logging.info(f"Process {os.getpid()}: Initializing Whisper model '{model_name}'...")
         transcriber_model = Model(model_name,
                                   n_threads=n_threads,
+                                  use_gpu=False,
                                   **kwargs_for_whisper_params)
         
         logging.info(f"Process {os.getpid()}: Transcribing audio segment of {len(audio_segment) / constants.WHISPER_SAMPLE_RATE:.2f} seconds...")

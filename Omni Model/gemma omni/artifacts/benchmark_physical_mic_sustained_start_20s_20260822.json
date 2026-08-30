@@ -1,0 +1,168 @@
+{
+  "transcript": "FUCK FUCKED I don't think I caught that. Could you say it again? I don't think I caught that. Could you say it again? I don't think I caught that. Could you say it again?",
+  "commits": [
+    [
+      0,
+      "FUCK"
+    ],
+    [
+      1,
+      "FUCKED"
+    ],
+    [
+      2,
+      "I don't think I caught that. Could you say it again?"
+    ],
+    [
+      3,
+      "I don't think I caught that. Could you say it again?"
+    ],
+    [
+      4,
+      "I don't think I caught that. Could you say it again?"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 1.77,
+      "hard_split": false,
+      "queue_wait_s": 3.291596658527851e-05,
+      "completion_s": 0.46071625011973083,
+      "text": "FUCK",
+      "timing": {
+        "audio_s": 1.77,
+        "audio_tokens": 17,
+        "generated_tokens": 2,
+        "front_end_s": 0.21140599995851517,
+        "prepare_s": 0.2270662090741098,
+        "ttft_s": 0.18886808305978775,
+        "generation_s": 0.23266412504017353,
+        "total_s": 0.46045908401720226
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 3.09,
+      "hard_split": false,
+      "queue_wait_s": 6.016693077981472e-05,
+      "completion_s": 0.38643800001591444,
+      "text": "FUCKED",
+      "timing": {
+        "audio_s": 3.09,
+        "audio_tokens": 31,
+        "generated_tokens": 3,
+        "front_end_s": 0.08570158295333385,
+        "prepare_s": 0.12419962487183511,
+        "ttft_s": 0.20568983303382993,
+        "generation_s": 0.26201829221099615,
+        "total_s": 0.38626262499019504
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 1.47,
+      "hard_split": false,
+      "queue_wait_s": 3.36251687258482e-05,
+      "completion_s": 0.5517522501759231,
+      "text": "I don't think I caught that. Could you say it again?",
+      "timing": {
+        "audio_s": 1.47,
+        "audio_tokens": 14,
+        "generated_tokens": 15,
+        "front_end_s": 0.07158829178661108,
+        "prepare_s": 0.08285229187458754,
+        "ttft_s": 0.18866316694766283,
+        "generation_s": 0.46865066699683666,
+        "total_s": 0.5515833338722587
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 1.59,
+      "hard_split": false,
+      "queue_wait_s": 3.504101186990738e-05,
+      "completion_s": 0.5346898750867695,
+      "text": "I don't think I caught that. Could you say it again?",
+      "timing": {
+        "audio_s": 1.59,
+        "audio_tokens": 16,
+        "generated_tokens": 15,
+        "front_end_s": 0.07416762504726648,
+        "prepare_s": 0.08390749990940094,
+        "ttft_s": 0.16982612502761185,
+        "generation_s": 0.4505697500426322,
+        "total_s": 0.5345466670114547
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 1.77,
+      "hard_split": false,
+      "queue_wait_s": 2.89171002805233e-05,
+      "completion_s": 0.5417961250059307,
+      "text": "I don't think I caught that. Could you say it again?",
+      "timing": {
+        "audio_s": 1.77,
+        "audio_tokens": 17,
+        "generated_tokens": 15,
+        "front_end_s": 0.05362812499515712,
+        "prepare_s": 0.06431249994784594,
+        "ttft_s": 0.1888331661466509,
+        "generation_s": 0.47711395798251033,
+        "total_s": 0.5414628749713302
+      }
+    }
+  ],
+  "packets": 662,
+  "samples_published": 317760,
+  "samples_endpoint_processed": 317760,
+  "samples_modelled": 155040,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 162720,
+  "turn_queue_high_watermark": 1,
+  "hard_splits": 0,
+  "vad_backend": "energy",
+  "vad_mode": null,
+  "vad_speech_frames": 132,
+  "vad_non_speech_frames": 530,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 5,
+  "endpoint_rms": 0.004626455716788769,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "microphone",
+  "audio_s": 19.86,
+  "model_load_s": 7.08483004104346,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 20.139859416987747,
+  "drain_s": 0.04640758386813104,
+  "paced": true,
+  "microphone": {
+    "samples_captured": 317760,
+    "packets_captured": 662,
+    "queue_high_watermark": 1,
+    "status_events": [],
+    "callback_error": null
+  },
+  "calibration": {
+    "seconds": 1.5,
+    "frames": 50,
+    "median_rms": 0.0023132278583943844,
+    "threshold_rms": 0.004626455716788769,
+    "microphone": {
+      "samples_captured": 24000,
+      "packets_captured": 50,
+      "queue_high_watermark": 1,
+      "status_events": [],
+      "callback_error": null
+    }
+  },
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true
+}

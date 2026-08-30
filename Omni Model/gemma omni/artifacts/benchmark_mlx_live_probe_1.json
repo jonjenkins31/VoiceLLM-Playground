@@ -1,0 +1,42 @@
+{
+  "format": "gemma-mlx-audio-timing-v1",
+  "architecture": {
+    "graph": "cached_MiniCPM_frontend->linear2->Gemma_MLX_4bit",
+    "cache_excludes_audio_encoder": false,
+    "live_audio_front_end": true,
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+    "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_trained_1k.npz",
+    "temperature": 0.0
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 23,
+    "word_edits": 0,
+    "wer": 0.0,
+    "word_retention": 1.0,
+    "exact_utterances": 1,
+    "exact_ratio": 1.0,
+    "generated_tokens": 35,
+    "model_load_s": 7.461387,
+    "front_end_load_s": 6.544808,
+    "evaluation_s": 2.037494
+  },
+  "rows": [
+    {
+      "id": "2277-149896-0000",
+      "reference": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HIS WIFE'S ACTION THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "hypothesis": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HIS WIFE'S ACTION THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "edits": 0,
+      "reference_words": 23,
+      "audio_frames": 66,
+      "generated_tokens": 35,
+      "front_end_s": 0.405785,
+      "prepare_s": 0.475214,
+      "ttft_s": 0.923426,
+      "decode_after_first_s": 0.637097,
+      "generation_s": 1.560522,
+      "total_s": 2.035738
+    }
+  ]
+}

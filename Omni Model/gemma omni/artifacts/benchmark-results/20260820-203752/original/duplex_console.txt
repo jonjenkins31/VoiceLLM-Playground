@@ -1,0 +1,25 @@
+status: loading engine (~12GB, takes a while)…
+status: starting duplex session…
+status: session live — model decides at 1Hz
+  [listen]    337ms  
+  [listen]    250ms  
+  [listen]    162ms  
+  [listen]    174ms  
+  [listen]    170ms  
+  [SPEAK ]    386ms   The capital of France is
+  [SPEAK ]    458ms   Paris.
+  [SPEAK ]    367ms  
+  [listen]    440ms  
+  [listen]    253ms  
+  [listen]    185ms  
+  [listen]    229ms  
+  [listen]    204ms  
+  [listen]    351ms  
+
+15s elapsed — stopping session…
+  [listen]    204ms  
+status: session ended
+
+selftest summary: 15 frames pushed (5s speech, then silence) -> 12 listen, 3 SPEAK
+engine log: /Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/Full Duplex/runtime/engine.log
+RESULT: the model chose to speak — native duplex CONFIRMED

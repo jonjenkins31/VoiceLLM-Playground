@@ -1,0 +1,79 @@
+[
+  {
+    "wer": 35.19,
+    "edits": 341,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.npz",
+    "scale": "divided",
+    "seconds": 58.1
+  },
+  {
+    "wer": 33.33,
+    "edits": 323,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.step001000.npz",
+    "scale": "divided",
+    "seconds": 52.0
+  },
+  {
+    "wer": 36.22,
+    "edits": 351,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.step002000.npz",
+    "scale": "divided",
+    "seconds": 53.2
+  },
+  {
+    "wer": 33.75,
+    "edits": 327,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the lunatic classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.step003000.npz",
+    "scale": "divided",
+    "seconds": 54.2
+  },
+  {
+    "wer": 35.91,
+    "edits": 348,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.step004000.npz",
+    "scale": "divided",
+    "seconds": 55.6
+  },
+  {
+    "wer": 37.25,
+    "edits": 361,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.step005000.npz",
+    "scale": "divided",
+    "seconds": 54.0
+  },
+  {
+    "wer": 35.19,
+    "edits": 341,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.step006000.npz",
+    "scale": "divided",
+    "seconds": 53.3
+  }
+]

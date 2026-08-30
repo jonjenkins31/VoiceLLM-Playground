@@ -1,0 +1,90 @@
+[
+  {
+    "wer": 17.96,
+    "edits": 174,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step001000.npz",
+    "scale": "divided",
+    "seconds": 59.5
+  },
+  {
+    "wer": 17.54,
+    "edits": 170,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coulter is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step002000.npz",
+    "scale": "divided",
+    "seconds": 54.4
+  },
+  {
+    "wer": 17.23,
+    "edits": 167,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step003000.npz",
+    "scale": "divided",
+    "seconds": 53.6
+  },
+  {
+    "wer": 17.13,
+    "edits": 166,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step004000.npz",
+    "scale": "divided",
+    "seconds": 53.6
+  },
+  {
+    "wer": 16.31,
+    "edits": 158,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step005000.npz",
+    "scale": "divided",
+    "seconds": 54.0
+  },
+  {
+    "wer": 16.0,
+    "edits": 155,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coulter is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step006000.npz",
+    "scale": "divided",
+    "seconds": 54.6
+  },
+  {
+    "wer": 16.72,
+    "edits": 162,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coulter is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step007000.npz",
+    "scale": "divided",
+    "seconds": 54.5
+  },
+  {
+    "wer": 15.69,
+    "edits": 152,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coulter is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256x2_k31_lr50.step008000.npz",
+    "scale": "divided",
+    "seconds": 55.0
+  }
+]

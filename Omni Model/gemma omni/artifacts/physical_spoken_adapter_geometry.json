@@ -1,0 +1,110 @@
+{
+  "format": "audio-adapter-geometry-v1",
+  "turns": [
+    {
+      "turn": "turn_0000.wav",
+      "frames": 95,
+      "qwen_norm_mean": 15.796319961547852,
+      "robust_norm_mean": 12.705953598022461,
+      "vox1375_norm_mean": 12.794062614440918,
+      "robust_vox_cos": 0.9831318259239197
+    },
+    {
+      "turn": "turn_0001.wav",
+      "frames": 18,
+      "qwen_norm_mean": 15.413387298583984,
+      "robust_norm_mean": 13.04052448272705,
+      "vox1375_norm_mean": 13.14782428741455,
+      "robust_vox_cos": 0.9823747277259827
+    },
+    {
+      "turn": "turn_0002.wav",
+      "frames": 26,
+      "qwen_norm_mean": 17.966886520385742,
+      "robust_norm_mean": 14.25578784942627,
+      "vox1375_norm_mean": 14.34052562713623,
+      "robust_vox_cos": 0.9842272996902466
+    },
+    {
+      "turn": "turn_0003.wav",
+      "frames": 26,
+      "qwen_norm_mean": 16.361215591430664,
+      "robust_norm_mean": 13.653651237487793,
+      "vox1375_norm_mean": 13.748978614807129,
+      "robust_vox_cos": 0.9837459921836853
+    },
+    {
+      "turn": "turn_0004.wav",
+      "frames": 25,
+      "qwen_norm_mean": 14.283930778503418,
+      "robust_norm_mean": 11.255858421325684,
+      "vox1375_norm_mean": 11.317630767822266,
+      "robust_vox_cos": 0.9839175343513489
+    },
+    {
+      "turn": "turn_0005.wav",
+      "frames": 60,
+      "qwen_norm_mean": 14.664061546325684,
+      "robust_norm_mean": 11.707110404968262,
+      "vox1375_norm_mean": 11.775818824768066,
+      "robust_vox_cos": 0.9834336042404175
+    },
+    {
+      "turn": "turn_0006.wav",
+      "frames": 38,
+      "qwen_norm_mean": 13.809504508972168,
+      "robust_norm_mean": 11.288392066955566,
+      "vox1375_norm_mean": 11.344155311584473,
+      "robust_vox_cos": 0.9836286306381226
+    },
+    {
+      "turn": "turn_0007.wav",
+      "frames": 14,
+      "qwen_norm_mean": 18.561100006103516,
+      "robust_norm_mean": 14.796246528625488,
+      "vox1375_norm_mean": 14.924750328063965,
+      "robust_vox_cos": 0.9827694296836853
+    },
+    {
+      "turn": "turn_0008.wav",
+      "frames": 89,
+      "qwen_norm_mean": 13.380881309509277,
+      "robust_norm_mean": 10.528892517089844,
+      "vox1375_norm_mean": 10.590149879455566,
+      "robust_vox_cos": 0.9840303063392639
+    },
+    {
+      "turn": "turn_0009.wav",
+      "frames": 25,
+      "qwen_norm_mean": 15.377691268920898,
+      "robust_norm_mean": 12.370067596435547,
+      "vox1375_norm_mean": 12.47641372680664,
+      "robust_vox_cos": 0.9828125834465027
+    }
+  ],
+  "summary": {
+    "qwen": {
+      "norm_mean": 15.066157341003418,
+      "norm_std": 6.444079875946045,
+      "norm_p05": 6.535085678100586,
+      "norm_p95": 27.06349754333496
+    },
+    "robust": {
+      "norm_mean": 12.100224494934082,
+      "norm_std": 5.941280841827393,
+      "norm_p05": 4.526246547698975,
+      "norm_p95": 23.391681671142578
+    },
+    "vox1375": {
+      "norm_mean": 12.178778648376465,
+      "norm_std": 5.987886905670166,
+      "norm_p05": 4.539982795715332,
+      "norm_p95": 23.535614013671875
+    },
+    "robust_vox": {
+      "cos_mean": 0.9835029244422913,
+      "delta_rms": 0.050468284636735916,
+      "relative_delta": 0.18942791223526
+    }
+  }
+}

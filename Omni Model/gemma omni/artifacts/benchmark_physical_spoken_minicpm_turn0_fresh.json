@@ -1,0 +1,30 @@
+{
+  "format": "minicpm-native-audio-reference-v1",
+  "architecture": "PCM->MiniCPM_Whisper->native_projector->Qwen->text",
+  "transcript_runtime_handoff": false,
+  "evaluation_only": true,
+  "model": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+  "audio": [
+    "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0000.wav"
+  ],
+  "prompt": "You are an exact English speech transcription engine. Transcribe every spoken word verbatim. Output only the transcript, with no commentary.",
+  "load_s": 1.005911,
+  "audio_prefill_s": 0.260715,
+  "decode_s": 0.551377,
+  "ttft_median_s": 0.550432,
+  "transcript": "I see.",
+  "turns": [
+    {
+      "index": 0,
+      "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_turns/turn_0000.wav",
+      "audio_prefill_s": 0.260715,
+      "decode_s": 0.551377,
+      "ttft_s": 0.550432,
+      "transcript": "I see."
+    }
+  ],
+  "reference": "",
+  "reference_words": 0,
+  "word_edits": null,
+  "wer": null
+}

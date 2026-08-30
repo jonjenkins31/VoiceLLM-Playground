@@ -1,0 +1,106 @@
+{
+  "transcript": "(The user has provided a single character, \"U\", followed by a colon and then the word \"HUH\" in what appears to be a transcription of speech, possibly with some artifacts or noise. The colon suggests a continuation or a prompt.) Since the input is incomplete and highly fragmented, I need to guess the user's intent. **Possible Interpretations:** 1. **The user is trying to say something and stopped.** 2. **The colon indicates they are waiting for a response or completion of a thought.** 3. **The input is part of a larger context that is missing.** **My (The user has provided an image or audio input that is unintelligible to me, but the text transcription of the sound appears to be \"oh you thought\" or something similar, followed by a pause or continuation.) Since the input is incomplete and unclear, I cannot provide a meaningful response. **If you would like me to help you with this, please provide:** 1. **The rest of the sentence or thought.** 2. **Context** (What is this about? Is it a quote, a song lyric, a question?). 3. **A clearer version of the audio/text.**",
+  "commits": [
+    [
+      0,
+      "(The user has provided a single character, \"U\", followed by a colon and then the word \"HUH\" in what appears to be a transcription of speech, possibly with some artifacts or noise. The colon suggests a continuation or a prompt.) Since the input is incomplete and highly fragmented, I need to guess the user's intent. **Possible Interpretations:** 1. **The user is trying to say something and stopped.** 2. **The colon indicates they are waiting for a response or completion of a thought.** 3. **The input is part of a larger context that is missing.** **My"
+    ],
+    [
+      1,
+      "(The user has provided an image or audio input that is unintelligible to me, but the text transcription of the sound appears to be \"oh you thought\" or something similar, followed by a pause or continuation.) Since the input is incomplete and unclear, I cannot provide a meaningful response. **If you would like me to help you with this, please provide:** 1. **The rest of the sentence or thought.** 2. **Context** (What is this about? Is it a quote, a song lyric, a question?). 3. **A clearer version of the audio/text.**"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 0.81,
+      "hard_split": false,
+      "queue_wait_s": 3.5125063732266426e-05,
+      "completion_s": 2.909963417099789,
+      "text": "(The user has provided a single character, \"U\", followed by a colon and then the word \"HUH\" in what appears to be a transcription of speech, possibly with some artifacts or noise. The colon suggests a continuation or a prompt.) Since the input is incomplete and highly fragmented, I need to guess the user's intent. **Possible Interpretations:** 1. **The user is trying to say something and stopped.** 2. **The colon indicates they are waiting for a response or completion of a thought.** 3. **The input is part of a larger context that is missing.** **My",
+      "timing": {
+        "audio_s": 0.81,
+        "audio_tokens": 8,
+        "generated_tokens": 128,
+        "front_end_s": 0.19898620806634426,
+        "prepare_s": 0.21213070815429091,
+        "ttft_s": 0.15672291698865592,
+        "generation_s": 2.6956563340499997,
+        "total_s": 2.9095217920839787
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 0.87,
+      "hard_split": false,
+      "queue_wait_s": 3.437511622905731e-05,
+      "completion_s": 2.59182066610083,
+      "text": "(The user has provided an image or audio input that is unintelligible to me, but the text transcription of the sound appears to be \"oh you thought\" or something similar, followed by a pause or continuation.) Since the input is incomplete and unclear, I cannot provide a meaningful response. **If you would like me to help you with this, please provide:** 1. **The rest of the sentence or thought.** 2. **Context** (What is this about? Is it a quote, a song lyric, a question?). 3. **A clearer version of the audio/text.**",
+      "timing": {
+        "audio_s": 0.87,
+        "audio_tokens": 8,
+        "generated_tokens": 125,
+        "front_end_s": 0.06863704207353294,
+        "prepare_s": 0.07662691688165069,
+        "ttft_s": 0.13908950006589293,
+        "generation_s": 2.51480458304286,
+        "total_s": 2.5914944999385625
+      }
+    }
+  ],
+  "packets": 662,
+  "samples_published": 317760,
+  "samples_endpoint_processed": 317760,
+  "samples_modelled": 26880,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 290880,
+  "turn_queue_high_watermark": 1,
+  "hard_splits": 0,
+  "vad_backend": "energy",
+  "vad_mode": null,
+  "vad_speech_frames": 18,
+  "vad_non_speech_frames": 644,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 2,
+  "start_max_spectral_flatness": 0.04,
+  "start_quality_pass_frames": 8,
+  "start_quality_rejected_frames": 0,
+  "endpoint_rms": 0.016224096529185772,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "microphone",
+  "audio_s": 19.86,
+  "model_load_s": 7.318637665826827,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 20.142635749885812,
+  "drain_s": 0.00010750000365078449,
+  "paced": true,
+  "microphone": {
+    "samples_captured": 317760,
+    "packets_captured": 662,
+    "queue_high_watermark": 2,
+    "status_events": [],
+    "callback_error": null
+  },
+  "capture_wav": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_mic_spectral_gate_20s_20260822.wav",
+  "calibration": {
+    "seconds": 1.5,
+    "frames": 50,
+    "median_rms": 0.008112048264592886,
+    "threshold_rms": 0.016224096529185772,
+    "microphone": {
+      "samples_captured": 24000,
+      "packets_captured": 50,
+      "queue_high_watermark": 1,
+      "status_events": [],
+      "callback_error": null
+    }
+  },
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true
+}

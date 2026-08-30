@@ -1,0 +1,91 @@
+whisper_init_from_file_with_params_no_state: loading model from '/Users/jonathanjenkins/Library/Application Support/pywhispercpp/models/ggml-large-v3-turbo.bin'
+whisper_init_with_params_no_state: use gpu    = 1
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 0.031 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 26800.60 MB
+whisper_init_with_params_no_state: devices    = 3
+whisper_init_with_params_no_state: backends   = 3
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51866
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 1280
+whisper_model_load: n_audio_head  = 20
+whisper_model_load: n_audio_layer = 32
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 1280
+whisper_model_load: n_text_head   = 20
+whisper_model_load: n_text_layer  = 4
+whisper_model_load: n_mels        = 128
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 5 (large v3)
+whisper_model_load: adding 1609 extra tokens
+whisper_model_load: n_langs       = 100
+whisper_model_load:         MTL0 total size =  1623.92 MB
+whisper_model_load: model size    = 1623.92 MB
+whisper_backend_init_gpu: device 0: MTL0 (type: 1)
+whisper_backend_init_gpu: found GPU device 0: MTL0 (type: 1, cnt: 0)
+whisper_backend_init_gpu: using MTL0 backend
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M1 Max
+ggml_metal_init: picking default device: Apple M1 Max
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+whisper_backend_init: using BLAS backend
+whisper_init_state: kv self size  =   10.49 MB
+whisper_init_state: kv cross size =   31.46 MB
+whisper_init_state: kv pad  size  =    7.86 MB
+whisper_init_state: compute buffer (conv)   =   37.69 MB
+whisper_init_state: compute buffer (encode) =   67.31 MB
+whisper_init_state: compute buffer (cross)  =   63.03 MB
+whisper_init_state: compute buffer (decode) =  100.04 MB
+audio: jfk_moon_full.wav, 150s @ 16000Hz   model: large-v3-turbo   decode every 2.0s (simulated)
+Loading STT model: large-v3-turbo
+       2/150s   decodes 1   committed 0   buffer  2.0s        4/150s   decodes 2   committed 0   buffer  4.0s        6/150s   decodes 3   committed 1   buffer  2.0s        8/150s   decodes 4   committed 1   buffer  4.0s       10/150s   decodes 5   committed 1   buffer  6.0s       12/150s   decodes 6   committed 1   buffer  8.0s       14/150s   decodes 7   committed 1   buffer 10.0s       16/150s   decodes 8   committed 1   buffer 12.0s       18/150s   decodes 9   committed 1   buffer 14.0s       20/150s   decodes 10   committed 1   buffer 16.0s       22/150s   decodes 11   committed 1   buffer 18.0s       24/150s   decodes 12   committed 1   buffer 20.0s       26/150s   decodes 13   committed 1   buffer 22.0s       28/150s   decodes 14   committed 1   buffer 24.0s       30/150s   decodes 15   committed 2   buffer  4.0s       32/150s   decodes 16   committed 3   buffer  6.0s       34/150s   decodes 17   committed 3   buffer  8.0s       36/150s   decodes 18   committed 3   buffer 10.0s       38/150s   decodes 19   committed 3   buffer 12.0s       40/150s   decodes 20   committed 3   buffer 14.0s       42/150s   decodes 21   committed 3   buffer 16.0s       44/150s   decodes 22   committed 3   buffer 18.0s       46/150s   decodes 23   committed 3   buffer 20.0s       48/150s   decodes 24   committed 3   buffer 22.0s       50/150s   decodes 25   committed 3   buffer 24.0s       52/150s   decodes 26   committed 4   buffer  3.0s       54/150s   decodes 27   committed 4   buffer  5.0s       56/150s   decodes 28   committed 4   buffer  7.0s       58/150s   decodes 29   committed 4   buffer  9.0s       60/150s   decodes 30   committed 4   buffer 11.0s       62/150s   decodes 31   committed 5   buffer  3.0s       64/150s   decodes 32   committed 5   buffer  5.0s       66/150s   decodes 33   committed 6   buffer  7.0s       68/150s   decodes 34   committed 6   buffer  9.0s       70/150s   decodes 35   committed 6   buffer 11.0s       72/150s   decodes 36   committed 6   buffer 13.0s       74/150s   decodes 37   committed 6   buffer 15.0s       76/150s   decodes 38   committed 6   buffer 17.0s       78/150s   decodes 39   committed 6   buffer 19.0s       80/150s   decodes 40   committed 6   buffer 21.0s       82/150s   decodes 41   committed 6   buffer 23.0s       84/150s   decodes 42   committed 6   buffer 25.0s       86/150s   decodes 43   committed 7   buffer 12.0s       88/150s   decodes 44   committed 7   buffer 14.0s       90/150s   decodes 45   committed 7   buffer 16.0s       92/150s   decodes 46   committed 7   buffer 18.0s       94/150s   decodes 47   committed 7   buffer 20.0s       96/150s   decodes 48   committed 7   buffer 22.0s       98/150s   decodes 49   committed 7   buffer 24.0s      100/150s   decodes 50   committed 8   buffer 12.5s      102/150s   decodes 51   committed 8   buffer 14.5s      104/150s   decodes 52   committed 9   buffer  2.8s      106/150s   decodes 53   committed 9   buffer  4.8s      108/150s   decodes 54   committed 9   buffer  6.8s      110/150s   decodes 55   committed 9   buffer  8.8s      112/150s   decodes 56   committed 9   buffer 10.8s      114/150s   decodes 57   committed 10   buffer  6.1s      116/150s   decodes 58   committed 10   buffer  8.1s      118/150s   decodes 59   committed 10   buffer 10.1s      120/150s   decodes 60   committed 10   buffer 12.1s      122/150s   decodes 61   committed 10   buffer 14.1s      124/150s   decodes 62   committed 11   buffer  5.6s      126/150s   decodes 63   committed 11   buffer  7.6s      128/150s   decodes 64   committed 11   buffer  9.6s      130/150s   decodes 65   committed 11   buffer 11.6s      132/150s   decodes 66   committed 11   buffer 13.6s      134/150s   decodes 67   committed 12   buffer  6.6s      136/150s   decodes 68   committed 12   buffer  8.6s      138/150s   decodes 69   committed 12   buffer 10.6s      140/150s   decodes 70   committed 12   buffer 12.6s      142/150s   decodes 71   committed 12   buffer 14.6s      144/150s   decodes 72   committed 13   buffer  3.0s      146/150s   decodes 73   committed 13   buffer  5.0s      148/150s   decodes 74   committed 13   buffer  7.0s      150/150s   decodes 75   committed 13   buffer  9.0s ggml_metal_free: deallocating
+
+  replay done in 51s wall (2.9x realtime), 14 sentences committed
+  behind-live lag: median 12.0s, p90 22.0s (uncommitted audio in the window — how far commits trail speech)
+
+── vs ORACLE (same model, one offline pass over the same audio)
+  coverage     99.7%   (words the model heard that reached a commit)
+  duplication   0.3%   (committed words with no counterpart — repeats)
+  order ratio  99.7%
+── vs shipped reference transcript: STREAMING vs FILE method
+   (file = one offline pass over the whole recording — the
+    accuracy ceiling; what file_transcription examples do)
+  file (offline, whole recording)   coverage  96.4%
+  streaming (this pipeline, live)   coverage  96.1%
+  cost of streaming                  +0.3 points
+
+── boundary decisions (trim / residue-strip)
+  TRIM  cut  4.00s  ledger_left=[]  …President Pitsa?
+  TRIM  cut  0.00s  ledger_left=[and I will assure you that my first]  … you that my first lecture will be very brief.
+  TRIM  cut 10.00s  ledger_left=[]  …ar, in an age of both knowledge and ignorance.
+  TRIM  cut  0.00s  ledger_left=[The greater our knowledge increases, the greater our]  … increases, the greater our ignorance unfolds.
+  TRIM  cut 13.72s  ledger_left=[]  …ill far outstrip our collective comprehension.
+  TRIM  cut  6.76s  ledger_left=[]  …fully grasp how far and how fast we have come.
+  TRIM  cut 10.42s  ledger_left=[but a half a century.]  …istory in a time span of but a half a century.
+  TRIM  cut  9.00s  ledger_left=[advanced men had learned to use the skins]  …ned to use the skins of animals to cover them.
+  TRIM  cut 13.60s  ledger_left=[]  …his caves to construct other kinds of shelter.
+
+── where the differences are (oracle vs committed)
+  MISSING after '…president':  [pitzer]  → got [pitsa]
+
+PASS: pipeline kept the speech (thresholds: coverage ≥96%, duplication ≤4%)

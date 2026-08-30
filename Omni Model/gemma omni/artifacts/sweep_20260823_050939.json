@@ -1,0 +1,68 @@
+[
+  {
+    "wer": 31.99,
+    "edits": 310,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the older classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_refine_lr5.npz",
+    "scale": "divided",
+    "seconds": 59.5
+  },
+  {
+    "wer": 32.82,
+    "edits": 318,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the older classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_refine_lr5.step001000.npz",
+    "scale": "divided",
+    "seconds": 51.8
+  },
+  {
+    "wer": 32.09,
+    "edits": 311,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the older classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_refine_lr5.step002000.npz",
+    "scale": "divided",
+    "seconds": 54.7
+  },
+  {
+    "wer": 33.02,
+    "edits": 320,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the older classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_refine_lr5.step003000.npz",
+    "scale": "divided",
+    "seconds": 52.9
+  },
+  {
+    "wer": 32.61,
+    "edits": 316,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the older classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_refine_lr5.step004000.npz",
+    "scale": "divided",
+    "seconds": 53.4
+  },
+  {
+    "wer": 31.99,
+    "edits": 310,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the older classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_swiglu_refine_lr5.step005000.npz",
+    "scale": "divided",
+    "seconds": 53.4
+  }
+]

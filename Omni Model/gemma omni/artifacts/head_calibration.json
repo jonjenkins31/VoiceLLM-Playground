@@ -1,0 +1,25 @@
+{
+  "overlap": {
+    "threshold": 1.0,
+    "precision": 82.8,
+    "recall": 60.8,
+    "f1": 70.1,
+    "note": "barge-in signal; high precision matters more than recall \u2014 a false barge-in interrupts the agent wrongly"
+  },
+  "speaker_change": {
+    "threshold": 1.0,
+    "precision": 33.9,
+    "recall": 41.7,
+    "f1": 37.4,
+    "tolerance_frames": 2,
+    "note": "WEAK. usable only smoothed/aggregated over a turn"
+  },
+  "turn_end": {
+    "threshold": 2.0,
+    "precision": 48.5,
+    "recall": 39.9,
+    "f1": 43.8,
+    "tolerance_frames": 2,
+    "note": "WEAK vs the existing Silero+energy endpointer; not a replacement"
+  }
+}

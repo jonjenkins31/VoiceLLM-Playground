@@ -1,0 +1,79 @@
+[
+  {
+    "wer": 42.72,
+    "edits": 414,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mrs Kohler is the apost of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096c.npz",
+    "scale": "divided",
+    "seconds": 59.9
+  },
+  {
+    "wer": 74.61,
+    "edits": 723,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Currier is the apost on the littered courses and I regard to account his course.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096c.step002500.npz",
+    "scale": "divided",
+    "seconds": 54.2
+  },
+  {
+    "wer": 66.15,
+    "edits": 641,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Porter was the apost of the order classes and I regarding to comment his costor",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096c.step005000.npz",
+    "scale": "divided",
+    "seconds": 55.7
+  },
+  {
+    "wer": 52.43,
+    "edits": 508,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Kohler is the apostol of the undert classes and we are glad to commend his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096c.step007500.npz",
+    "scale": "divided",
+    "seconds": 53.7
+  },
+  {
+    "wer": 46.34,
+    "edits": 449,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and I were glad to come his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096c.step010000.npz",
+    "scale": "divided",
+    "seconds": 53.9
+  },
+  {
+    "wer": 44.27,
+    "edits": 429,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Kohler was the apost of the middle classes and we were glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096c.step012500.npz",
+    "scale": "divided",
+    "seconds": 54.4
+  },
+  {
+    "wer": 42.72,
+    "edits": 414,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mrs Kohler is the apost of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096c.step015000.npz",
+    "scale": "divided",
+    "seconds": 53.9
+  }
+]

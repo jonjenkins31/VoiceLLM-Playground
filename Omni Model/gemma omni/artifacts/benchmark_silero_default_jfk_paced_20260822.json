@@ -1,0 +1,250 @@
+{
+  "transcript": "WE CHOOSE TO GO TO THE MOON IN THIS DETACHED AND DO THE OTHER THINGS NOT BECAUSE THEY ARE EASY BUT BECAUSE THEY ARE HARD BECAUSE THOUGH THAT thought Thinking Process: 1. **Analyze the input:** The user has provided a sequence of characters that appears to be a transcription or a garbled representation of speech: \"\u2020 O U \u2020 \u2020\". The symbols are likely meant to represent letters or sounds. 2. **Interpret the symbols (if possible):** * \"\u2020\" often represents a cross or a tombstone, but in the context of speech transcription (especially if it's meant to be a phonetic representation or a keyboard input error), it might represent a specific sound or letter. * If I assume the user is trying WELL SERVED TO ORGANIZED AND MEASURE THE BEST OH ENERGY'S AND SKILLS BECAUSE SHALL THERE BE ONE THAT WE'RE WILLING TO ACCEPT ONE WE ARE UNWILLING TO POSTONE AND ONE WE INTEND TO WIN AND THE OTHERS TOO",
+  "commits": [
+    [
+      0,
+      "WE CHOOSE TO GO TO THE MOON IN THIS DETACHED AND DO THE OTHER THINGS NOT BECAUSE THEY ARE EASY BUT BECAUSE THEY ARE HARD"
+    ],
+    [
+      1,
+      "BECAUSE THOUGH THAT"
+    ],
+    [
+      2,
+      "thought Thinking Process: 1. **Analyze the input:** The user has provided a sequence of characters that appears to be a transcription or a garbled representation of speech: \"\u2020 O U \u2020 \u2020\". The symbols are likely meant to represent letters or sounds. 2. **Interpret the symbols (if possible):** * \"\u2020\" often represents a cross or a tombstone, but in the context of speech transcription (especially if it's meant to be a phonetic representation or a keyboard input error), it might represent a specific sound or letter. * If I assume the user is trying"
+    ],
+    [
+      3,
+      "WELL SERVED TO ORGANIZED AND MEASURE THE BEST"
+    ],
+    [
+      4,
+      "OH ENERGY'S AND SKILLS"
+    ],
+    [
+      5,
+      "BECAUSE"
+    ],
+    [
+      6,
+      "SHALL THERE BE ONE THAT WE'RE WILLING TO ACCEPT"
+    ],
+    [
+      7,
+      "ONE WE ARE UNWILLING TO POSTONE"
+    ],
+    [
+      8,
+      "AND ONE WE INTEND TO WIN AND THE OTHERS TOO"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 8.04,
+      "hard_split": false,
+      "queue_wait_s": 6.337510421872139e-05,
+      "completion_s": 1.0595259580295533,
+      "text": "WE CHOOSE TO GO TO THE MOON IN THIS DETACHED AND DO THE OTHER THINGS NOT BECAUSE THEY ARE EASY BUT BECAUSE THEY ARE HARD",
+      "timing": {
+        "audio_s": 8.04,
+        "audio_tokens": 80,
+        "generated_tokens": 29,
+        "front_end_s": 0.2559102908708155,
+        "prepare_s": 0.2788248329889029,
+        "ttft_s": 0.22565091704018414,
+        "generation_s": 0.7795865419320762,
+        "total_s": 1.0591168329119682
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.08,
+      "hard_split": false,
+      "queue_wait_s": 5.150004290044308e-05,
+      "completion_s": 0.24002012494020164,
+      "text": "BECAUSE THOUGH THAT",
+      "timing": {
+        "audio_s": 1.08,
+        "audio_tokens": 10,
+        "generated_tokens": 5,
+        "front_end_s": 0.053266749950125813,
+        "prepare_s": 0.05417124996893108,
+        "ttft_s": 0.09051504102535546,
+        "generation_s": 0.18565445812419057,
+        "total_s": 0.23985579190775752
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 0.81,
+      "hard_split": false,
+      "queue_wait_s": 5.487492308020592e-05,
+      "completion_s": 2.555907916976139,
+      "text": "thought Thinking Process: 1. **Analyze the input:** The user has provided a sequence of characters that appears to be a transcription or a garbled representation of speech: \"\u2020 O U \u2020 \u2020\". The symbols are likely meant to represent letters or sounds. 2. **Interpret the symbols (if possible):** * \"\u2020\" often represents a cross or a tombstone, but in the context of speech transcription (especially if it's meant to be a phonetic representation or a keyboard input error), it might represent a specific sound or letter. * If I assume the user is trying",
+      "timing": {
+        "audio_s": 0.81,
+        "audio_tokens": 8,
+        "generated_tokens": 128,
+        "front_end_s": 0.046522292075678706,
+        "prepare_s": 0.047259582905098796,
+        "ttft_s": 0.08623741590417922,
+        "generation_s": 2.5081683329772204,
+        "total_s": 2.5554476249963045
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 3.36,
+      "hard_split": false,
+      "queue_wait_s": 4.14170790463686e-05,
+      "completion_s": 0.4886256670579314,
+      "text": "WELL SERVED TO ORGANIZED AND MEASURE THE BEST",
+      "timing": {
+        "audio_s": 3.36,
+        "audio_tokens": 33,
+        "generated_tokens": 11,
+        "front_end_s": 0.07624129205942154,
+        "prepare_s": 0.09489470813423395,
+        "ttft_s": 0.18531233305111527,
+        "generation_s": 0.39352549985051155,
+        "total_s": 0.4884658749215305
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 1.56,
+      "hard_split": false,
+      "queue_wait_s": 3.829179331660271e-05,
+      "completion_s": 0.38242166698910296,
+      "text": "OH ENERGY'S AND SKILLS",
+      "timing": {
+        "audio_s": 1.56,
+        "audio_tokens": 15,
+        "generated_tokens": 7,
+        "front_end_s": 0.06976537499576807,
+        "prepare_s": 0.0787896669935435,
+        "ttft_s": 0.17128966702148318,
+        "generation_s": 0.3034563330002129,
+        "total_s": 0.38228395790793
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 0.75,
+      "hard_split": false,
+      "queue_wait_s": 3.495789133012295e-05,
+      "completion_s": 0.1803474158514291,
+      "text": "BECAUSE",
+      "timing": {
+        "audio_s": 0.75,
+        "audio_tokens": 7,
+        "generated_tokens": 2,
+        "front_end_s": 0.05263533303514123,
+        "prepare_s": 0.05339183285832405,
+        "ttft_s": 0.08891908288933337,
+        "generation_s": 0.12682524998672307,
+        "total_s": 0.18023808300495148
+      }
+    },
+    {
+      "index": 6,
+      "audio_s": 2.73,
+      "hard_split": false,
+      "queue_wait_s": 5.100015550851822e-05,
+      "completion_s": 0.5446079580578953,
+      "text": "SHALL THERE BE ONE THAT WE'RE WILLING TO ACCEPT",
+      "timing": {
+        "audio_s": 2.73,
+        "audio_tokens": 27,
+        "generated_tokens": 12,
+        "front_end_s": 0.08348595816642046,
+        "prepare_s": 0.12630154099315405,
+        "ttft_s": 0.18847016617655754,
+        "generation_s": 0.4180800411850214,
+        "total_s": 0.5444270411971956
+      }
+    },
+    {
+      "index": 7,
+      "audio_s": 2.73,
+      "hard_split": false,
+      "queue_wait_s": 6.262492388486862e-05,
+      "completion_s": 0.48436849983409047,
+      "text": "ONE WE ARE UNWILLING TO POSTONE",
+      "timing": {
+        "audio_s": 2.73,
+        "audio_tokens": 27,
+        "generated_tokens": 9,
+        "front_end_s": 0.06206024996936321,
+        "prepare_s": 0.10100854095071554,
+        "ttft_s": 0.211540374904871,
+        "generation_s": 0.38311429182067513,
+        "total_s": 0.4841727497987449
+      }
+    },
+    {
+      "index": 8,
+      "audio_s": 3.39,
+      "hard_split": false,
+      "queue_wait_s": 4.6459026634693146e-05,
+      "completion_s": 0.5908242920413613,
+      "text": "AND ONE WE INTEND TO WIN AND THE OTHERS TOO",
+      "timing": {
+        "audio_s": 3.39,
+        "audio_tokens": 34,
+        "generated_tokens": 12,
+        "front_end_s": 0.08080620807595551,
+        "prepare_s": 0.10813783318735659,
+        "ttft_s": 0.22504837485030293,
+        "generation_s": 0.48249058285728097,
+        "total_s": 0.5906628749798983
+      }
+    }
+  ],
+  "packets": 903,
+  "samples_published": 433424,
+  "samples_endpoint_processed": 433424,
+  "samples_modelled": 391200,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 42224,
+  "turn_queue_high_watermark": 1,
+  "hard_splits": 0,
+  "vad_backend": "silero",
+  "vad_mode": null,
+  "silero_model": "/Users/jonathanjenkins/models/gemma-audio-adapter/silero_vad_16k_op15.onnx",
+  "silero_threshold": 0.3,
+  "silero_probability_mean": 0.4562100968091591,
+  "silero_probability_max": 0.9890269041061401,
+  "vad_speech_frames": 574,
+  "vad_non_speech_frames": 329,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 9,
+  "start_max_spectral_flatness": 0.04,
+  "start_quality_pass_frames": 39,
+  "start_quality_rejected_frames": 0,
+  "endpoint_rms": 0.0,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/PywisperCpp/samples/jfk_moon.wav",
+  "audio_s": 27.089,
+  "model_load_s": 7.078775124857202,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 27.098419167101383,
+  "drain_s": 0.00034483312629163265,
+  "paced": true,
+  "microphone": null,
+  "capture_wav": null,
+  "calibration": null,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills, because that challenge is one that we are willing to accept, one we are unwilling to postpone, and one which we intend to win, and the others, too.",
+  "word_edits": 103,
+  "reference_words": 69,
+  "wer": 1.4927536231884058
+}

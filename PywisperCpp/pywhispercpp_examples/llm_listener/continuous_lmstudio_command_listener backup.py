@@ -49,8 +49,8 @@ from pywhispercpp_examples.common import build_model, segments_text
 # ---------------------------------------------------------------------------
 
 # STT models. Keep MODEL_FAST small for responsiveness.
-MODEL_FAST = "base.en"
-MODEL_ACCURATE = "medium.en"
+MODEL_FAST = "medium.en"
+MODEL_ACCURATE = "large-v3-turbo"
 USE_SECOND_PASS_FOR_DIRECTED_COMMANDS = True
 PRELOAD_ACCURATE_MODEL = False
 

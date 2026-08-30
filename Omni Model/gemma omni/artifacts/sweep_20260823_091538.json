@@ -1,0 +1,90 @@
+[
+  {
+    "wer": 21.98,
+    "edits": 213,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step001000.npz",
+    "scale": "divided",
+    "seconds": 56.3
+  },
+  {
+    "wer": 21.05,
+    "edits": 204,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step002000.npz",
+    "scale": "divided",
+    "seconds": 55.1
+  },
+  {
+    "wer": 20.85,
+    "edits": 202,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step003000.npz",
+    "scale": "divided",
+    "seconds": 54.1
+  },
+  {
+    "wer": 20.12,
+    "edits": 195,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step004000.npz",
+    "scale": "divided",
+    "seconds": 53.9
+  },
+  {
+    "wer": 20.02,
+    "edits": 194,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step005000.npz",
+    "scale": "divided",
+    "seconds": 53.9
+  },
+  {
+    "wer": 19.5,
+    "edits": 189,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step006000.npz",
+    "scale": "divided",
+    "seconds": 53.8
+  },
+  {
+    "wer": 19.4,
+    "edits": 188,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step007000.npz",
+    "scale": "divided",
+    "seconds": 54.0
+  },
+  {
+    "wer": 18.78,
+    "edits": 182,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_temporal256_lr100.step008000.npz",
+    "scale": "divided",
+    "seconds": 56.3
+  }
+]

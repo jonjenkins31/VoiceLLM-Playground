@@ -1,0 +1,9 @@
+rich>=13
+numpy
+scipy
+sounddevice
+soundfile
+webrtcvad
+pywhispercpp
+llama-cpp-python
+kokoro

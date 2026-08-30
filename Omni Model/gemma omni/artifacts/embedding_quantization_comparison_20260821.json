@@ -1,0 +1,46 @@
+{
+  "format": "gemma-embedding-quantization-comparison-v1",
+  "mlx": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx/model.safetensors",
+  "gguf": "/Users/jonathanjenkins/.lmstudio/models/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
+  "rows": 262144,
+  "width": 2560,
+  "cosine": {
+    "min": 0.9888152480125427,
+    "p0_1": 0.9928281307220459,
+    "p1": 0.9931914806365967,
+    "p5": 0.9946867227554321,
+    "median": 0.9955924153327942,
+    "mean": 0.9954817295074463,
+    "p95": 0.9959146976470947,
+    "p99": 0.9960281252861023,
+    "p99_9": 0.9961521625518799,
+    "max": 0.9963967204093933
+  },
+  "cosine_fraction_gt_0_999": 0.0,
+  "cosine_fraction_gt_0_99": 0.9999885559082031,
+  "norm_ratio_mlx_over_gguf": {
+    "min": 0.9925315976142883,
+    "p0_1": 0.9950993061065674,
+    "p1": 0.9965234994888306,
+    "p5": 0.9978049993515015,
+    "median": 1.0009372234344482,
+    "mean": 1.000962257385254,
+    "p95": 1.0041946172714233,
+    "p99": 1.005661964416504,
+    "p99_9": 1.0074197053909302,
+    "max": 1.0113383531570435
+  },
+  "relative_l2_mlx_vs_gguf": {
+    "min": 0.08515399694442749,
+    "p0_1": 0.08777473121881485,
+    "p1": 0.08917414397001266,
+    "p5": 0.09044250100851059,
+    "median": 0.09395010024309158,
+    "mean": 0.09500709176063538,
+    "p95": 0.10320457816123962,
+    "p99": 0.1169663816690445,
+    "p99_9": 0.12010017782449722,
+    "max": 0.15075308084487915
+  },
+  "per_row": "/Users/jonathanjenkins/GITHUB/jaeger_agent_omni/research/embedding_quantization_comparison_20260821.npz"
+}

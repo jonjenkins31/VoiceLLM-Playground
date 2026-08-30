@@ -1,0 +1,27 @@
+{
+  "batch": {
+    "clips": 24,
+    "audio_seconds": 178.1,
+    "stages": {
+      "encode": {
+        "median_ms": 72.0,
+        "p90_ms": 123.7,
+        "share_pct": 92.5
+      },
+      "adapt": {
+        "median_ms": 5.5,
+        "p90_ms": 10.4,
+        "share_pct": 7.5
+      }
+    },
+    "total_median_ms": 77.5,
+    "rtf": 0.0115
+  },
+  "streaming": {
+    "chunk_seconds": 0.32,
+    "per_chunk_median_ms": 54.4,
+    "per_chunk_p90_ms": 115.8,
+    "tail_after_speech_median_ms": 79.1,
+    "keeps_up": true
+  }
+}

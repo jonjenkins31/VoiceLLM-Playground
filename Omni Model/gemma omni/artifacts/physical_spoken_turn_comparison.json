@@ -1,0 +1,351 @@
+{
+  "format": "physical-spoken-turn-comparison-v1",
+  "reference_origin": "evaluation-only large-v3-turbo pseudo-reference manually segmented; never model input or training target",
+  "models": {
+    "gemma_robust": {
+      "all_turns": {
+        "turns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reference_words": 88,
+        "word_edits": 15,
+        "wer": 0.17045454545454544
+      },
+      "matched_short_turns_1_to_7": {
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "reference_words": 43,
+        "word_edits": 8,
+        "wer": 0.18604651162790697
+      },
+      "rows": [
+        {
+          "index": 0,
+          "reference": "It varies by plant. Some need direct sunlight, while others prefer shade. Research is important. I see.",
+          "hypothesis": "IT VARIES BY PLAN SOMEBODY NEED DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE",
+          "reference_words": 17,
+          "word_edits": 2,
+          "wer": 0.11764705882352941
+        },
+        {
+          "index": 1,
+          "reference": "Do you fertilize your plants?",
+          "hypothesis": "DEERBITALISE YOUR PLANTS",
+          "reference_words": 5,
+          "word_edits": 3,
+          "wer": 0.6
+        },
+        {
+          "index": 2,
+          "reference": "Yes, but not too often.",
+          "hypothesis": "YES BUT NOT TOO OFTEN",
+          "reference_words": 5,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 3,
+          "reference": "Overfertilizing can harm plants.",
+          "hypothesis": "OVER FURTILIZING CAN HARM PLANTS",
+          "reference_words": 4,
+          "word_edits": 2,
+          "wer": 0.5
+        },
+        {
+          "index": 4,
+          "reference": "What kind of pots do you use?",
+          "hypothesis": "WHAT KIND OF POTS DO YOU USE",
+          "reference_words": 7,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 5,
+          "reference": "Just standard terracotta pots. Is there a better option? Depends on the plant.",
+          "hypothesis": "JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT",
+          "reference_words": 13,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 6,
+          "reference": "Some prefer plastic pots that retain moisture better.",
+          "hypothesis": "SOME PERCEIVE PLASTIC POTS THAT RETRAIN MOISTURE BETTER",
+          "reference_words": 8,
+          "word_edits": 2,
+          "wer": 0.25
+        },
+        {
+          "index": 7,
+          "reference": "Interesting.",
+          "hypothesis": "ENTRESTER",
+          "reference_words": 1,
+          "word_edits": 1,
+          "wer": 1.0
+        },
+        {
+          "index": 8,
+          "reference": "How do you deal with pests on your plants? I use neem oil spray. It's natural and effective against many common pests.",
+          "hypothesis": "HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS I USE NEEM OIL SPRAY IT'S NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS",
+          "reference_words": 23,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 9,
+          "reference": "Conversation 3. Organize your plants.",
+          "hypothesis": "COMPOUND SATION THREE ORGANIZE",
+          "reference_words": 5,
+          "word_edits": 5,
+          "wer": 1.0
+        }
+      ]
+    },
+    "gemma_vox1375": {
+      "all_turns": {
+        "turns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reference_words": 88,
+        "word_edits": 10,
+        "wer": 0.11363636363636363
+      },
+      "matched_short_turns_1_to_7": {
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "reference_words": 43,
+        "word_edits": 5,
+        "wer": 0.11627906976744186
+      },
+      "rows": [
+        {
+          "index": 0,
+          "reference": "It varies by plant. Some need direct sunlight, while others prefer shade. Research is important. I see.",
+          "hypothesis": "it varies by plan some need direct sunlight while others prefer shade research is important i see",
+          "reference_words": 17,
+          "word_edits": 1,
+          "wer": 0.058823529411764705
+        },
+        {
+          "index": 1,
+          "reference": "Do you fertilize your plants?",
+          "hypothesis": "do you fertilize your plants",
+          "reference_words": 5,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 2,
+          "reference": "Yes, but not too often.",
+          "hypothesis": "YES BUT NOT TOO OFTEN",
+          "reference_words": 5,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 3,
+          "reference": "Overfertilizing can harm plants.",
+          "hypothesis": "OVER FATALISING CAN HARMON PLANTS",
+          "reference_words": 4,
+          "word_edits": 3,
+          "wer": 0.75
+        },
+        {
+          "index": 4,
+          "reference": "What kind of pots do you use?",
+          "hypothesis": "WHAT KIND OF POTS DO YOU USE",
+          "reference_words": 7,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 5,
+          "reference": "Just standard terracotta pots. Is there a better option? Depends on the plant.",
+          "hypothesis": "JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT",
+          "reference_words": 13,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 6,
+          "reference": "Some prefer plastic pots that retain moisture better.",
+          "hypothesis": "SOME PERFER PLASTIC POTS THAT RETRAIN MOISTURE BETTER",
+          "reference_words": 8,
+          "word_edits": 2,
+          "wer": 0.25
+        },
+        {
+          "index": 7,
+          "reference": "Interesting.",
+          "hypothesis": "interesting",
+          "reference_words": 1,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 8,
+          "reference": "How do you deal with pests on your plants? I use neem oil spray. It's natural and effective against many common pests.",
+          "hypothesis": "how do you deal with pests on your plants I use neem oil spray it's natural and effective against many common pests",
+          "reference_words": 23,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 9,
+          "reference": "Conversation 3. Organize your plants.",
+          "hypothesis": "conversation three organ",
+          "reference_words": 5,
+          "word_edits": 4,
+          "wer": 0.8
+        }
+      ]
+    },
+    "minicpm_qwen_reference": {
+      "all_turns": {
+        "turns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reference_words": 88,
+        "word_edits": 44,
+        "wer": 0.5
+      },
+      "matched_short_turns_1_to_7": {
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "reference_words": 43,
+        "word_edits": 2,
+        "wer": 0.046511627906976744
+      },
+      "rows": [
+        {
+          "index": 0,
+          "reference": "It varies by plant. Some need direct sunlight, while others prefer shade. Research is important. I see.",
+          "hypothesis": "I see.",
+          "reference_words": 17,
+          "word_edits": 15,
+          "wer": 0.8823529411764706
+        },
+        {
+          "index": 1,
+          "reference": "Do you fertilize your plants?",
+          "hypothesis": "Do you fertilize your plants?",
+          "reference_words": 5,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 2,
+          "reference": "Yes, but not too often.",
+          "hypothesis": "Yes, but not too often.",
+          "reference_words": 5,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 3,
+          "reference": "Overfertilizing can harm plants.",
+          "hypothesis": "Over fertilizing can harm plants.",
+          "reference_words": 4,
+          "word_edits": 2,
+          "wer": 0.5
+        },
+        {
+          "index": 4,
+          "reference": "What kind of pots do you use?",
+          "hypothesis": "What kind of pots do you use?",
+          "reference_words": 7,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 5,
+          "reference": "Just standard terracotta pots. Is there a better option? Depends on the plant.",
+          "hypothesis": "Just standard terracotta pots. Is there a better option? Depends on the plant.",
+          "reference_words": 13,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 6,
+          "reference": "Some prefer plastic pots that retain moisture better.",
+          "hypothesis": "Some prefer plastic pots that retain moisture better.",
+          "reference_words": 8,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 7,
+          "reference": "Interesting.",
+          "hypothesis": "Interesting.",
+          "reference_words": 1,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "index": 8,
+          "reference": "How do you deal with pests on your plants? I use neem oil spray. It's natural and effective against many common pests.",
+          "hypothesis": "",
+          "reference_words": 23,
+          "word_edits": 23,
+          "wer": 1.0
+        },
+        {
+          "index": 9,
+          "reference": "Conversation 3. Organize your plants.",
+          "hypothesis": "Conversation three, organ.",
+          "reference_words": 5,
+          "word_edits": 4,
+          "wer": 0.8
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "gemma-mlx-audio-timing-v1",
+  "architecture": {
+    "graph": "cached_MiniCPM_frontend->linear2->Gemma_MLX_4bit",
+    "cache_excludes_audio_encoder": true,
+    "live_audio_front_end": false,
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+    "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_jaeger.npz",
+    "adapter_sha256": "e5830588647e6a41b650bc2fc0084a4652fac2d2d1cc3d9a6ae32a3418b77d8a",
+    "temperature": 0.0,
+    "repetition_penalty": 1.1,
+    "repetition_context": 20
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 27,
+    "word_edits": 3,
+    "wer": 0.1111111111111111,
+    "word_retention": 0.8888888888888888,
+    "exact_utterances": 0,
+    "exact_ratio": 0.0,
+    "generated_tokens": 37,
+    "excess_repeated_4grams": 0,
+    "utterances_without_eos": 0,
+    "model_load_s": 5.253671,
+    "front_end_load_s": 0.0,
+    "evaluation_s": 0.873553
+  },
+  "rows": [
+    {
+      "id": "2277-149874-0001",
+      "reference": "TO CARRIE THE SOUND OF THE LITTLE BELLS UPON THE HORSE CARS AS THEY TINKLED IN AND OUT OF HEARING WAS AS PLEASING AS IT WAS NOVEL",
+      "hypothesis": "TO CARRY THE SOUND OF THE LITTLE BELLS UPON THE HORSE CARTS AS THEY TINKLED IN AND OUT OF HEARING WAS HIS PLEASING AS IT WAS NOVEL",
+      "edits": 3,
+      "reference_words": 27,
+      "audio_frames": 70,
+      "generated_tokens": 37,
+      "reached_eos": true,
+      "excess_repeated_4grams": 0,
+      "front_end_s": 0.0,
+      "prepare_s": 0.021482,
+      "ttft_s": 0.196892,
+      "decode_after_first_s": 0.65464,
+      "generation_s": 0.851532,
+      "total_s": 0.873015
+    }
+  ]
+}

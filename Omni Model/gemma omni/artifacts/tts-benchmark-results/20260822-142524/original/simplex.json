@@ -1,0 +1,72 @@
+{
+  "model": "original",
+  "model_path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+  "phase": "simplex",
+  "ok": true,
+  "components": {
+    "llm": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q8_0.gguf",
+      "exists": true,
+      "bytes": 8707877536
+    },
+    "audio": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf",
+      "exists": true,
+      "bytes": 660167904
+    },
+    "vision": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/vision/MiniCPM-o-4_5-vision-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/vision/MiniCPM-o-4_5-vision-F16.gguf",
+      "exists": true,
+      "bytes": 1095113184
+    },
+    "tts": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-tts-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-tts-F16.gguf",
+      "exists": true,
+      "bytes": 1157244416
+    },
+    "tts_projector": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-projector-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-projector-F16.gguf",
+      "exists": true,
+      "bytes": 14948640
+    },
+    "token2wav": {
+      "path": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/token2wav-gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/token2wav-gguf",
+      "exists": true,
+      "bytes": 224
+    }
+  },
+  "prompt_mode": "engine_qwen_english",
+  "load_s": 3.484390917001292,
+  "reference_prefill_s": 0.4127767919562757,
+  "question_prefill_s": 0.3936561672016978,
+  "decode_s": 0.34336149995215237,
+  "drain_s": 0.7282059160061181,
+  "audio_settle_s": 2.553815209073946,
+  "audio_settled": true,
+  "total_inference_s": 4.4323103341739625,
+  "first_audio_s": 2.066107666119933,
+  "decode_ok": true,
+  "drain_ok": true,
+  "text": "The capital of France is Paris.",
+  "text_preview": "The capital of France is Paris.",
+  "text_chunks": 1,
+  "word_count": 6,
+  "unique_word_ratio": 1.0,
+  "repetition_4gram_fraction": 0.0,
+  "template_markers": [],
+  "expected_answer": "Paris",
+  "semantic_pass": true,
+  "audio_pass": true,
+  "usable_pass": true,
+  "peak_rss_mb": 12490.265625,
+  "wav_count": 3,
+  "readable_wav_count": 3,
+  "audio_duration_s": 2.6399999999999997,
+  "audio_bytes": 126852
+}

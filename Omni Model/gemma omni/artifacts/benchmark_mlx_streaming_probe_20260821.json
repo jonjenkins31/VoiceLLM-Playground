@@ -1,0 +1,66 @@
+{
+  "transcript": "LATER HOWEVER HIS OLD DISCREET ASSERTERED ITSELF",
+  "raw_final": "LATER HOWEVER HIS OLD DISCREET ASSERTERED ITSELF",
+  "commits": [
+    [
+      0,
+      "LATER HOWEVER HIS OLD DISCREET ASSERTERED ITSELF"
+    ]
+  ],
+  "alignment_failures": 0,
+  "decodes": 3,
+  "decode_timings": [
+    {
+      "audio_s": 1.02,
+      "audio_tokens": 10,
+      "generated_tokens": 3,
+      "front_end_s": 0.17689187498763204,
+      "prepare_s": 0.1918190000578761,
+      "ttft_s": 0.20368808298371732,
+      "generation_s": 0.26013991702347994,
+      "total_s": 0.45195983396843076,
+      "final": false,
+      "queue_depth_at_decode": 80
+    },
+    {
+      "audio_s": 3.03,
+      "audio_tokens": 30,
+      "generated_tokens": 14,
+      "front_end_s": 0.05294829187914729,
+      "prepare_s": 0.0684213750064373,
+      "ttft_s": 0.11552425008267164,
+      "generation_s": 0.36058720806613564,
+      "total_s": 0.4290094580501318,
+      "final": false,
+      "queue_depth_at_decode": 13
+    },
+    {
+      "audio_s": 3.38,
+      "audio_tokens": 33,
+      "generated_tokens": 14,
+      "front_end_s": 0.05100458301603794,
+      "prepare_s": 0.05208845785818994,
+      "ttft_s": 0.11516779102385044,
+      "generation_s": 0.3602703330107033,
+      "total_s": 0.41235899995081127,
+      "final": true,
+      "queue_depth_at_decode": 0
+    }
+  ],
+  "packets": 113,
+  "samples_published": 54080,
+  "samples_processed": 54080,
+  "samples_dropped": 0,
+  "queue_high_watermark": 114,
+  "schema": "gemma-mlx-direct-streaming-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "/Users/jonathanjenkins/models/gemma-audio-adapter/native_validation_audio/2277-149896-0022.wav",
+  "audio_s": 3.38,
+  "model_load_s": 6.818499875022098,
+  "capture_wall_s": 0.00029550003819167614,
+  "drain_s": 1.2956435407977551,
+  "paced": false,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true
+}

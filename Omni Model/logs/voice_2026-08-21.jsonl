@@ -1,0 +1,4 @@
+{"t": 1787327313.743058, "app": "voice_omni", "kind": "turn_sent", "text": "", "seconds": 12.6}
+{"t": 1787327317.456836, "app": "voice_omni", "kind": "reply", "text": "Hello, I am your local voice assistant. I speak clearly and calmly in plain English and I keep my answers short and natural."}
+{"t": 1787327336.142911, "app": "voice_omni", "kind": "turn_sent", "text": "", "seconds": 10.5}
+{"t": 1787327338.539521, "app": "voice_omni", "kind": "reply", "text": "Yes, I can hear you very clearly."}

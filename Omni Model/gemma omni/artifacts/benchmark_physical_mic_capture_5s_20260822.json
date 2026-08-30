@@ -1,0 +1,143 @@
+{
+  "transcript": "(The user has provided a very short, incomplete input, likely a transcription or a sound-based prompt. The text appears to be: \"it [sound] t [sound] it [sound]\"). Since the input is fragmented and unclear, I need to assume the user wants me to complete or interpret what they started. If this is a transcription of speech, the most likely scenario is that the user was trying to say something like: * \"It took it.\" * \"It is it.\" or perhaps they were trying to say a word that sounds like \"it\" but was cut off. **Given FIGHT (The user has provided a single character, \"T\", followed by a space and then another \"T\" in the image/text input. This is likely an incomplete thought or a test.) Since the input is minimal and appears to be a fragment, I will assume the user wants me to continue or respond based on the context of the input itself. If this is a transcription error or an incomplete thought, I cannot provide a meaningful response. **If you meant to type something else, please complete your thought!** (Thinking) I need to respond to the input \"Ugh, I'm tired.\" (or similar sounds/text that might be implied by the fragmented input). Since the input is just a sound or a very short, incomplete thought/sound (\"Ugh\"), I should offer a sympathetic or helpful response. Possible interpretations of the input: 1. The user is expressing tiredness/frustration. 2. The user wants me to continue a thought or complete a sentence. Given the brevity and the sound (\"Ugh...\"), the most likely interpretation is that they are venting. Response options: 1)",
+  "commits": [
+    [
+      0,
+      "(The user has provided a very short, incomplete input, likely a transcription or a sound-based prompt. The text appears to be: \"it [sound] t [sound] it [sound]\"). Since the input is fragmented and unclear, I need to assume the user wants me to complete or interpret what they started. If this is a transcription of speech, the most likely scenario is that the user was trying to say something like: * \"It took it.\" * \"It is it.\" or perhaps they were trying to say a word that sounds like \"it\" but was cut off. **Given"
+    ],
+    [
+      1,
+      "FIGHT"
+    ],
+    [
+      2,
+      "(The user has provided a single character, \"T\", followed by a space and then another \"T\" in the image/text input. This is likely an incomplete thought or a test.) Since the input is minimal and appears to be a fragment, I will assume the user wants me to continue or respond based on the context of the input itself. If this is a transcription error or an incomplete thought, I cannot provide a meaningful response. **If you meant to type something else, please complete your thought!**"
+    ],
+    [
+      3,
+      "(Thinking) I need to respond to the input \"Ugh, I'm tired.\" (or similar sounds/text that might be implied by the fragmented input). Since the input is just a sound or a very short, incomplete thought/sound (\"Ugh\"), I should offer a sympathetic or helpful response. Possible interpretations of the input: 1. The user is expressing tiredness/frustration. 2. The user wants me to continue a thought or complete a sentence. Given the brevity and the sound (\"Ugh...\"), the most likely interpretation is that they are venting. Response options: 1)"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 0.96,
+      "hard_split": false,
+      "queue_wait_s": 3.941706381738186e-05,
+      "completion_s": 3.32349087507464,
+      "text": "(The user has provided a very short, incomplete input, likely a transcription or a sound-based prompt. The text appears to be: \"it [sound] t [sound] it [sound]\"). Since the input is fragmented and unclear, I need to assume the user wants me to complete or interpret what they started. If this is a transcription of speech, the most likely scenario is that the user was trying to say something like: * \"It took it.\" * \"It is it.\" or perhaps they were trying to say a word that sounds like \"it\" but was cut off. **Given",
+      "timing": {
+        "audio_s": 0.96,
+        "audio_tokens": 9,
+        "generated_tokens": 128,
+        "front_end_s": 0.25559016689658165,
+        "prepare_s": 0.31168604199774563,
+        "ttft_s": 0.6522804999258369,
+        "generation_s": 3.008864583913237,
+        "total_s": 3.322804666822776
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.83,
+      "hard_split": false,
+      "queue_wait_s": 1.4930533340666443,
+      "completion_s": 1.701403000159189,
+      "text": "FIGHT",
+      "timing": {
+        "audio_s": 1.83,
+        "audio_tokens": 18,
+        "generated_tokens": 2,
+        "front_end_s": 0.054408625001087785,
+        "prepare_s": 0.05804725014604628,
+        "ttft_s": 0.11269458290189505,
+        "generation_s": 0.15014604199677706,
+        "total_s": 0.20824566716328263
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 0.69,
+      "hard_split": false,
+      "queue_wait_s": 0.8615670420695096,
+      "completion_s": 3.0548476250842214,
+      "text": "(The user has provided a single character, \"T\", followed by a space and then another \"T\" in the image/text input. This is likely an incomplete thought or a test.) Since the input is minimal and appears to be a fragment, I will assume the user wants me to continue or respond based on the context of the input itself. If this is a transcription error or an incomplete thought, I cannot provide a meaningful response. **If you meant to type something else, please complete your thought!**",
+      "timing": {
+        "audio_s": 0.69,
+        "audio_tokens": 7,
+        "generated_tokens": 107,
+        "front_end_s": 0.12006895779632032,
+        "prepare_s": 0.12083041691221297,
+        "ttft_s": 0.08779629110358655,
+        "generation_s": 2.0720407909248024,
+        "total_s": 2.1928924578242004
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 0.54,
+      "hard_split": false,
+      "queue_wait_s": 2.5149605409242213,
+      "completion_s": 5.108347499975935,
+      "text": "(Thinking) I need to respond to the input \"Ugh, I'm tired.\" (or similar sounds/text that might be implied by the fragmented input). Since the input is just a sound or a very short, incomplete thought/sound (\"Ugh\"), I should offer a sympathetic or helpful response. Possible interpretations of the input: 1. The user is expressing tiredness/frustration. 2. The user wants me to continue a thought or complete a sentence. Given the brevity and the sound (\"Ugh...\"), the most likely interpretation is that they are venting. Response options: 1)",
+      "timing": {
+        "audio_s": 0.54,
+        "audio_tokens": 5,
+        "generated_tokens": 128,
+        "front_end_s": 0.1459259579423815,
+        "prepare_s": 0.14909320790320635,
+        "ttft_s": 0.0896647919435054,
+        "generation_s": 2.443955749971792,
+        "total_s": 2.59308262495324
+      }
+    }
+  ],
+  "packets": 162,
+  "samples_published": 77760,
+  "samples_endpoint_processed": 77760,
+  "samples_modelled": 64320,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 13440,
+  "turn_queue_high_watermark": 3,
+  "hard_splits": 0,
+  "vad_backend": "energy",
+  "vad_mode": null,
+  "vad_speech_frames": 30,
+  "vad_non_speech_frames": 132,
+  "endpoint_rms": 0.0071713742800056934,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "microphone",
+  "audio_s": 4.86,
+  "model_load_s": 8.531553416047245,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 5.162649708800018,
+  "drain_s": 4.491233707871288,
+  "paced": true,
+  "microphone": {
+    "samples_captured": 77760,
+    "packets_captured": 162,
+    "queue_high_watermark": 1,
+    "status_events": [],
+    "callback_error": null
+  },
+  "calibration": {
+    "seconds": 1.5,
+    "frames": 50,
+    "median_rms": 0.0035856871400028467,
+    "threshold_rms": 0.0071713742800056934,
+    "microphone": {
+      "samples_captured": 24000,
+      "packets_captured": 50,
+      "queue_high_watermark": 1,
+      "status_events": [],
+      "callback_error": null
+    }
+  },
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true
+}

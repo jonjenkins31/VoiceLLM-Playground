@@ -1,0 +1,103 @@
+{
+  "transcript": "FUCKED UP (The user has provided an image of a speech bubble or text, but the content is garbled or incomplete in the prompt. The input is: \"T [unintelligible] T [uninteligible]\". Assuming the user wants me to transcribe or complete what they are trying to say, I need more context or a clearer image.) **If the user is asking me to transcribe the audio/text from the image, and the image is meant to be a specific phrase, please provide the clearer image or audio.** **If they are trying a prompt and it cut off, please finish your thought.** *(Since I",
+  "commits": [
+    [
+      0,
+      "FUCKED UP"
+    ],
+    [
+      1,
+      "(The user has provided an image of a speech bubble or text, but the content is garbled or incomplete in the prompt. The input is: \"T [unintelligible] T [uninteligible]\". Assuming the user wants me to transcribe or complete what they are trying to say, I need more context or a clearer image.) **If the user is asking me to transcribe the audio/text from the image, and the image is meant to be a specific phrase, please provide the clearer image or audio.** **If they are trying a prompt and it cut off, please finish your thought.** *(Since I"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 7.56,
+      "hard_split": false,
+      "queue_wait_s": 6.383401341736317e-05,
+      "completion_s": 1.7825675418134779,
+      "text": "FUCKED UP",
+      "timing": {
+        "audio_s": 7.56,
+        "audio_tokens": 75,
+        "generated_tokens": 4,
+        "front_end_s": 0.5055525421630591,
+        "prepare_s": 0.5743538751266897,
+        "ttft_s": 1.1170346671715379,
+        "generation_s": 1.2065053330734372,
+        "total_s": 1.7819547080434859
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.29,
+      "hard_split": false,
+      "queue_wait_s": 0.024044458055868745,
+      "completion_s": 2.710758750094101,
+      "text": "(The user has provided an image of a speech bubble or text, but the content is garbled or incomplete in the prompt. The input is: \"T [unintelligible] T [uninteligible]\". Assuming the user wants me to transcribe or complete what they are trying to say, I need more context or a clearer image.) **If the user is asking me to transcribe the audio/text from the image, and the image is meant to be a specific phrase, please provide the clearer image or audio.** **If they are trying a prompt and it cut off, please finish your thought.** *(Since I",
+      "timing": {
+        "audio_s": 1.29,
+        "audio_tokens": 13,
+        "generated_tokens": 128,
+        "front_end_s": 0.13737383391708136,
+        "prepare_s": 0.13959849998354912,
+        "ttft_s": 0.0983351250179112,
+        "generation_s": 2.546176375122741,
+        "total_s": 2.685827041976154
+      }
+    }
+  ],
+  "packets": 327,
+  "samples_published": 156960,
+  "samples_endpoint_processed": 156960,
+  "samples_modelled": 141600,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 15360,
+  "turn_queue_high_watermark": 2,
+  "hard_splits": 0,
+  "vad_backend": "webrtc",
+  "vad_mode": 2,
+  "vad_speech_frames": 205,
+  "vad_non_speech_frames": 122,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 2,
+  "endpoint_rms": 0.004621246363967657,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "microphone",
+  "audio_s": 9.81,
+  "model_load_s": 12.010198707925156,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 10.140205832896754,
+  "drain_s": 2.7120406669564545,
+  "paced": true,
+  "microphone": {
+    "samples_captured": 156960,
+    "packets_captured": 327,
+    "queue_high_watermark": 1,
+    "status_events": [],
+    "callback_error": null
+  },
+  "capture_wav": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_mic_webrtc2_10s_20260822.wav",
+  "calibration": {
+    "seconds": 1.5,
+    "frames": 50,
+    "median_rms": 0.0023106231819838285,
+    "threshold_rms": 0.004621246363967657,
+    "microphone": {
+      "samples_captured": 24000,
+      "packets_captured": 50,
+      "queue_high_watermark": 1,
+      "status_events": [],
+      "callback_error": null
+    }
+  },
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true
+}

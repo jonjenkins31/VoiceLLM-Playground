@@ -1,0 +1,24 @@
+status: loading engine (~12GB, takes a while)…
+status: starting duplex session…
+status: session live — model decides at 1Hz
+  [listen]     69ms  
+  [listen]     51ms  
+  [listen]     34ms  
+  [SPEAK ]    775ms              ��
+  [SPEAK ]   1514ms              <unit>�
+  [SPEAK ]   1153ms     ���  �  �  <unit> 
+  [SPEAK ]    947ms   �  ��    �   <unit>�
+  [SPEAK ]    736ms   �  ��    �   <unit>�
+  [SPEAK ]    821ms     ��     �  <unit> 
+  [SPEAK ]    724ms   �  ��    ��  �<unit>�
+  [SPEAK ]    740ms     ��        <unit>�
+  [SPEAK ]    737ms     ��        <unit>�
+  [SPEAK ]    678ms   �  ��    ��   <unit
+  [SPEAK ]    697ms   �  ���   ���   <unit
+
+15s elapsed — stopping session…
+status: session ended
+
+selftest summary: 15 frames pushed (5s speech, then silence) -> 3 listen, 11 SPEAK
+engine log: /Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/Full Duplex/runtime/engine.log
+RESULT: the model chose to speak — native duplex CONFIRMED

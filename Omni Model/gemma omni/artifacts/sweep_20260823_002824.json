@@ -1,0 +1,12 @@
+[
+  {
+    "wer": 332.11,
+    "edits": 817,
+    "words": 246,
+    "empty": 0,
+    "sample": "The correct version of the sentence is:\n\n**\"Such choirs is the occasion of the lot classes, and we are delight",
+    "checkpoint": "adapter_distill_t100.step002500.npz",
+    "scale": "divided",
+    "seconds": 79.0
+  }
+]

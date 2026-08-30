@@ -1,0 +1,99 @@
+loading production STT model large-v3-turbo
+whisper_init_from_file_with_params_no_state: loading model from '/Users/jonathanjenkins/Library/Application Support/pywhispercpp/models/ggml-large-v3-turbo.bin'
+whisper_init_with_params_no_state: use gpu    = 1
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_init: loaded in 0.009 sec
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)
+ggml_metal_device_init: GPU family: MTLGPUFamilyCommon3 (3003)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 26800.60 MB
+whisper_init_with_params_no_state: devices    = 3
+whisper_init_with_params_no_state: backends   = 3
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51866
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 1280
+whisper_model_load: n_audio_head  = 20
+whisper_model_load: n_audio_layer = 32
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 1280
+whisper_model_load: n_text_head   = 20
+whisper_model_load: n_text_layer  = 4
+whisper_model_load: n_mels        = 128
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 5 (large v3)
+whisper_model_load: adding 1609 extra tokens
+whisper_model_load: n_langs       = 100
+whisper_model_load:         MTL0 total size =  1623.92 MB
+whisper_model_load: model size    = 1623.92 MB
+whisper_backend_init_gpu: device 0: MTL0 (type: 1)
+whisper_backend_init_gpu: found GPU device 0: MTL0 (type: 1, cnt: 0)
+whisper_backend_init_gpu: using MTL0 backend
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M1 Max
+ggml_metal_init: picking default device: Apple M1 Max
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+whisper_backend_init: using BLAS backend
+whisper_init_state: kv self size  =   10.49 MB
+whisper_init_state: kv cross size =   31.46 MB
+whisper_init_state: kv pad  size  =    7.86 MB
+whisper_init_state: compute buffer (conv)   =   37.69 MB
+whisper_init_state: compute buffer (encode) =   67.31 MB
+whisper_init_state: compute buffer (cross)  =   63.03 MB
+whisper_init_state: compute buffer (decode) =  100.04 MB
+model ready in 0.9s
+
+[COMMITTED user/7976-110124-0002] "How do you know?" asked their father. i am older and wiser than you are and i know that there are many evils which might come upon you
+[01/12] WER=0.0% speed=2.35x finalize=695ms
+
+[COMMITTED user/2277-149874-0012] many began to explain but her husband took this part of the conversation to himself
+[02/12] WER=6.7% speed=2.90x finalize=551ms
+
+[COMMITTED user/2277-149896-0008] for some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed
+[03/12] WER=0.0% speed=1.83x finalize=1525ms
+
+[COMMITTED user/2277-149896-0024] He knew her well enough to know that when she had decided upon a plan she would follow it up.
+[04/12] WER=0.0% speed=1.65x finalize=584ms
+
+[COMMITTED user/2035-147960-0004] It was on one of these gravel beds that I met my adventure.
+[05/12] WER=0.0% speed=2.51x finalize=550ms
+
+[COMMITTED user/2086-149220-0007] it now contained only chanticleer his two wives and a solitary chicken
+[06/12] WER=0.0% speed=3.13x finalize=555ms
+
+[COMMITTED user/2086-149220-0028] Phoebe merely glanced at it and gave it back.
+[07/12] WER=0.0% speed=2.65x finalize=542ms
+
+[COMMITTED user/7976-105575-0006] one daring rebel was shot down and bayoneted clear behind the line of company b where he had broken through to seize the flag of my regiment
+[08/12] WER=0.0% speed=3.33x finalize=599ms
+
+[COMMITTED user/2035-147960-0001] This change came about from an adventure we had together.
+[09/12] WER=0.0% speed=3.69x finalize=540ms
+
+[COMMITTED user/7976-105575-0005] no battery in the whole four years war lost so many men in so short a time
+[10/12] WER=0.0% speed=3.41x finalize=561ms
+
+[COMMITTED user/2035-147961-0010] He seemed to be cursing people who had wronged him.
+[11/12] WER=0.0% speed=2.62x finalize=556ms
+
+[COMMITTED user/2086-149220-0029] i can assure you that this is a modern face and one which you will very probably meet
+[12/12] WER=0.0% speed=3.38x finalize=560ms
+
+PASS — results: /Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Voice LLm production/tests/results/librispeech_2026-08-20_213921
+ggml_metal_free: deallocating

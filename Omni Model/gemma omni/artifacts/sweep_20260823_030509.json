@@ -1,0 +1,13 @@
+[
+  {
+    "wer": 33.69,
+    "edits": 3335,
+    "words": 9899,
+    "empty": 0,
+    "sample": "Pourrais-tu m'aider au sac en trainant \u00e7a?",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay.step007500.npz",
+    "scale": "divided",
+    "seconds": 443.9
+  }
+]

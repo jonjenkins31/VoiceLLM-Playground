@@ -1,0 +1,82 @@
+{
+  "format": "gemma-audio-adapter-gguf-retarget-v1",
+  "source_adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_trained_1k.npz",
+  "source_sha256": "7e42e919e5a10c6183c20286aa0a41e1f50f9da23ad54d0d4ac40f3ba8e4c52e",
+  "candidate_adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_trained_1k_gguf.npz",
+  "candidate_sha256": "bf05a2803e0fa3a0ffa490cf4857a28a6ab7d62f922037835623a69f28614128",
+  "gguf": "/Users/jonathanjenkins/.lmstudio/models/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
+  "mlx": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx/model.safetensors",
+  "fit_rows": 235929,
+  "holdout_rows": 26215,
+  "calibration": {
+    "scale": {
+      "min": 0.9836390110902161,
+      "p1": 0.9885750242764674,
+      "median": 0.9932584051278316,
+      "mean": 0.9932906392342472,
+      "p99": 0.9983576460496826,
+      "max": 1.0043903790034072
+    },
+    "offset": {
+      "min": -0.0003516803494936372,
+      "p1": -0.00020933273068843557,
+      "median": -3.921499310901482e-06,
+      "mean": -3.559099469459821e-06,
+      "p99": 0.00018574782177790166,
+      "max": 0.0006624075839803192
+    }
+  },
+  "holdout_before": {
+    "cosine": {
+      "min": 0.9910433292388916,
+      "p1": 0.9931826591491699,
+      "median": 0.9955887794494629,
+      "mean": 0.9954782128334045,
+      "p99": 0.9960299730300903,
+      "max": 0.9962705969810486
+    },
+    "norm_ratio": {
+      "min": 0.992811381816864,
+      "p1": 0.9965137243270874,
+      "median": 1.0009249448776245,
+      "mean": 1.0009585618972778,
+      "p99": 1.0057203769683838,
+      "max": 1.0092697143554688
+    },
+    "relative_l2": {
+      "min": 0.0863475427031517,
+      "p1": 0.08916863799095154,
+      "median": 0.09399230778217316,
+      "mean": 0.09504283964633942,
+      "p99": 0.11701308190822601,
+      "max": 0.13431189954280853
+    }
+  },
+  "holdout_after": {
+    "cosine": {
+      "min": 0.9911026358604431,
+      "p1": 0.993384599685669,
+      "median": 0.9955928921699524,
+      "mean": 0.9954882264137268,
+      "p99": 0.99603271484375,
+      "max": 0.9962671399116516
+    },
+    "norm_ratio": {
+      "min": 0.9873358607292175,
+      "p1": 0.991085946559906,
+      "median": 0.995523989200592,
+      "mean": 0.9955945014953613,
+      "p99": 1.0011745691299438,
+      "max": 1.0056726932525635
+    },
+    "relative_l2": {
+      "min": 0.08635814487934113,
+      "p1": 0.08900739997625351,
+      "median": 0.09379994124174118,
+      "mean": 0.09479615092277527,
+      "p99": 0.11505354940891266,
+      "max": 0.13354378938674927
+    }
+  },
+  "promotion_rule": "promote only if native free-running held-out WER improves"
+}

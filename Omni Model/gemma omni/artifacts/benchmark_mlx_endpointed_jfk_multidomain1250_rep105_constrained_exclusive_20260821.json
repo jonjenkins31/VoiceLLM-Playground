@@ -1,0 +1,192 @@
+{
+  "transcript": "WE CHOOSE TO GO TO THE MOON IN THIS DATE AND DO THE OTHER THINGS NOT BECAUSE THEY ARE EASY BUT BECAUSE THEY ARE HARD because god go WELL SERVE TO ORGANIZE AND MEASURE THE BEST OF OUR ENERGIES AND SKILLS because that challenge is one that we're willing to accept ONE WE ARE UNWILLING TO POSTONE AND ONE WAY TO WIN AND THE OTHERS TWO",
+  "commits": [
+    [
+      0,
+      "WE CHOOSE TO GO TO THE MOON IN THIS DATE AND DO THE OTHER THINGS NOT BECAUSE THEY ARE EASY BUT BECAUSE THEY ARE HARD"
+    ],
+    [
+      1,
+      "because god go"
+    ],
+    [
+      2,
+      "WELL SERVE TO ORGANIZE AND MEASURE THE BEST"
+    ],
+    [
+      3,
+      "OF OUR ENERGIES AND SKILLS"
+    ],
+    [
+      4,
+      "because that challenge is one that we're willing to accept"
+    ],
+    [
+      5,
+      "ONE WE ARE UNWILLING TO POSTONE"
+    ],
+    [
+      6,
+      "AND ONE WAY TO WIN AND THE OTHERS TWO"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 8.25,
+      "hard_split": false,
+      "queue_wait_s": 9.649991989135742e-05,
+      "completion_s": 0.9549873750656843,
+      "text": "WE CHOOSE TO GO TO THE MOON IN THIS DATE AND DO THE OTHER THINGS NOT BECAUSE THEY ARE EASY BUT BECAUSE THEY ARE HARD",
+      "timing": {
+        "audio_s": 8.25,
+        "audio_tokens": 82,
+        "generated_tokens": 27,
+        "front_end_s": 0.23441195907071233,
+        "prepare_s": 0.25115570914931595,
+        "ttft_s": 0.22418920788913965,
+        "generation_s": 0.7034754168707877,
+        "total_s": 0.9546734590549022
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.98,
+      "hard_split": false,
+      "queue_wait_s": 3.820890560746193e-05,
+      "completion_s": 0.2505097920075059,
+      "text": "because god go",
+      "timing": {
+        "audio_s": 1.98,
+        "audio_tokens": 19,
+        "generated_tokens": 3,
+        "front_end_s": 0.06008900003507733,
+        "prepare_s": 0.06479791714809835,
+        "ttft_s": 0.13287241710349917,
+        "generation_s": 0.18554654205217957,
+        "total_s": 0.25036854203790426
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 3.45,
+      "hard_split": false,
+      "queue_wait_s": 4.570907913148403e-05,
+      "completion_s": 0.4971984170842916,
+      "text": "WELL SERVE TO ORGANIZE AND MEASURE THE BEST",
+      "timing": {
+        "audio_s": 3.45,
+        "audio_tokens": 34,
+        "generated_tokens": 13,
+        "front_end_s": 0.06682049995288253,
+        "prepare_s": 0.07633416703902185,
+        "ttft_s": 0.19202433293685317,
+        "generation_s": 0.4206550419330597,
+        "total_s": 0.49702795897610486
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 2.07,
+      "hard_split": false,
+      "queue_wait_s": 4.350021481513977e-05,
+      "completion_s": 0.39909954206086695,
+      "text": "OF OUR ENERGIES AND SKILLS",
+      "timing": {
+        "audio_s": 2.07,
+        "audio_tokens": 20,
+        "generated_tokens": 8,
+        "front_end_s": 0.05757929105311632,
+        "prepare_s": 0.06625158293172717,
+        "ttft_s": 0.19222708302550018,
+        "generation_s": 0.3326459580566734,
+        "total_s": 0.3989339580293745
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 3.99,
+      "hard_split": false,
+      "queue_wait_s": 9.450013749301434e-05,
+      "completion_s": 0.4803262089844793,
+      "text": "because that challenge is one that we're willing to accept",
+      "timing": {
+        "audio_s": 3.99,
+        "audio_tokens": 40,
+        "generated_tokens": 12,
+        "front_end_s": 0.0703168329782784,
+        "prepare_s": 0.078672792064026,
+        "ttft_s": 0.18878362490795553,
+        "generation_s": 0.4013946671038866,
+        "total_s": 0.48010079213418067
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 2.73,
+      "hard_split": false,
+      "queue_wait_s": 4.4082989916205406e-05,
+      "completion_s": 0.4314253330230713,
+      "text": "ONE WE ARE UNWILLING TO POSTONE",
+      "timing": {
+        "audio_s": 2.73,
+        "audio_tokens": 27,
+        "generated_tokens": 9,
+        "front_end_s": 0.06332908291369677,
+        "prepare_s": 0.0735485830809921,
+        "ttft_s": 0.19978341599926353,
+        "generation_s": 0.3576855000574142,
+        "total_s": 0.4312666249461472
+      }
+    },
+    {
+      "index": 6,
+      "audio_s": 4.47,
+      "hard_split": false,
+      "queue_wait_s": 7.324991747736931e-05,
+      "completion_s": 0.4589896670076996,
+      "text": "AND ONE WAY TO WIN AND THE OTHERS TWO",
+      "timing": {
+        "audio_s": 4.47,
+        "audio_tokens": 44,
+        "generated_tokens": 10,
+        "front_end_s": 0.07467808411456645,
+        "prepare_s": 0.08391620917245746,
+        "ttft_s": 0.1984627910424024,
+        "generation_s": 0.37484183302149177,
+        "total_s": 0.45879691699519753
+      }
+    }
+  ],
+  "packets": 903,
+  "samples_published": 433424,
+  "samples_endpoint_processed": 433424,
+  "samples_modelled": 431040,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 2384,
+  "turn_queue_high_watermark": 2,
+  "hard_splits": 0,
+  "vad_backend": "energy",
+  "vad_mode": null,
+  "vad_speech_frames": 747,
+  "vad_non_speech_frames": 156,
+  "endpoint_rms": 0.015,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/PywisperCpp/samples/jfk_moon.wav",
+  "audio_s": 27.089,
+  "model_load_s": 6.82436166703701,
+  "capture_wall_s": 27.0960363750346,
+  "drain_s": 0.4592239169869572,
+  "paced": true,
+  "microphone": null,
+  "calibration": null,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills, because that challenge is one that we are willing to accept, one we are unwilling to postpone, and one which we intend to win, and the others, too.",
+  "word_edits": 10,
+  "reference_words": 69,
+  "wer": 0.14492753623188406
+}

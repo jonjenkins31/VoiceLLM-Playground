@@ -1,0 +1,13 @@
+[
+  {
+    "wer": 33.33,
+    "edits": 323,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_replay_lr10.step001000.npz",
+    "scale": "divided",
+    "seconds": 63.9
+  }
+]

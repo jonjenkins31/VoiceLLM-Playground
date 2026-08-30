@@ -1,0 +1,13 @@
+[
+  {
+    "wer": 52.32,
+    "edits": 507,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Kohler is the apost of the older classes and we are glad to have him as a guest.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.npz",
+    "scale": "divided",
+    "seconds": 62.8
+  }
+]

@@ -1,0 +1,1358 @@
+{
+  "corpus": "librispeech:test-other",
+  "selection": "deterministic round-robin over sorted speakers/ids",
+  "frozen_before_inference": true,
+  "clips": 192,
+  "speakers": 33,
+  "reference_words": 3554,
+  "filters": {
+    "min_seconds": 1.0,
+    "max_seconds": 20.0
+  },
+  "rows": [
+    {
+      "id": "1688-142285-0000",
+      "speaker": "1688",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1688/142285/1688-142285-0000.flac",
+      "seconds": 15.0,
+      "text": "there's iron they say in all our blood and a grain or two perhaps is good but his he makes me harshly feel has got a little too much of steel anon"
+    },
+    {
+      "id": "1998-15444-0000",
+      "speaker": "1998",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1998/15444/1998-15444-0000.flac",
+      "seconds": 13.31,
+      "text": "if called to a case supposed or suspected to be one of poisoning the medical man has two duties to perform to save the patient's life and to place himself in a position to give evidence if called on to do so"
+    },
+    {
+      "id": "2033-164914-0000",
+      "speaker": "2033",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2033/164914/2033-164914-0000.flac",
+      "seconds": 9.07,
+      "text": "replied he of a truth i heard him not and i wot him not and folks are all sleeping"
+    },
+    {
+      "id": "2414-128291-0000",
+      "speaker": "2414",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2414/128291/2414-128291-0000.flac",
+      "seconds": 2.91,
+      "text": "what hath happened unto me"
+    },
+    {
+      "id": "2609-156975-0000",
+      "speaker": "2609",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2609/156975/2609-156975-0000.flac",
+      "seconds": 4.49,
+      "text": "then moses was afraid and said surely the thing is known"
+    },
+    {
+      "id": "3005-163389-0000",
+      "speaker": "3005",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3005/163389/3005-163389-0000.flac",
+      "seconds": 8.38,
+      "text": "they swarmed up in front of sherburn's palings as thick as they could jam together and you couldn't hear yourself think for the noise"
+    },
+    {
+      "id": "3080-5032-0000",
+      "speaker": "3080",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3080/5032/3080-5032-0000.flac",
+      "seconds": 4.55,
+      "text": "but i am hugely pleased that you have seen my lady"
+    },
+    {
+      "id": "3331-159605-0000",
+      "speaker": "3331",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3331/159605/3331-159605-0000.flac",
+      "seconds": 13.67,
+      "text": "she pulled her hair down turned her skirt back put her feet on the fender and took puttel into her lap all of which arrangements signified that something very important had got to be thought over and settled"
+    },
+    {
+      "id": "3528-168656-0000",
+      "speaker": "3528",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3528/168656/3528-168656-0000.flac",
+      "seconds": 3.38,
+      "text": "she had even been in society before the revolution"
+    },
+    {
+      "id": "3538-142836-0000",
+      "speaker": "3538",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3538/142836/3538-142836-0000.flac",
+      "seconds": 5.16,
+      "text": "general observations on preserves confectionary ices and dessert dishes"
+    },
+    {
+      "id": "367-130732-0000",
+      "speaker": "367",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/367/130732/367-130732-0000.flac",
+      "seconds": 2.37,
+      "text": "lobsters and lobsters"
+    },
+    {
+      "id": "3764-168670-0000",
+      "speaker": "3764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3764/168670/3764-168670-0000.flac",
+      "seconds": 8.8,
+      "text": "the strides of a lame man are like the ogling glances of a one eyed man they do not reach their goal very promptly"
+    },
+    {
+      "id": "3997-180294-0000",
+      "speaker": "3997",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3997/180294/3997-180294-0000.flac",
+      "seconds": 7.96,
+      "text": "the duke comes every morning they will tell him when he comes that i am asleep and perhaps he will wait until i wake"
+    },
+    {
+      "id": "4198-12259-0000",
+      "speaker": "4198",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4198/12259/4198-12259-0000.flac",
+      "seconds": 5.69,
+      "text": "draw reach fill mix give it me without water"
+    },
+    {
+      "id": "4294-14317-0000",
+      "speaker": "4294",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4294/14317/4294-14317-0000.flac",
+      "seconds": 7.51,
+      "text": "as i thought that this was due to some fault in the earth i wanted to make these first experiments before i undertook my perseus"
+    },
+    {
+      "id": "4350-10919-0000",
+      "speaker": "4350",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4350/10919/4350-10919-0000.flac",
+      "seconds": 5.15,
+      "text": "he perceived that it was no good talking to the old man and that the principal person in the house was the mother"
+    },
+    {
+      "id": "4852-28311-0000",
+      "speaker": "4852",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4852/28311/4852-28311-0000.flac",
+      "seconds": 2.02,
+      "text": "say you know sumthin"
+    },
+    {
+      "id": "533-1066-0000",
+      "speaker": "533",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/533/1066/533-1066-0000.flac",
+      "seconds": 2.55,
+      "text": "when churchyards yawn"
+    },
+    {
+      "id": "5442-32873-0000",
+      "speaker": "5442",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5442/32873/5442-32873-0000.flac",
+      "seconds": 3.91,
+      "text": "captain lake did not look at all like a london dandy now"
+    },
+    {
+      "id": "5484-24317-0000",
+      "speaker": "5484",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5484/24317/5484-24317-0000.flac",
+      "seconds": 3.54,
+      "text": "when he came from the bath proclus visited him again"
+    },
+    {
+      "id": "5764-299665-0000",
+      "speaker": "5764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5764/299665/5764-299665-0000.flac",
+      "seconds": 17.26,
+      "text": "afterward it was supposed that he was satisfied with the blood of oxen lambs and doves and that in exchange for or on account of these sacrifices this god gave rain sunshine and harvest"
+    },
+    {
+      "id": "6070-63485-0000",
+      "speaker": "6070",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6070/63485/6070-63485-0000.flac",
+      "seconds": 9.4,
+      "text": "they're done for said the schoolmaster in a low key to the chouette out with your vitriol and mind your eye"
+    },
+    {
+      "id": "6128-63240-0000",
+      "speaker": "6128",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6128/63240/6128-63240-0000.flac",
+      "seconds": 14.59,
+      "text": "the gentleman had not even needed to sit down to become interested apparently he had taken up the volume from a table as soon as he came in and standing there after a single glance round the apartment had lost himself in its pages"
+    },
+    {
+      "id": "6432-63722-0000",
+      "speaker": "6432",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6432/63722/6432-63722-0000.flac",
+      "seconds": 4.29,
+      "text": "but scuse me didn't yo figger on doin some detectin an give up fishin"
+    },
+    {
+      "id": "6938-70848-0000",
+      "speaker": "6938",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6938/70848/6938-70848-0000.flac",
+      "seconds": 3.31,
+      "text": "even the sun came out pale and watery at noon"
+    },
+    {
+      "id": "7018-75788-0000",
+      "speaker": "7018",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7018/75788/7018-75788-0000.flac",
+      "seconds": 10.73,
+      "text": "then i took up a great stone from among the trees and coming up to him smote him therewith on the head with all my might and crushed in his skull as he lay dead drunk"
+    },
+    {
+      "id": "7105-2330-0000",
+      "speaker": "7105",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7105/2330/7105-2330-0000.flac",
+      "seconds": 5.47,
+      "text": "unfortunately there could be no doubt or misconception as to platterbaff's guilt"
+    },
+    {
+      "id": "7902-96591-0000",
+      "speaker": "7902",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7902/96591/7902-96591-0000.flac",
+      "seconds": 2.1,
+      "text": "i am from the cutter lying off the coast"
+    },
+    {
+      "id": "7975-280057-0000",
+      "speaker": "7975",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7975/280057/7975-280057-0000.flac",
+      "seconds": 4.83,
+      "text": "these hatreds were soon to make trouble for me of which i had never dreamed"
+    },
+    {
+      "id": "8131-117016-0000",
+      "speaker": "8131",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8131/117016/8131-117016-0000.flac",
+      "seconds": 2.24,
+      "text": "captain murdoch"
+    },
+    {
+      "id": "8188-269288-0000",
+      "speaker": "8188",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8188/269288/8188-269288-0000.flac",
+      "seconds": 3.41,
+      "text": "annie colchester had begun to make friends with leslie"
+    },
+    {
+      "id": "8280-266249-0000",
+      "speaker": "8280",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8280/266249/8280-266249-0000.flac",
+      "seconds": 9.55,
+      "text": "old mister dinsmore had accepted a pressing invitation from his granddaughter and her husband to join the party and with the addition of servants it was a large one"
+    },
+    {
+      "id": "8461-258277-0000",
+      "speaker": "8461",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8461/258277/8461-258277-0000.flac",
+      "seconds": 3.65,
+      "text": "when it was the seven hundred and eighteenth night"
+    },
+    {
+      "id": "1688-142285-0001",
+      "speaker": "1688",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1688/142285/1688-142285-0001.flac",
+      "seconds": 12.62,
+      "text": "margaret said mister hale as he returned from showing his guest downstairs i could not help watching your face with some anxiety when mister thornton made his confession of having been a shop boy"
+    },
+    {
+      "id": "1998-15444-0001",
+      "speaker": "1998",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1998/15444/1998-15444-0001.flac",
+      "seconds": 6.03,
+      "text": "he should make inquiries as to symptoms and time at which food or medicine was last taken"
+    },
+    {
+      "id": "2033-164914-0001",
+      "speaker": "2033",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2033/164914/2033-164914-0001.flac",
+      "seconds": 6.74,
+      "text": "but she said whomsoever thou seest awake he is the reciter"
+    },
+    {
+      "id": "2414-128291-0001",
+      "speaker": "2414",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2414/128291/2414-128291-0001.flac",
+      "seconds": 8.44,
+      "text": "he asked himself something warm and living quickeneth me it must be in the neighbourhood"
+    },
+    {
+      "id": "2609-156975-0001",
+      "speaker": "2609",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2609/156975/2609-156975-0001.flac",
+      "seconds": 4.88,
+      "text": "hold on hold fast hold out patience is genius"
+    },
+    {
+      "id": "3005-163389-0001",
+      "speaker": "3005",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3005/163389/3005-163389-0001.flac",
+      "seconds": 5.42,
+      "text": "some sung out tear down the fence tear down the fence"
+    },
+    {
+      "id": "3080-5032-0001",
+      "speaker": "3080",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3080/5032/3080-5032-0001.flac",
+      "seconds": 7.84,
+      "text": "i knew you could not choose but like her but yet let me tell you you have seen but the worst of her"
+    },
+    {
+      "id": "3331-159605-0001",
+      "speaker": "3331",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3331/159605/3331-159605-0001.flac",
+      "seconds": 3.1,
+      "text": "the more proposals the more credit"
+    },
+    {
+      "id": "3528-168656-0001",
+      "speaker": "3528",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3528/168656/3528-168656-0001.flac",
+      "seconds": 4.34,
+      "text": "it was her pleasure and her vanity to drag in these names on every pretext"
+    },
+    {
+      "id": "3538-142836-0001",
+      "speaker": "3538",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3538/142836/3538-142836-0001.flac",
+      "seconds": 8.78,
+      "text": "the expense of preserving them with sugar is a serious objection for except the sugar is used in considerable quantities the success is very uncertain"
+    },
+    {
+      "id": "367-130732-0001",
+      "speaker": "367",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/367/130732/367-130732-0001.flac",
+      "seconds": 4.38,
+      "text": "when is a lobster not a lobster when it is a crayfish"
+    },
+    {
+      "id": "3764-168670-0001",
+      "speaker": "3764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3764/168670/3764-168670-0001.flac",
+      "seconds": 2.13,
+      "text": "cosette had waked up"
+    },
+    {
+      "id": "3997-180294-0001",
+      "speaker": "3997",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3997/180294/3997-180294-0001.flac",
+      "seconds": 5.74,
+      "text": "yes but if i should already ask for something what"
+    },
+    {
+      "id": "4198-12259-0001",
+      "speaker": "4198",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4198/12259/4198-12259-0001.flac",
+      "seconds": 9.62,
+      "text": "so my friend so whip me off this glass neatly bring me hither some claret a full weeping glass till it run over"
+    },
+    {
+      "id": "4294-14317-0001",
+      "speaker": "4294",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4294/14317/4294-14317-0001.flac",
+      "seconds": 12.05,
+      "text": "when i saw that this bust came out sharp and clean i set at once to construct a little furnace in the workshop erected for me by the duke after my own plans and design in the house which the duke had given me"
+    },
+    {
+      "id": "4350-10919-0001",
+      "speaker": "4350",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4350/10919/4350-10919-0001.flac",
+      "seconds": 2.9,
+      "text": "before her he decided to scatter his pearls"
+    },
+    {
+      "id": "4852-28311-0001",
+      "speaker": "4852",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4852/28311/4852-28311-0001.flac",
+      "seconds": 4.98,
+      "text": "chris looked from a nickel plated flashlight to a car jack and spark plug"
+    },
+    {
+      "id": "533-1066-0001",
+      "speaker": "533",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/533/1066/533-1066-0001.flac",
+      "seconds": 9.17,
+      "text": "i knew well enough that he might be carried thousands of miles in the box car locked in perhaps without water or food"
+    },
+    {
+      "id": "5442-32873-0001",
+      "speaker": "5442",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5442/32873/5442-32873-0001.flac",
+      "seconds": 8.19,
+      "text": "there was a very natural savagery and dejection there and a wild leer in his yellow eyes rachel sat down"
+    },
+    {
+      "id": "5484-24317-0001",
+      "speaker": "5484",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5484/24317/5484-24317-0001.flac",
+      "seconds": 18.4,
+      "text": "but hermon was not in the mood to share a joyous revel and he frankly said so although immediately after his return he had accepted the invitation to the festival which the whole fellowship of artists would give the following day in honour of the seventieth birthday of the old sculptor euphranor"
+    },
+    {
+      "id": "5764-299665-0001",
+      "speaker": "5764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5764/299665/5764-299665-0001.flac",
+      "seconds": 3.92,
+      "text": "whether he was the creator of yourself and myself"
+    },
+    {
+      "id": "6070-63485-0001",
+      "speaker": "6070",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6070/63485/6070-63485-0001.flac",
+      "seconds": 8.08,
+      "text": "the two monsters took off their shoes and moved stealthily along keeping in the shadows of the houses"
+    },
+    {
+      "id": "6128-63240-0001",
+      "speaker": "6128",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6128/63240/6128-63240-0001.flac",
+      "seconds": 4.33,
+      "text": "that has an unflattering sound for me said the young man"
+    },
+    {
+      "id": "6432-63722-0001",
+      "speaker": "6432",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6432/63722/6432-63722-0001.flac",
+      "seconds": 8.04,
+      "text": "and shag with the freedom of an old servant stood looking at his master as if not quite understanding the new twist the affairs had taken"
+    },
+    {
+      "id": "6938-70848-0001",
+      "speaker": "6938",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6938/70848/6938-70848-0001.flac",
+      "seconds": 4.03,
+      "text": "the colds and rheumatism of the rainy months vanished"
+    },
+    {
+      "id": "7018-75788-0001",
+      "speaker": "7018",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7018/75788/7018-75788-0001.flac",
+      "seconds": 5.91,
+      "text": "behold a ship was making for the island through the dashing sea and clashing waves"
+    },
+    {
+      "id": "7105-2330-0001",
+      "speaker": "7105",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7105/2330/7105-2330-0001.flac",
+      "seconds": 15.57,
+      "text": "he had not only pleaded guilty but had expressed his intention of repeating his escapade in other directions as soon as circumstances permitted throughout the trial he was busy examining a small model of the free trade hall in manchester"
+    },
+    {
+      "id": "7902-96591-0001",
+      "speaker": "7902",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7902/96591/7902-96591-0001.flac",
+      "seconds": 2.51,
+      "text": "don't cry he said i was obliged to come"
+    },
+    {
+      "id": "7975-280057-0001",
+      "speaker": "7975",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7975/280057/7975-280057-0001.flac",
+      "seconds": 8.09,
+      "text": "henry washington younger my father represented jackson county three times in the legislature and was also judge of the county court"
+    },
+    {
+      "id": "8131-117016-0001",
+      "speaker": "8131",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8131/117016/8131-117016-0001.flac",
+      "seconds": 3.46,
+      "text": "but marsport had flourished enough to kill it off"
+    },
+    {
+      "id": "8188-269288-0001",
+      "speaker": "8188",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8188/269288/8188-269288-0001.flac",
+      "seconds": 4.58,
+      "text": "leslie determined to try for honors in english language and literature"
+    },
+    {
+      "id": "8280-266249-0001",
+      "speaker": "8280",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8280/266249/8280-266249-0001.flac",
+      "seconds": 9.2,
+      "text": "as they were in no haste and the confinement of a railroad car would be very irksome to the younger children it had been decided to make the journey by water"
+    },
+    {
+      "id": "8461-258277-0001",
+      "speaker": "8461",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8461/258277/8461-258277-0001.flac",
+      "seconds": 10.85,
+      "text": "but he answered needs must i have zaynab also now suddenly there came a rap at the door and the maid said who is at the door"
+    },
+    {
+      "id": "1688-142285-0002",
+      "speaker": "1688",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1688/142285/1688-142285-0002.flac",
+      "seconds": 2.83,
+      "text": "you don't mean that you thought me so silly"
+    },
+    {
+      "id": "1998-15444-0002",
+      "speaker": "1998",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1998/15444/1998-15444-0002.flac",
+      "seconds": 9.11,
+      "text": "he should notice the position and temperature of the body the condition of rigor mortis marks of violence appearance of lips and mouth"
+    },
+    {
+      "id": "2033-164914-0002",
+      "speaker": "2033",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2033/164914/2033-164914-0002.flac",
+      "seconds": 7.53,
+      "text": "then said the eunuch art thou he who repeated poetry but now and my lady heard him"
+    },
+    {
+      "id": "2414-128291-0002",
+      "speaker": "2414",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2414/128291/2414-128291-0002.flac",
+      "seconds": 18.06,
+      "text": "when however zarathustra was quite nigh unto them then did he hear plainly that a human voice spake in the midst of the kine and apparently all of them had turned their heads towards the speaker"
+    },
+    {
+      "id": "2609-156975-0002",
+      "speaker": "2609",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2609/156975/2609-156975-0002.flac",
+      "seconds": 10.74,
+      "text": "let us have faith that right makes might and in that faith let us dare to do our duty as we understand it lincoln"
+    },
+    {
+      "id": "3005-163389-0002",
+      "speaker": "3005",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3005/163389/3005-163389-0002.flac",
+      "seconds": 3.55,
+      "text": "the stillness was awful creepy and uncomfortable"
+    },
+    {
+      "id": "3080-5032-0002",
+      "speaker": "3080",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3080/5032/3080-5032-0002.flac",
+      "seconds": 9.99,
+      "text": "her conversation has more charms than can be in mere beauty and her humour and disposition would make a deformed person appear lovely"
+    },
+    {
+      "id": "3331-159605-0002",
+      "speaker": "3331",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3331/159605/3331-159605-0002.flac",
+      "seconds": 6.23,
+      "text": "i ve tried it and liked it and maybe this is the consequence of that night's fun"
+    },
+    {
+      "id": "3528-168656-0003",
+      "speaker": "3528",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3528/168656/3528-168656-0003.flac",
+      "seconds": 8.64,
+      "text": "and the school girls would begin to laugh not in their sleeves but under their veils charming little stifled laughs which made the vocal mothers frown"
+    },
+    {
+      "id": "3538-142836-0002",
+      "speaker": "3538",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3538/142836/3538-142836-0002.flac",
+      "seconds": 5.64,
+      "text": "fruit gathered in wet or foggy weather will soon be mildewed and be of no service for preserves"
+    },
+    {
+      "id": "367-130732-0002",
+      "speaker": "367",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/367/130732/367-130732-0002.flac",
+      "seconds": 11.28,
+      "text": "this question and answer might well go into the primer of information for those who come to san francisco from the east for what is called a lobster in san francisco is not a lobster at all but a crayfish"
+    },
+    {
+      "id": "3764-168670-0002",
+      "speaker": "3764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3764/168670/3764-168670-0002.flac",
+      "seconds": 2.76,
+      "text": "jean valjean had placed her near the fire"
+    },
+    {
+      "id": "3997-180294-0002",
+      "speaker": "3997",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3997/180294/3997-180294-0002.flac",
+      "seconds": 6.42,
+      "text": "well do it for me for i swear to you that i don't love you as the others have loved you"
+    },
+    {
+      "id": "4198-12259-0002",
+      "speaker": "4198",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4198/12259/4198-12259-0002.flac",
+      "seconds": 2.98,
+      "text": "a cessation and truce with thirst"
+    },
+    {
+      "id": "4294-14317-0002",
+      "speaker": "4294",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4294/14317/4294-14317-0002.flac",
+      "seconds": 8.15,
+      "text": "it was an extremely difficult task and i was anxious to observe all the niceties of art which i had learned so as not to lapse into some error"
+    },
+    {
+      "id": "4350-10919-0002",
+      "speaker": "4350",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4350/10919/4350-10919-0002.flac",
+      "seconds": 4.95,
+      "text": "the princess was distracted and did not know what to do she felt she had sinned against kitty"
+    },
+    {
+      "id": "4852-28311-0002",
+      "speaker": "4852",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4852/28311/4852-28311-0002.flac",
+      "seconds": 3.88,
+      "text": "know who needs a job bad that's jakey harris"
+    },
+    {
+      "id": "533-1066-0002",
+      "speaker": "533",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/533/1066/533-1066-0002.flac",
+      "seconds": 9.29,
+      "text": "i am sure i kissed liddy and i have had terrible moments since when i seem to remember kissing mister jamieson too in the excitement"
+    },
+    {
+      "id": "5442-32873-0002",
+      "speaker": "5442",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5442/32873/5442-32873-0002.flac",
+      "seconds": 2.96,
+      "text": "a slave only think a slave"
+    },
+    {
+      "id": "5484-24317-0002",
+      "speaker": "5484",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5484/24317/5484-24317-0002.flac",
+      "seconds": 6.67,
+      "text": "she would appear herself at dessert and the banquet must therefore begin at an unusually early hour"
+    },
+    {
+      "id": "5764-299665-0002",
+      "speaker": "5764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5764/299665/5764-299665-0002.flac",
+      "seconds": 4.02,
+      "text": "whether any prayer was ever answered"
+    },
+    {
+      "id": "6070-63485-0002",
+      "speaker": "6070",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6070/63485/6070-63485-0002.flac",
+      "seconds": 10.64,
+      "text": "by means of this stratagem they followed so closely that although within a few steps of sarah and tom they did not hear them"
+    },
+    {
+      "id": "6128-63240-0002",
+      "speaker": "6128",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6128/63240/6128-63240-0002.flac",
+      "seconds": 2.38,
+      "text": "she is willing to risk that"
+    },
+    {
+      "id": "6432-63722-0002",
+      "speaker": "6432",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6432/63722/6432-63722-0002.flac",
+      "seconds": 5.38,
+      "text": "i'm going off fishing i may not catch anything i may not want to after i get there"
+    },
+    {
+      "id": "6938-70848-0002",
+      "speaker": "6938",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6938/70848/6938-70848-0002.flac",
+      "seconds": 3.94,
+      "text": "asked a worker last sunday you did it when the yunkers"
+    },
+    {
+      "id": "7018-75788-0002",
+      "speaker": "7018",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7018/75788/7018-75788-0002.flac",
+      "seconds": 6.1,
+      "text": "hearing this i was sore troubled remembering what i had before suffered from the ape kind"
+    },
+    {
+      "id": "7105-2330-0002",
+      "speaker": "7105",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7105/2330/7105-2330-0002.flac",
+      "seconds": 16.59,
+      "text": "the jury could not possibly find that the prisoner had not deliberately and intentionally blown up the albert hall the question was could they find any extenuating circumstances which would permit of an acquittal"
+    },
+    {
+      "id": "7902-96591-0002",
+      "speaker": "7902",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7902/96591/7902-96591-0002.flac",
+      "seconds": 5.02,
+      "text": "and and you have not found out anything came in quick frightened tones"
+    },
+    {
+      "id": "7975-280057-0002",
+      "speaker": "7975",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7975/280057/7975-280057-0002.flac",
+      "seconds": 11.92,
+      "text": "my mother who was bursheba fristoe of independence was the daughter of richard fristoe who fought under general andrew jackson at new orleans jackson county having been so named at my grandfather fristoe's insistence"
+    },
+    {
+      "id": "8131-117016-0002",
+      "speaker": "8131",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8131/117016/8131-117016-0002.flac",
+      "seconds": 8.29,
+      "text": "some of mars laws dated from the time when law enforcement had been hampered by lack of men rather than by the type of men"
+    },
+    {
+      "id": "8188-269288-0002",
+      "speaker": "8188",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8188/269288/8188-269288-0002.flac",
+      "seconds": 10.18,
+      "text": "her tastes all lay in this direction her idea being by and by to follow her mother's profession of journalism for which she already showed considerable aptitude"
+    },
+    {
+      "id": "8280-266249-0002",
+      "speaker": "8280",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8280/266249/8280-266249-0002.flac",
+      "seconds": 13.25,
+      "text": "there were no sad leave takings to mar their pleasure the children were in wild spirits and all seemed cheerful and happy as they sat or stood upon the deck watching the receding shore as the vessel steamed out of the harbor"
+    },
+    {
+      "id": "8461-258277-0002",
+      "speaker": "8461",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8461/258277/8461-258277-0002.flac",
+      "seconds": 7.88,
+      "text": "the knocker replied kamar daughter of azariah the jew say me is ali of cairo with you"
+    },
+    {
+      "id": "1688-142285-0003",
+      "speaker": "1688",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1688/142285/1688-142285-0003.flac",
+      "seconds": 5.06,
+      "text": "i really liked that account of himself better than anything else he said"
+    },
+    {
+      "id": "1998-15444-0003",
+      "speaker": "1998",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1998/15444/1998-15444-0003.flac",
+      "seconds": 7.25,
+      "text": "in making a post mortem examination the alimentary canal should be removed and preserved for further investigation"
+    },
+    {
+      "id": "2033-164914-0003",
+      "speaker": "2033",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2033/164914/2033-164914-0003.flac",
+      "seconds": 6.01,
+      "text": "rejoined the eunuch who then was the reciter point him out to me"
+    },
+    {
+      "id": "2414-128291-0003",
+      "speaker": "2414",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2414/128291/2414-128291-0003.flac",
+      "seconds": 2.69,
+      "text": "what do i here seek"
+    },
+    {
+      "id": "2609-156975-0003",
+      "speaker": "2609",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2609/156975/2609-156975-0003.flac",
+      "seconds": 3.36,
+      "text": "the egyptian background of the bondage"
+    },
+    {
+      "id": "3005-163389-0003",
+      "speaker": "3005",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3005/163389/3005-163389-0003.flac",
+      "seconds": 11.66,
+      "text": "sherburn run his eye slow along the crowd and wherever it struck the people tried a little to out gaze him but they couldn't they dropped their eyes and looked sneaky"
+    },
+    {
+      "id": "3080-5032-0003",
+      "speaker": "3080",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3080/5032/3080-5032-0003.flac",
+      "seconds": 4.04,
+      "text": "why did you not send me that news and a garland"
+    },
+    {
+      "id": "3331-159605-0003",
+      "speaker": "3331",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3331/159605/3331-159605-0003.flac",
+      "seconds": 5.58,
+      "text": "just suppose it is true that he does ask me and i say yes"
+    },
+    {
+      "id": "3528-168656-0004",
+      "speaker": "3528",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3528/168656/3528-168656-0004.flac",
+      "seconds": 4.7,
+      "text": "it was a century which spoke through her but it was the eighteenth century"
+    },
+    {
+      "id": "3538-142836-0003",
+      "speaker": "3538",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3538/142836/3538-142836-0003.flac",
+      "seconds": 6.24,
+      "text": "but to distinguish these properly requires very great attention and considerable experience"
+    },
+    {
+      "id": "367-130732-0003",
+      "speaker": "367",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/367/130732/367-130732-0003.flac",
+      "seconds": 15.01,
+      "text": "the pacific crayfish however serves every purpose and while many contend that its meat is not so delicate in flavor as that of its eastern cousin the californian will as strenuously insist that it is better but of course something must always be allowed for the patriotism of the californian"
+    },
+    {
+      "id": "3764-168670-0003",
+      "speaker": "3764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3764/168670/3764-168670-0003.flac",
+      "seconds": 4.49,
+      "text": "you will wait for me at a lady's house i shall come to fetch you"
+    },
+    {
+      "id": "3997-180294-0003",
+      "speaker": "3997",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3997/180294/3997-180294-0003.flac",
+      "seconds": 3.25,
+      "text": "there are bolts on the door wretch"
+    },
+    {
+      "id": "4198-12259-0003",
+      "speaker": "4198",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4198/12259/4198-12259-0003.flac",
+      "seconds": 3.96,
+      "text": "you have catched a cold gammer yea forsooth sir"
+    },
+    {
+      "id": "4294-14317-0003",
+      "speaker": "4294",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4294/14317/4294-14317-0003.flac",
+      "seconds": 7.44,
+      "text": "i in my turn feel the same desire and hope to play my part like them therefore my lord give me the leave to go"
+    },
+    {
+      "id": "4350-10919-0003",
+      "speaker": "4350",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4350/10919/4350-10919-0003.flac",
+      "seconds": 3.62,
+      "text": "well doctor decide our fate said the princess tell me everything"
+    },
+    {
+      "id": "4852-28311-0003",
+      "speaker": "4852",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4852/28311/4852-28311-0003.flac",
+      "seconds": 2.43,
+      "text": "o k he said"
+    },
+    {
+      "id": "533-1066-0003",
+      "speaker": "533",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/533/1066/533-1066-0003.flac",
+      "seconds": 5.83,
+      "text": "fortunately warner and the detectives were keeping bachelor hall in the lodge"
+    },
+    {
+      "id": "5442-32873-0003",
+      "speaker": "5442",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5442/32873/5442-32873-0003.flac",
+      "seconds": 3.48,
+      "text": "oh frightful frightful is it a dream"
+    },
+    {
+      "id": "5484-24317-0003",
+      "speaker": "5484",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5484/24317/5484-24317-0003.flac",
+      "seconds": 4.18,
+      "text": "so the artist found himself obliged to relinquish his opposition"
+    },
+    {
+      "id": "5764-299665-0003",
+      "speaker": "5764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5764/299665/5764-299665-0003.flac",
+      "seconds": 3.73,
+      "text": "why did he create the intellectually inferior"
+    },
+    {
+      "id": "6070-63485-0003",
+      "speaker": "6070",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6070/63485/6070-63485-0003.flac",
+      "seconds": 16.94,
+      "text": "sarah and her brother having again passed by the tapis franc arrived close to the dilapidated house which was partly in ruins and its opened cellars formed a kind of gulf along which the street ran in that direction"
+    },
+    {
+      "id": "6128-63240-0003",
+      "speaker": "6128",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6128/63240/6128-63240-0003.flac",
+      "seconds": 7.0,
+      "text": "just as i am the visitor inquired presenting himself with rather a work a day aspect"
+    },
+    {
+      "id": "6432-63722-0003",
+      "speaker": "6432",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6432/63722/6432-63722-0003.flac",
+      "seconds": 3.13,
+      "text": "get ready shag yes sah colonel"
+    },
+    {
+      "id": "6938-70848-0003",
+      "speaker": "6938",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6938/70848/6938-70848-0003.flac",
+      "seconds": 4.25,
+      "text": "well didn't they shoot us one man exhibited his arm in a sling"
+    },
+    {
+      "id": "7018-75788-0003",
+      "speaker": "7018",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7018/75788/7018-75788-0003.flac",
+      "seconds": 13.34,
+      "text": "upon this he brought me a cotton bag and giving it to me said take this bag and fill it with pebbles from the beach and go forth with a company of the townsfolk to whom i will give a charge respecting thee"
+    },
+    {
+      "id": "7105-2330-0003",
+      "speaker": "7105",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7105/2330/7105-2330-0003.flac",
+      "seconds": 17.05,
+      "text": "of course any sentence which the law might feel compelled to inflict would be followed by an immediate pardon but it was highly desirable from the government's point of view that the necessity for such an exercise of clemency should not arise"
+    },
+    {
+      "id": "7902-96591-0003",
+      "speaker": "7902",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7902/96591/7902-96591-0003.flac",
+      "seconds": 3.83,
+      "text": "i wish you would believe me that i am in as great trouble about it as you are"
+    },
+    {
+      "id": "7975-280057-0003",
+      "speaker": "7975",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7975/280057/7975-280057-0003.flac",
+      "seconds": 2.79,
+      "text": "i cannot remember when i did not know how to shoot"
+    },
+    {
+      "id": "8131-117016-0003",
+      "speaker": "8131",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8131/117016/8131-117016-0003.flac",
+      "seconds": 3.67,
+      "text": "the stonewall gang numbered perhaps five hundred"
+    },
+    {
+      "id": "8188-269288-0003",
+      "speaker": "8188",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8188/269288/8188-269288-0003.flac",
+      "seconds": 3.14,
+      "text": "she had no idea of allowing herself to break down"
+    },
+    {
+      "id": "8280-266249-0003",
+      "speaker": "8280",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8280/266249/8280-266249-0003.flac",
+      "seconds": 12.58,
+      "text": "at length the land had quite disappeared nothing could be seen but the sky overhead and a vast expanse of water all around and the passengers found leisure to turn their attention upon each other"
+    },
+    {
+      "id": "8461-258277-0003",
+      "speaker": "8461",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8461/258277/8461-258277-0003.flac",
+      "seconds": 4.18,
+      "text": "replied the broker's daughter o thou daughter of a dog"
+    },
+    {
+      "id": "1688-142285-0004",
+      "speaker": "1688",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1688/142285/1688-142285-0004.flac",
+      "seconds": 4.47,
+      "text": "his statement of having been a shop boy was the thing i liked best of all"
+    },
+    {
+      "id": "1998-15444-0004",
+      "speaker": "1998",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1998/15444/1998-15444-0004.flac",
+      "seconds": 8.31,
+      "text": "the gut and the gullet being cut across between these ligatures the stomach may be removed entire without spilling its contents"
+    },
+    {
+      "id": "2033-164914-0004",
+      "speaker": "2033",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2033/164914/2033-164914-0004.flac",
+      "seconds": 4.3,
+      "text": "by allah replied the fireman i tell thee the truth"
+    },
+    {
+      "id": "2414-128291-0004",
+      "speaker": "2414",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2414/128291/2414-128291-0004.flac",
+      "seconds": 10.45,
+      "text": "answered he the same that thou seekest thou mischief maker that is to say happiness upon earth"
+    },
+    {
+      "id": "2609-156975-0004",
+      "speaker": "2609",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2609/156975/2609-156975-0004.flac",
+      "seconds": 18.13,
+      "text": "every one who is turbulent has been found by king merneptah the testimony of the oldest biblical narratives regarding the sojourn of the hebrews in egypt is also in perfect accord with the picture which the contemporary egyptian inscriptions give of the period"
+    },
+    {
+      "id": "3005-163389-0004",
+      "speaker": "3005",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3005/163389/3005-163389-0004.flac",
+      "seconds": 2.47,
+      "text": "the average man's a coward"
+    },
+    {
+      "id": "3080-5032-0004",
+      "speaker": "3080",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3080/5032/3080-5032-0004.flac",
+      "seconds": 5.92,
+      "text": "well the best on't is i have a squire now that is as good as a knight"
+    },
+    {
+      "id": "3331-159605-0004",
+      "speaker": "3331",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3331/159605/3331-159605-0004.flac",
+      "seconds": 2.12,
+      "text": "what a spiteful thing i am"
+    },
+    {
+      "id": "3528-168656-0005",
+      "speaker": "3528",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3528/168656/3528-168656-0005.flac",
+      "seconds": 3.4,
+      "text": "the rule of fontevrault did not forbid this"
+    },
+    {
+      "id": "3538-142836-0004",
+      "speaker": "3538",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3538/142836/3538-142836-0004.flac",
+      "seconds": 11.1,
+      "text": "if you dip the finger into the syrup and apply it to the thumb the tenacity of the syrup will on separating the finger and thumb afford a thread which shortly breaks this is the little thread"
+    },
+    {
+      "id": "367-130732-0004",
+      "speaker": "367",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/367/130732/367-130732-0004.flac",
+      "seconds": 5.88,
+      "text": "a book could be written about this restaurant and then all would not be told for all its secrets can never be known"
+    },
+    {
+      "id": "3764-168670-0004",
+      "speaker": "3764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3764/168670/3764-168670-0004.flac",
+      "seconds": 4.43,
+      "text": "everything is arranged and nothing is said fauchelevent"
+    },
+    {
+      "id": "3997-180294-0004",
+      "speaker": "3997",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3997/180294/3997-180294-0004.flac",
+      "seconds": 4.32,
+      "text": "i don't know how it is but it seems to me as if i do"
+    },
+    {
+      "id": "4198-12259-0004",
+      "speaker": "4198",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4198/12259/4198-12259-0004.flac",
+      "seconds": 8.07,
+      "text": "by the belly of sanct buff let us talk of our drink i never drink but at my hours like the pope's mule"
+    },
+    {
+      "id": "4294-14317-0004",
+      "speaker": "4294",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4294/14317/4294-14317-0004.flac",
+      "seconds": 13.78,
+      "text": "but beware of letting bandinello quit you rather bestow upon him always more than he demands for if he goes into foreign parts his ignorance is so presumptuous that he is just the man to disgrace our most illustrious school"
+    },
+    {
+      "id": "4350-10919-0004",
+      "speaker": "4350",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4350/10919/4350-10919-0004.flac",
+      "seconds": 5.34,
+      "text": "is there hope she meant to say but her lips quivered and she could not utter the question well doctor"
+    },
+    {
+      "id": "4852-28311-0004",
+      "speaker": "4852",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4852/28311/4852-28311-0004.flac",
+      "seconds": 2.83,
+      "text": "only why didn't you ask him yourself"
+    },
+    {
+      "id": "533-1066-0004",
+      "speaker": "533",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/533/1066/533-1066-0004.flac",
+      "seconds": 9.02,
+      "text": "out of deference to liddy they washed their dishes once a day and they concocted queer messes according to their several abilities"
+    },
+    {
+      "id": "5442-32873-0004",
+      "speaker": "5442",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5442/32873/5442-32873-0004.flac",
+      "seconds": 2.73,
+      "text": "oh frightful frightful"
+    },
+    {
+      "id": "5484-24317-0004",
+      "speaker": "5484",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5484/24317/5484-24317-0004.flac",
+      "seconds": 8.2,
+      "text": "the banquet was to begin in a few hours yet he could not let the day pass without seeing daphne and telling her the words of the oracle"
+    },
+    {
+      "id": "5764-299665-0004",
+      "speaker": "5764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5764/299665/5764-299665-0004.flac",
+      "seconds": 9.46,
+      "text": "why did he create the deformed and helpless why did he create the criminal the idiotic the insane"
+    },
+    {
+      "id": "6070-63485-0004",
+      "speaker": "6070",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6070/63485/6070-63485-0004.flac",
+      "seconds": 16.93,
+      "text": "in an instant the schoolmaster with a leap resembling in strength and agility the spring of a tiger seized seyton with one hand by the throat and exclaimed your money or i will fling you into this hole"
+    },
+    {
+      "id": "6128-63240-0004",
+      "speaker": "6128",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6128/63240/6128-63240-0004.flac",
+      "seconds": 15.87,
+      "text": "he was tall and lean and dressed throughout in black his shirt collar was low and wide and the triangle of linen a little crumpled exhibited by the opening of his waistcoat was adorned by a pin containing a small red stone"
+    },
+    {
+      "id": "6432-63722-0004",
+      "speaker": "6432",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6432/63722/6432-63722-0004.flac",
+      "seconds": 13.69,
+      "text": "and having put himself in a fair way as he hoped to solve some of the problems connected with the darcy case colonel ashley went down to police headquarters to learn more facts in connection with the murder of the east indian"
+    },
+    {
+      "id": "6938-70848-0004",
+      "speaker": "6938",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6938/70848/6938-70848-0004.flac",
+      "seconds": 3.65,
+      "text": "haven't i got something to remember them by the devils"
+    },
+    {
+      "id": "7018-75788-0004",
+      "speaker": "7018",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7018/75788/7018-75788-0004.flac",
+      "seconds": 6.84,
+      "text": "do as they do and belike thou shalt gain what may further thy return voyage to thy native land"
+    },
+    {
+      "id": "7105-2330-0004",
+      "speaker": "7105",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7105/2330/7105-2330-0004.flac",
+      "seconds": 14.29,
+      "text": "a headlong pardon on the eve of a bye election with threats of a heavy voting defection if it were withheld or even delayed would not necessarily be a surrender but it would look like one"
+    },
+    {
+      "id": "7902-96591-0004",
+      "speaker": "7902",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7902/96591/7902-96591-0004.flac",
+      "seconds": 3.6,
+      "text": "that my father sir risdon graeme has smuggled goods here"
+    },
+    {
+      "id": "7975-280057-0004",
+      "speaker": "7975",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7975/280057/7975-280057-0004.flac",
+      "seconds": 7.95,
+      "text": "my brother james was born january fifteenth eighteen forty eight john in eighteen fifty one and robert in december eighteen fifty three"
+    },
+    {
+      "id": "8131-117016-0004",
+      "speaker": "8131",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8131/117016/8131-117016-0004.flac",
+      "seconds": 9.45,
+      "text": "even derelicts and failures had to eat there were stores and shops throughout the district which eked out some kind of a marginal living"
+    },
+    {
+      "id": "8188-269288-0004",
+      "speaker": "8188",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8188/269288/8188-269288-0004.flac",
+      "seconds": 2.83,
+      "text": "what do you mean replied leslie"
+    },
+    {
+      "id": "8280-266249-0004",
+      "speaker": "8280",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8280/266249/8280-266249-0004.flac",
+      "seconds": 5.87,
+      "text": "there are some nice looking people on board remarked mister travilla in an undertone to his wife"
+    },
+    {
+      "id": "8461-258277-0004",
+      "speaker": "8461",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/8461/258277/8461-258277-0004.flac",
+      "seconds": 9.8,
+      "text": "and having thus islamised she asked him do men in the faith of al islam give marriage portions to women or do women dower men"
+    },
+    {
+      "id": "1688-142285-0005",
+      "speaker": "1688",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1688/142285/1688-142285-0005.flac",
+      "seconds": 4.3,
+      "text": "you who were always accusing people of being shoppy at helstone"
+    },
+    {
+      "id": "1998-15444-0005",
+      "speaker": "1998",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/1998/15444/1998-15444-0005.flac",
+      "seconds": 8.37,
+      "text": "if the medical practitioner is in doubt on any point he should obtain technical assistance from someone who has paid attention to the subject"
+    },
+    {
+      "id": "2033-164914-0005",
+      "speaker": "2033",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2033/164914/2033-164914-0005.flac",
+      "seconds": 3.51,
+      "text": "tell me what happened quoth zau al makan"
+    },
+    {
+      "id": "2414-128291-0005",
+      "speaker": "2414",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2414/128291/2414-128291-0005.flac",
+      "seconds": 10.65,
+      "text": "for i tell thee that i have already talked half a morning unto them and just now were they about to give me their answer"
+    },
+    {
+      "id": "2609-156975-0005",
+      "speaker": "2609",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/2609/156975/2609-156975-0005.flac",
+      "seconds": 6.5,
+      "text": "the absence of detailed reference to the hebrews is therefore perfectly natural"
+    },
+    {
+      "id": "3005-163389-0005",
+      "speaker": "3005",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3005/163389/3005-163389-0005.flac",
+      "seconds": 7.92,
+      "text": "because they're afraid the man's friends will shoot them in the back in the darkand it's just what they would do"
+    },
+    {
+      "id": "3080-5032-0005",
+      "speaker": "3080",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3080/5032/3080-5032-0005.flac",
+      "seconds": 8.22,
+      "text": "in earnest we have had such a skirmish and upon so foolish an occasion as i cannot tell which is strangest"
+    },
+    {
+      "id": "3331-159605-0005",
+      "speaker": "3331",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3331/159605/3331-159605-0005.flac",
+      "seconds": 4.75,
+      "text": "i could do so much for all at home how i should enjoy that"
+    },
+    {
+      "id": "3528-168656-0006",
+      "speaker": "3528",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3528/168656/3528-168656-0006.flac",
+      "seconds": 2.51,
+      "text": "she would not show this object to anyone"
+    },
+    {
+      "id": "3538-142836-0005",
+      "speaker": "3538",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3538/142836/3538-142836-0005.flac",
+      "seconds": 4.96,
+      "text": "let it boil up again then take it off and remove carefully the scum that has risen"
+    },
+    {
+      "id": "367-130732-0005",
+      "speaker": "367",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/367/130732/367-130732-0005.flac",
+      "seconds": 15.55,
+      "text": "it was here that most magnificent dinners were arranged it was here that extraordinary dishes were concocted by chefs of world wide fame it was here that lobster a la newberg reached its highest perfection and this is the recipe that was followed when it was prepared in the delmonico"
+    },
+    {
+      "id": "3764-168670-0005",
+      "speaker": "3764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3764/168670/3764-168670-0005.flac",
+      "seconds": 6.36,
+      "text": "i have permission to bring you in but before bringing you in you must be got out"
+    },
+    {
+      "id": "3997-180294-0005",
+      "speaker": "3997",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/3997/180294/3997-180294-0005.flac",
+      "seconds": 3.2,
+      "text": "now go i can't keep my eyes open"
+    },
+    {
+      "id": "4198-12259-0005",
+      "speaker": "4198",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4198/12259/4198-12259-0005.flac",
+      "seconds": 2.83,
+      "text": "which was first thirst or drinking"
+    },
+    {
+      "id": "4294-14317-0005",
+      "speaker": "4294",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4294/14317/4294-14317-0005.flac",
+      "seconds": 6.6,
+      "text": "i ask no further reward for my labours up to this time than the gracious favour of your most illustrious excellency"
+    },
+    {
+      "id": "4350-10919-0005",
+      "speaker": "4350",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4350/10919/4350-10919-0005.flac",
+      "seconds": 3.15,
+      "text": "as you please the princess went out with a sigh"
+    },
+    {
+      "id": "4852-28311-0005",
+      "speaker": "4852",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/4852/28311/4852-28311-0005.flac",
+      "seconds": 7.86,
+      "text": "mike became uneasy and fished an elastic band out of his pocket made a flick of paper and sent it soaring out into m street"
+    },
+    {
+      "id": "533-1066-0005",
+      "speaker": "533",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/533/1066/533-1066-0005.flac",
+      "seconds": 9.02,
+      "text": "miss innes he said stopping me as i was about to go to my room up stairs how are your nerves tonight"
+    },
+    {
+      "id": "5442-32873-0005",
+      "speaker": "5442",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5442/32873/5442-32873-0005.flac",
+      "seconds": 5.7,
+      "text": "stanley stanley it would be mercy to kill me she broke out again"
+    },
+    {
+      "id": "5484-24317-0005",
+      "speaker": "5484",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5484/24317/5484-24317-0005.flac",
+      "seconds": 7.92,
+      "text": "he longed with ardent yearning for the sound of her voice and still more to unburden his sorely troubled soul to her"
+    },
+    {
+      "id": "5764-299665-0005",
+      "speaker": "5764",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/5764/299665/5764-299665-0005.flac",
+      "seconds": 4.67,
+      "text": "are the failures under obligation to their creator"
+    },
+    {
+      "id": "6070-63485-0005",
+      "speaker": "6070",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6070/63485/6070-63485-0005.flac",
+      "seconds": 7.75,
+      "text": "no said the old brute grumblingly no not one ring what a shame"
+    },
+    {
+      "id": "6128-63240-0005",
+      "speaker": "6128",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6128/63240/6128-63240-0005.flac",
+      "seconds": 9.49,
+      "text": "in spite of this decoration the young man looked poor as poor as a young man could look who had such a fine head and such magnificent eyes"
+    },
+    {
+      "id": "6432-63722-0005",
+      "speaker": "6432",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6432/63722/6432-63722-0005.flac",
+      "seconds": 3.54,
+      "text": "pinkus and donovan haven't they carroll yep"
+    },
+    {
+      "id": "6938-70848-0005",
+      "speaker": "6938",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/6938/70848/6938-70848-0005.flac",
+      "seconds": 4.37,
+      "text": "who are you to destroy the legal government who is lenin a german"
+    },
+    {
+      "id": "7018-75788-0005",
+      "speaker": "7018",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7018/75788/7018-75788-0005.flac",
+      "seconds": 13.62,
+      "text": "then he carried me to the beach where i filled my bag with pebbles large and small and presently we saw a company of folk issue from the town each bearing a bag like mine filled with pebbles"
+    },
+    {
+      "id": "7105-2330-0005",
+      "speaker": "7105",
+      "audio": "/Users/jonathanjenkins/datasets/librispeech/LibriSpeech/test-other/7105/2330/7105-2330-0005.flac",
+      "seconds": 11.14,
+      "text": "hence the anxiety in the crowded court and in the little groups gathered round the tape machines in whitehall and downing street and other affected centres"
+    }
+  ]
+}

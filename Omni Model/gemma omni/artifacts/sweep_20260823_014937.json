@@ -1,0 +1,57 @@
+[
+  {
+    "wer": 37.77,
+    "edits": 366,
+    "words": 969,
+    "empty": 0,
+    "sample": "Miss Coulter is the apostol of the underworld classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096_short.npz",
+    "scale": "divided",
+    "seconds": 59.3
+  },
+  {
+    "wer": 40.35,
+    "edits": 391,
+    "words": 969,
+    "empty": 0,
+    "sample": "Miss Coulter is the apostol of the underworld classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096_short.step002500.npz",
+    "scale": "divided",
+    "seconds": 52.4
+  },
+  {
+    "wer": 39.22,
+    "edits": 380,
+    "words": 969,
+    "empty": 0,
+    "sample": "Miss Coulter is the apostol of the underworld classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096_short.step005000.npz",
+    "scale": "divided",
+    "seconds": 51.9
+  },
+  {
+    "wer": 36.64,
+    "edits": 355,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostol of the lunatic classes and I was glad to come his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096_short.step007500.npz",
+    "scale": "divided",
+    "seconds": 54.1
+  },
+  {
+    "wer": 37.77,
+    "edits": 366,
+    "words": 969,
+    "empty": 0,
+    "sample": "Miss Coulter is the apostol of the underworld classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100_h4096_short.step010000.npz",
+    "scale": "divided",
+    "seconds": 54.3
+  }
+]

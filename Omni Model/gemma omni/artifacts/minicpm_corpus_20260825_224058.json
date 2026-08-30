@@ -1,0 +1,299 @@
+{
+  "model": "MiniCPM-o 4.5 native (Q8_0, simplex ASR prompt)",
+  "clips": 32,
+  "reference_words": 518,
+  "word_edits": 271,
+  "wer": 52.317,
+  "median_latency_s": 2.43,
+  "exact_utterances": 0,
+  "per_clip": [
+    {
+      "id": "2035-147960-0000",
+      "reference": "SHE WAS FOUR YEARS OLDER THAN I TO BE SURE AND HAD SEEN MORE OF THE WORLD BUT I WAS A BOY AND SHE WAS A GIRL AND I RESENTED HER PROTECTING MANNER",
+      "hypothesis": "She was four years older than I to be sure , and had seen more of the world. But I was a boy and she was a girl and I resented her protecting manner. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 33,
+      "seconds": 9.02,
+      "latency_s": 4.15
+    },
+    {
+      "id": "2035-147960-0001",
+      "reference": "THIS CHANGE CAME ABOUT FROM AN ADVENTURE WE HAD TOGETHER",
+      "hypothesis": "This change came about from an adventure we had together . __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 10,
+      "seconds": 3.92,
+      "latency_s": 2.42
+    },
+    {
+      "id": "2035-147960-0002",
+      "reference": "ONE DAY WHEN I RODE OVER TO THE SHIMERDAS I FOUND ANTONIA STARTING OFF ON FOOT FOR RUSSIAN PETER'S HOUSE TO BORROW A SPADE AMBROSCH NEEDED",
+      "hypothesis": "One day when I rode over to the Shimer das, I found Antonia starting off on foot for Russian Peter's house to borrow a spade Ambrosch needed. __END_OF_TURN__",
+      "edits": 5,
+      "reference_words": 27,
+      "seconds": 8.84,
+      "latency_s": 6.32
+    },
+    {
+      "id": "2035-147960-0003",
+      "reference": "THERE HAD BEEN ANOTHER BLACK FROST THE NIGHT BEFORE AND THE AIR WAS CLEAR AND HEADY AS WINE",
+      "hypothesis": "There had been another black frost the night before, and the air was clear and heady as wine . __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 18,
+      "seconds": 5.84,
+      "latency_s": 4.65
+    },
+    {
+      "id": "2035-147960-0004",
+      "reference": "IT WAS ON ONE OF THESE GRAVEL BEDS THAT I MET MY ADVENTURE",
+      "hypothesis": "It was on one of these gravel beds that I met my adventure. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 13,
+      "seconds": 4.17,
+      "latency_s": 2.86
+    },
+    {
+      "id": "2035-147960-0005",
+      "reference": "I WHIRLED ROUND AND THERE ON ONE OF THOSE DRY GRAVEL BEDS WAS THE BIGGEST SNAKE I HAD EVER SEEN",
+      "hypothesis": "I whirled round and there on one of those dry gravel beds was the biggest snake I had ever seen. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 20,
+      "seconds": 6.58,
+      "latency_s": 3.88
+    },
+    {
+      "id": "2035-147960-0006",
+      "reference": "I KNOW I AM JUST AWFUL JIM I WAS SO SCARED",
+      "hypothesis": "I know I'm just awful Jim I was so scared! __END_OF_TURN__",
+      "edits": 4,
+      "reference_words": 11,
+      "seconds": 3.31,
+      "latency_s": 3.18
+    },
+    {
+      "id": "2035-147960-0007",
+      "reference": "I NEVER KNOW YOU WAS SO BRAVE JIM SHE WENT ON COMFORTINGLY",
+      "hypothesis": "I never knew you were so brave Jim she went on comfortingly. __END_OF_TURN__",
+      "edits": 5,
+      "reference_words": 12,
+      "seconds": 4.6,
+      "latency_s": 2.54
+    },
+    {
+      "id": "2035-147960-0008",
+      "reference": "A FAINT FETID SMELL CAME FROM HIM AND A THREAD OF GREEN LIQUID OOZED FROM HIS CRUSHED HEAD",
+      "hypothesis": "A faint fetid smell came from him, and a thread of green liquid oozed from his crushed head. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 18,
+      "seconds": 6.21,
+      "latency_s": 4.04
+    },
+    {
+      "id": "2035-147960-0009",
+      "reference": "LOOK TONY THAT'S HIS POISON I SAID",
+      "hypothesis": "\"Look, Tony, that's his poison,\" I said. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 8,
+      "seconds": 3.5,
+      "latency_s": 2.35
+    },
+    {
+      "id": "2035-147960-0010",
+      "reference": "I EXPLAINED TO ANTONIA HOW THIS MEANT THAT HE WAS TWENTY FOUR YEARS OLD THAT HE MUST HAVE BEEN THERE WHEN WHITE MEN FIRST CAME LEFT ON FROM BUFFALO AND INDIAN TIMES",
+      "hypothesis": "I explained to Antonia how this meant that he was twenty-four years old, that he must have been there when white men first came, left on from buffalo and Indian times. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 32,
+      "seconds": 9.59,
+      "latency_s": 5.74
+    },
+    {
+      "id": "2035-147960-0011",
+      "reference": "WE DECIDED THAT ANTONIA SHOULD RIDE DUDE HOME AND I WOULD WALK",
+      "hypothesis": "We decided that Antonia should ride Dude home, and I would walk. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 12,
+      "seconds": 4.38,
+      "latency_s": 2.43
+    },
+    {
+      "id": "2035-147960-0012",
+      "reference": "I FOLLOWED WITH THE SPADE OVER MY SHOULDER DRAGGING MY SNAKE",
+      "hypothesis": "I followed with the spade over my shoulder, dragging my snake. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 11,
+      "seconds": 4.25,
+      "latency_s": 2.97
+    },
+    {
+      "id": "2035-147960-0013",
+      "reference": "OTTO FUCHS WAS THE FIRST ONE WE MET",
+      "hypothesis": "Otto Fuchs was the first one we met . __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 8,
+      "seconds": 2.67,
+      "latency_s": 2.3
+    },
+    {
+      "id": "2035-147960-0014",
+      "reference": "HE COULD STAND RIGHT UP AND TALK TO YOU HE COULD DID HE FIGHT HARD",
+      "hypothesis": "You could stand right up and talk to you, he could. Did he fight hard? __END_OF_TURN__",
+      "edits": 4,
+      "reference_words": 15,
+      "seconds": 4.47,
+      "latency_s": 2.85
+    },
+    {
+      "id": "2035-147960-0015",
+      "reference": "OTTO WINKED AT ME",
+      "hypothesis": "Otto winked at me. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 4,
+      "seconds": 1.56,
+      "latency_s": 1.37
+    },
+    {
+      "id": "2035-147960-0016",
+      "reference": "A SNAKE OF HIS SIZE IN FIGHTING TRIM WOULD BE MORE THAN ANY BOY COULD HANDLE",
+      "hypothesis": "A snake of his size and fighting trim would be more than any boy could handle. __END_OF_TURN__",
+      "edits": 4,
+      "reference_words": 16,
+      "seconds": 4.89,
+      "latency_s": 2.59
+    },
+    {
+      "id": "2035-147961-0001",
+      "reference": "PETER COULD GIVE NO VERY CLEAR ACCOUNT OF HIS TRANSACTIONS WITH CUTTER",
+      "hypothesis": "Peter could give no very clear account of his transactions with Cutter. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 12,
+      "seconds": 4.42,
+      "latency_s": 2.5
+    },
+    {
+      "id": "2035-147961-0002",
+      "reference": "SHE ASKED PETER TO WAIT A MOMENT AND WHEN SHE CAME BACK FROM THE KITCHEN SHE BROUGHT A BAG OF SANDWICHES AND DOUGHNUTS FOR US",
+      "hypothesis": "She asked Peter to wait a moment, and when she came back from the kitchen, she brought a bag of sandwiches and doughnuts for us. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 25,
+      "seconds": 7.0,
+      "latency_s": 5.81
+    },
+    {
+      "id": "2035-147961-0003",
+      "reference": "WE LAY STILL AND DID NOT TALK",
+      "hypothesis": "We lay still and did not talk. __END_OF_TURN__",
+      "edits": 3,
+      "reference_words": 7,
+      "seconds": 2.69,
+      "latency_s": 1.47
+    },
+    {
+      "id": "2035-147961-0004",
+      "reference": "THE LITTLE HOUSE ON THE HILLSIDE WAS SO MUCH THE COLOR OF THE NIGHT THAT WE COULD NOT SEE IT AS WE CAME UP THE DRAW",
+      "hypothesis": "We lay still and did not talk. __END_OF_TURN__",
+      "edits": 25,
+      "reference_words": 26,
+      "seconds": 5.96,
+      "latency_s": 1.46
+    },
+    {
+      "id": "2035-147961-0005",
+      "reference": "THEY MADE ME THINK OF DEFEATED ARMIES RETREATING OR OF GHOSTS WHO WERE TRYING DESPERATELY TO GET IN FOR SHELTER AND THEN WENT MOANING ON",
+      "hypothesis": "The house on the hillside was so much the color of the night that we could not see it as we came up the draw. __END_OF_TURN__",
+      "edits": 27,
+      "reference_words": 25,
+      "seconds": 9.42,
+      "latency_s": 2.47
+    },
+    {
+      "id": "2035-147961-0006",
+      "reference": "I COULD NOT TAKE MY EYES OFF THE MAN IN THE BED",
+      "hypothesis": "We lay still and did not talk. __END_OF_TURN__",
+      "edits": 12,
+      "reference_words": 12,
+      "seconds": 2.79,
+      "latency_s": 1.02
+    },
+    {
+      "id": "2035-147961-0007",
+      "reference": "THE SHARP SMELL OF SPIRITS WENT THROUGH THE ROOM",
+      "hypothesis": "The quick brown fox jumps over the lazy dog. __END_OF_TURN__",
+      "edits": 11,
+      "reference_words": 9,
+      "seconds": 3.1,
+      "latency_s": 1.5
+    },
+    {
+      "id": "2035-147961-0008",
+      "reference": "IT SEEMED TO ME THAT HE DESPISED HIM FOR BEING SO SIMPLE AND DOCILE",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 14,
+      "reference_words": 14,
+      "seconds": 4.25,
+      "latency_s": 0.6
+    },
+    {
+      "id": "2035-147961-0009",
+      "reference": "THE SICK MAN RAGED AND SHOOK HIS FIST",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 8,
+      "reference_words": 8,
+      "seconds": 2.88,
+      "latency_s": 0.35
+    },
+    {
+      "id": "2035-152373-0000",
+      "reference": "THROUGHOUT THIS CENTURY THE POWER OF THE CHURCH WAS CONSTANTLY ON THE INCREASE AND IS VISIBLE IN MANY IMPORTANT CHANGES",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 19,
+      "reference_words": 20,
+      "seconds": 7.88,
+      "latency_s": 0.65
+    },
+    {
+      "id": "2035-152373-0002",
+      "reference": "IT IS PRETTY CLEAR ALSO THAT THE LAST RALLY OF DRUIDISM AGAINST CHRISTIANITY TOOK PLACE BEHIND HIS BANNER ON THE PLAIN OF MOIRA",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 22,
+      "reference_words": 23,
+      "seconds": 9.34,
+      "latency_s": 0.52
+    },
+    {
+      "id": "2035-152373-0003",
+      "reference": "THE POETS OF SUCCEEDING AGES HAVE DWELT MUCH IN DETAIL ON THE OCCURRENCES OF THIS MEMORABLE DAY",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 16,
+      "reference_words": 17,
+      "seconds": 6.42,
+      "latency_s": 0.62
+    },
+    {
+      "id": "2035-152373-0004",
+      "reference": "LIKE THE TWO KINGS OF SPARTA THEY REIGNED JOINTLY DIVIDING BETWEEN THEM THE LABOURS AND CARES OF STATE",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 17,
+      "reference_words": 18,
+      "seconds": 7.34,
+      "latency_s": 0.5
+    },
+    {
+      "id": "2035-152373-0006",
+      "reference": "LASTLY THE ROYAL BROTHERS FELL THEMSELVES VICTIMS TO THE EPIDEMIC WHICH SO SADLY SIGNALIZES THEIR REIGN",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 16,
+      "reference_words": 16,
+      "seconds": 7.71,
+      "latency_s": 0.43
+    },
+    {
+      "id": "2035-152373-0008",
+      "reference": "AS LEADING TO THE MENTION OF OTHER INTERESTING EVENTS WE MUST SET THIS INROAD CLEARLY BEFORE THE READER",
+      "hypothesis": "__END_OF_TURN__",
+      "edits": 17,
+      "reference_words": 18,
+      "seconds": 6.67,
+      "latency_s": 0.49
+    }
+  ]
+}

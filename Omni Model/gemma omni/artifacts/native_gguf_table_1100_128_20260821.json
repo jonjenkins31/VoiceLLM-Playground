@@ -1,0 +1,1175 @@
+{
+  "format": "gemma-native-gguf-audio-information-v1",
+  "architecture": {
+    "graph": "MiniCPM_Whisper->native_linear2->Gemma_Q4_K_M",
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/.lmstudio/models/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
+    "audio_projector": "/Users/jonathanjenkins/models/gemma-omni-yolo/audio/MiniCPM-o-4_5-audio-F16.gguf",
+    "prompt": "Gemma native user(raw audio embeddings)->model",
+    "temperature": 0.0
+  },
+  "score": {
+    "utterances": 128,
+    "reference_words": 2041,
+    "word_edits": 648,
+    "wer": 0.31749142577168055,
+    "word_retention": 0.6825085742283195,
+    "exact_utterances": 36,
+    "exact_ratio": 0.28125,
+    "elapsed_s": 139.9
+  },
+  "rows": [
+    {
+      "id": "2277-149896-0000",
+      "reference": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HIS WIFE'S ACTION THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "hypothesis": "HE WAS IN A FIEVERED STATE OF MIND OWING TO THE BLIGHT HE WAS IN THE ENTIRE FUTURE",
+      "edits": 10,
+      "reference_words": 23,
+      "prefill_s": 0.1232,
+      "decode_s": 0.7809
+    },
+    {
+      "id": "2277-149896-0001",
+      "reference": "HE WOULD HAVE TO PAY HER THE MONEY WHICH SHE WOULD NOW REGULARLY DEMAND OR THERE WOULD BE TROUBLE IT DID NOT MATTER WHAT HE DID",
+      "hypothesis": "HE WOULD HAVE TO PAY HER THE MONEY WHICH SHE WOULD NOW REGULARLY DEMAND OR THERE WOULD BE TROUBLE IT DID NOT MATTER WHAT HE DID",
+      "edits": 0,
+      "reference_words": 26,
+      "prefill_s": 0.2116,
+      "decode_s": 0.9166
+    },
+    {
+      "id": "2277-149896-0002",
+      "reference": "HURSTWOOD WALKED THE FLOOR MENTALLY ARRANGING THE CHIEF POINTS OF HIS SITUATION",
+      "hypothesis": "HURSTWOOD WALKED THE FLOWER MENTALY ARRANGING THE CHIEF POINTS OF HIS SITUATION",
+      "edits": 2,
+      "reference_words": 12,
+      "prefill_s": 0.1904,
+      "decode_s": 0.7185
+    },
+    {
+      "id": "2277-149896-0003",
+      "reference": "HE ALSO THOUGHT OF HIS MANAGERIAL POSITION",
+      "hypothesis": "He also thought of his manager position",
+      "edits": 1,
+      "reference_words": 7,
+      "prefill_s": 0.1699,
+      "decode_s": 2.6812
+    },
+    {
+      "id": "2277-149896-0004",
+      "reference": "HOW WOULD THE PAPERS TALK ABOUT IT",
+      "hypothesis": "HOW WOULD THE PAPERS TALK ABOUT IT",
+      "edits": 0,
+      "reference_words": 7,
+      "prefill_s": 0.1595,
+      "decode_s": 0.4011
+    },
+    {
+      "id": "2277-149896-0005",
+      "reference": "MANY LITTLE WRINKLES GATHERED BETWEEN HIS EYES AS HE CONTEMPLATED THIS AND HIS BROW MOISTENED",
+      "hypothesis": "MANY LITTLE WHIRLWILS GATHERED BETWEEN HIS EYES AS HE CONTEMPLATED THE THING AND HIS BROW MOISTENED",
+      "edits": 3,
+      "reference_words": 15,
+      "prefill_s": 0.18,
+      "decode_s": 0.8155
+    },
+    {
+      "id": "2277-149896-0006",
+      "reference": "HE COULD ARRANGE THAT SATISFACTORILY FOR CARRIE WOULD BE GLAD TO WAIT IF NECESSARY",
+      "hypothesis": "HE COULD ARRANGED THAT SATISFACTORILY FOR KERRY WOULD BE GLAD TO WAIT IF NECESSARY",
+      "edits": 2,
+      "reference_words": 14,
+      "prefill_s": 0.1826,
+      "decode_s": 0.7259
+    },
+    {
+      "id": "2277-149896-0007",
+      "reference": "HE WOULD SEE HOW THINGS TURNED OUT TO MORROW AND THEN HE WOULD TALK TO HER THEY WERE GOING TO MEET AS USUAL",
+      "hypothesis": "HE WOULD SEE HOW THINGS TURNED OUT TOMORROW AND THEN HE WOULD TALK TO HER THEY WERE GOING TO MEET AS USUAL",
+      "edits": 2,
+      "reference_words": 23,
+      "prefill_s": 0.2032,
+      "decode_s": 0.7777
+    },
+    {
+      "id": "2277-149896-0008",
+      "reference": "FOR SOME REASON HE FELT AS IF SOMETHING MIGHT COME THAT WAY AND WAS RELIEVED WHEN ALL THE ENVELOPES HAD BEEN SCANNED AND NOTHING SUSPICIOUS NOTICED",
+      "hypothesis": "FOR SOME REASON HE FELT AS IF SOMETHING MIGHT COME THAT WAY AND WAS RELIEVED WHEN ALL THE OMNIPRESENT NOISE HAD BEEN SCANNED AND NOTHING SUSPICIOUS NOTICED",
+      "edits": 2,
+      "reference_words": 26,
+      "prefill_s": 0.2409,
+      "decode_s": 1.2119
+    },
+    {
+      "id": "2277-149896-0009",
+      "reference": "WHILE THE DANGER HAD NOT LESSENED IT HAD NOT AS YET MATERIALISED AND WITH HIM NO NEWS WAS GOOD NEWS",
+      "hypothesis": "WE'LL THE DANGER HAD NOT LESSED AND HAD NOT AS YET AMATEURIZED AND WITH HIM NO NEWS WAS GOOD NEWS WAS GOOD NEWS",
+      "edits": 8,
+      "reference_words": 20,
+      "prefill_s": 0.2357,
+      "decode_s": 2.748
+    },
+    {
+      "id": "2277-149896-0010",
+      "reference": "SO LITTLE DID HE CONSIDER DROUET THAT IT NEVER ONCE OCCURRED TO HIM TO WORRY ABOUT HIS FINDING OUT",
+      "hypothesis": "SO LITTLE DID HE CONSIDER DRU'D THAT IT NEVER ONCE ACCORDED TO HIM TO WORRY ABOUT HIS FINDING OUT",
+      "edits": 3,
+      "reference_words": 19,
+      "prefill_s": 0.181,
+      "decode_s": 0.7802
+    },
+    {
+      "id": "2277-149896-0011",
+      "reference": "HE GREW RESTLESS AS HE RUMINATED AND THEN DECIDED THAT PERHAPS IT WAS NOTHING",
+      "hypothesis": "HE GREW RATHER UNRESTLESS AS HE RUMINATED AND THEN DECIDED THAT PERHAPS IT WAS NOTHING",
+      "edits": 2,
+      "reference_words": 14,
+      "prefill_s": 0.1809,
+      "decode_s": 0.7617
+    },
+    {
+      "id": "2277-149896-0012",
+      "reference": "SHE HAD NOT BEEN ABLE TO GET AWAY THIS MORNING",
+      "hypothesis": "SHE HAD NOT BEEN ABLE TO GET AWAY THIS MORNING",
+      "edits": 0,
+      "reference_words": 10,
+      "prefill_s": 0.1566,
+      "decode_s": 0.4434
+    },
+    {
+      "id": "2277-149896-0013",
+      "reference": "HE WOULD GET ONE TO DAY IT WOULD PROBABLY BE ON HIS DESK WHEN HE GOT BACK HE WOULD LOOK FOR IT AT ONCE",
+      "hypothesis": "HE WOULD GET ONE TODAY IT WOULD PROBABLY BE ON HIS DESK WHEN HE GOT BACK HE WOULD LOOK FOR IT AT ONCE",
+      "edits": 2,
+      "reference_words": 24,
+      "prefill_s": 0.2224,
+      "decode_s": 0.8026
+    },
+    {
+      "id": "2277-149896-0014",
+      "reference": "AFTER A TIME HE GAVE UP WAITING AND DREARILY HEADED FOR THE MADISON CAR",
+      "hypothesis": "AFTER A TIME HE GAVE UP WAITING AND DRAGGED HER HEADED FOR THE MADISON CAR",
+      "edits": 2,
+      "reference_words": 14,
+      "prefill_s": 0.1983,
+      "decode_s": 0.6666
+    },
+    {
+      "id": "2277-149896-0015",
+      "reference": "HE WENT IN AND EXAMINED HIS LETTERS BUT THERE WAS NOTHING FROM CARRIE",
+      "hypothesis": "HE WENT IN AND EXAMINED HIS LETTERS BUT THERE WAS NOTHING FROM KERRY",
+      "edits": 1,
+      "reference_words": 13,
+      "prefill_s": 0.1927,
+      "decode_s": 0.5819
+    },
+    {
+      "id": "2277-149896-0016",
+      "reference": "FORTUNATELY THERE WAS NOTHING FROM HIS WIFE EITHER",
+      "hypothesis": "FORTUNATELY THERE WAS NOTHING FROM HIS WIFE ANYMORE",
+      "edits": 1,
+      "reference_words": 8,
+      "prefill_s": 0.1829,
+      "decode_s": 0.4589
+    },
+    {
+      "id": "2277-149896-0017",
+      "reference": "AT ONE THIRTY HE WENT TO RECTOR'S FOR LUNCH AND WHEN HE RETURNED A MESSENGER WAS WAITING FOR HIM",
+      "hypothesis": "at one third he went to recters for a lunch and when he returned a messenger was waiting for him",
+      "edits": 4,
+      "reference_words": 20,
+      "prefill_s": 0.1739,
+      "decode_s": 0.6809
+    },
+    {
+      "id": "2277-149896-0018",
+      "reference": "HIS FIRST IMPULSE WAS TO WRITE BUT FOUR WORDS IN REPLY GO TO THE DEVIL",
+      "hypothesis": "HIS FIRST IMPULSE WAS TO WRITE BUT FOUR WORDS AND REPLAY GO TO THE DEVIL",
+      "edits": 2,
+      "reference_words": 15,
+      "prefill_s": 0.1801,
+      "decode_s": 0.6234
+    },
+    {
+      "id": "2277-149896-0019",
+      "reference": "BUT HE COMPROMISED BY TELLING THE BOY THAT THERE WOULD BE NO REPLY",
+      "hypothesis": "BUT HE COMPROMISED BY TELLING THE BOY THAT THE COW WOULD BE NO REPLY",
+      "edits": 2,
+      "reference_words": 13,
+      "prefill_s": 0.1719,
+      "decode_s": 0.6243
+    },
+    {
+      "id": "2277-149896-0020",
+      "reference": "THEN HE SAT DOWN IN HIS CHAIR AND GAZED WITHOUT SEEING CONTEMPLATING THE RESULT OF HIS WORK",
+      "hypothesis": "then he sat down in his chair and gazed without seeing contemplating the result of his work",
+      "edits": 0,
+      "reference_words": 17,
+      "prefill_s": 0.2099,
+      "decode_s": 0.6082
+    },
+    {
+      "id": "2277-149896-0021",
+      "reference": "WHAT WOULD SHE DO ABOUT THAT THE CONFOUNDED WRETCH",
+      "hypothesis": "WHAT WOULD SHE DO ABOUT THAT THE CONFOUNDED WRECK",
+      "edits": 1,
+      "reference_words": 9,
+      "prefill_s": 0.1849,
+      "decode_s": 0.5237
+    },
+    {
+      "id": "2277-149896-0022",
+      "reference": "LATER HOWEVER HIS OLD DISCRETION ASSERTED ITSELF",
+      "hypothesis": "LATER HOWEVER HIS OLD DISCREET ASSARTED ITSELF",
+      "edits": 2,
+      "reference_words": 7,
+      "prefill_s": 0.1882,
+      "decode_s": 0.5015
+    },
+    {
+      "id": "2277-149896-0023",
+      "reference": "SOMETHING HAD TO BE DONE A CLIMAX WAS NEAR AND SHE WOULD NOT SIT IDLE",
+      "hypothesis": "SOMETHING HAD TO BE DONE A CLAMAX WAS NEAR AND SHE WOULD NOT SIT IDLE",
+      "edits": 1,
+      "reference_words": 15,
+      "prefill_s": 0.2104,
+      "decode_s": 0.671
+    },
+    {
+      "id": "2277-149896-0024",
+      "reference": "HE KNEW HER WELL ENOUGH TO KNOW THAT WHEN SHE HAD DECIDED UPON A PLAN SHE WOULD FOLLOW IT UP",
+      "hypothesis": "HE KNEW HER WELL ENOUGH TO KNOW THAT WHEN SHE HAD DECIDED UPON A PLAN SHE WOULD FOLLOW IT OUT OF ANY PLANN' SHE WOULD FOLLOW IT OUT OF ANY PLAN",
+      "edits": 12,
+      "reference_words": 20,
+      "prefill_s": 0.1723,
+      "decode_s": 1.0722
+    },
+    {
+      "id": "2277-149896-0025",
+      "reference": "HE AROSE FROM HIS CHAIR AND WENT AND LOOKED OUT INTO THE STREET",
+      "hypothesis": "He arose from his chair and went and looked out into the street.",
+      "edits": 0,
+      "reference_words": 13,
+      "prefill_s": 0.166,
+      "decode_s": 0.5224
+    },
+    {
+      "id": "2277-149896-0026",
+      "reference": "THE LONG DRIZZLE HAD BEGUN PEDESTRIANS HAD TURNED UP COLLARS AND TROUSERS AT THE BOTTOM",
+      "hypothesis": "THE LONG DRIZZLE HAD BEGUN PEDESTRIANS HAD TURNED UP COLLARS AND TROUSERS AT THE BOTTOM",
+      "edits": 0,
+      "reference_words": 15,
+      "prefill_s": 0.192,
+      "decode_s": 0.7731
+    },
+    {
+      "id": "2277-149896-0027",
+      "reference": "HURSTWOOD ALMOST EXCLAIMED OUT LOUD AT THE INSISTENCY OF THIS THING",
+      "hypothesis": "HERSTWOOD ALMOST EXCLAIMED OUT LOUD AT THE INSTANCY OF THIS THING",
+      "edits": 2,
+      "reference_words": 11,
+      "prefill_s": 0.1784,
+      "decode_s": 0.6398
+    },
+    {
+      "id": "2277-149896-0028",
+      "reference": "HE PUT ON HIS HAT AND LOOKED AROUND FOR HIS UMBRELLA",
+      "hypothesis": "HE PUT ON HIS HAT AND LOOKED AROUND FOR HIS AMBREL",
+      "edits": 1,
+      "reference_words": 11,
+      "prefill_s": 0.1759,
+      "decode_s": 0.4971
+    },
+    {
+      "id": "2277-149896-0029",
+      "reference": "HE WOULD HAVE SOME ARRANGEMENT OF THIS THING",
+      "hypothesis": "HE WOULD HAVE SOME ARRANGEMENT OF THIS THING",
+      "edits": 0,
+      "reference_words": 8,
+      "prefill_s": 0.1745,
+      "decode_s": 0.418
+    },
+    {
+      "id": "2277-149896-0030",
+      "reference": "HE BEGAN TO WISH THAT HE HAD COMPROMISED IN SOME WAY OR OTHER THAT HE HAD SENT THE MONEY PERHAPS HE COULD DO IT UP HERE",
+      "hypothesis": "HE BEGAN TO WISH THAT HE HAD COMPROMISED IN SOME WAY OR OTHER THAT HE HAD SENT THE MONEY PERHAPS HE COULD DO IT UP HERE",
+      "edits": 0,
+      "reference_words": 26,
+      "prefill_s": 0.1847,
+      "decode_s": 0.9197
+    },
+    {
+      "id": "2277-149896-0031",
+      "reference": "HE WOULD GO IN AND SEE ANYHOW HE WOULD HAVE NO ROW",
+      "hypothesis": "HE WOULD GO IN AND SEE ANYHOW HE WOULD HAVE NO ROU",
+      "edits": 1,
+      "reference_words": 12,
+      "prefill_s": 0.1688,
+      "decode_s": 0.526
+    },
+    {
+      "id": "2277-149896-0033",
+      "reference": "THEN HE RANG THE BELL NO ANSWER",
+      "hypothesis": "THEN HE RANG THE BELL NO ANSWER",
+      "edits": 0,
+      "reference_words": 7,
+      "prefill_s": 0.1669,
+      "decode_s": 0.3822
+    },
+    {
+      "id": "2277-149896-0034",
+      "reference": "HE RANG AGAIN THIS TIME HARDER STILL NO ANSWER",
+      "hypothesis": "HE RANG AGAIN THIS TIME HARDER STILL NO ANSWER",
+      "edits": 0,
+      "reference_words": 9,
+      "prefill_s": 0.1922,
+      "decode_s": 0.468
+    },
+    {
+      "id": "2277-149897-0000",
+      "reference": "WHEN HURSTWOOD GOT BACK TO HIS OFFICE AGAIN HE WAS IN A GREATER QUANDARY THAN EVER",
+      "hypothesis": "WHEN HERSWOOD GOT BACK TO HIS OFFICE AGAIN HE WAS IN A GREATER CONUNDRUM THAN EVER",
+      "edits": 2,
+      "reference_words": 16,
+      "prefill_s": 0.2014,
+      "decode_s": 0.6841
+    },
+    {
+      "id": "2277-149897-0001",
+      "reference": "HE COULD HARDLY REALISE HOW IT HAD ALL COME ABOUT",
+      "hypothesis": "HE COULDN'T HARDLY REALIZE HOW IT HAD ALL COME ABOUT",
+      "edits": 3,
+      "reference_words": 10,
+      "prefill_s": 0.1796,
+      "decode_s": 0.5365
+    },
+    {
+      "id": "2277-149897-0002",
+      "reference": "NO LETTER HAD COME NO WORD OF ANY KIND AND YET HERE IT WAS LATE IN THE EVENING AND SHE HAD AGREED TO MEET HIM THAT MORNING",
+      "hypothesis": "NO LETTER HAD COME NO WORD OF ANY KIND AND YET HE WAS LATE IN THE EVENING AND SHE HAD AGREED TO MEET HIM THAT MORNING COME NO WORD OF ANY KIND AND YET HE WAS LATE IN THE EVENING AND SHE HAD AGREED TO MEET HIM THAT MORNING",
+      "edits": 24,
+      "reference_words": 27,
+      "prefill_s": 0.1937,
+      "decode_s": 1.5625
+    },
+    {
+      "id": "2277-149897-0003",
+      "reference": "HE SAW THAT IN THE EXCITEMENT OF RECENT EVENTS HE HAD NOT FORMULATED A PLAN UPON THAT SCORE",
+      "hypothesis": "He saw that in the excitement of reason events he had not formulated a plan upon that score",
+      "edits": 1,
+      "reference_words": 18,
+      "prefill_s": 0.1826,
+      "decode_s": 0.6282
+    },
+    {
+      "id": "2277-149897-0004",
+      "reference": "HE WAS GETTING SOME VAGUE COMFORT OUT OF A GOOD CIGAR BUT IT WAS NO PANACEA FOR THE ILL WHICH AFFECTED HIM",
+      "hypothesis": "HE WAS GETTING SOME BAGGED COMFORT OUT OF A GOOD CODGAR THAT IT WAS NO PENNASH OF THE ILL WHICH AFFECTED HIM",
+      "edits": 5,
+      "reference_words": 22,
+      "prefill_s": 0.2077,
+      "decode_s": 0.9152
+    },
+    {
+      "id": "2277-149897-0006",
+      "reference": "THEN HE CALLED HARRY THE BOY OF ALL WORK AROUND THE PLACE",
+      "hypothesis": "then he called Harry the boy of all work around the place",
+      "edits": 0,
+      "reference_words": 12,
+      "prefill_s": 0.1763,
+      "decode_s": 0.504
+    },
+    {
+      "id": "2277-149897-0007",
+      "reference": "YOU TAKE THIS TO THIS ADDRESS HE SAID HANDING HIM THE ENVELOPE AND GIVE IT TO MISSUS HURSTWOOD YES SIR SAID THE BOY",
+      "hypothesis": "YOU TAKE THIS TO THE ADDRESS HE SAID HANGING HIM THE ENVELOPE AND GIVE IT TO MISSUS HERSHOWD YES SIR SAID THE BOY",
+      "edits": 3,
+      "reference_words": 23,
+      "prefill_s": 0.2072,
+      "decode_s": 0.9565
+    },
+    {
+      "id": "2277-149897-0008",
+      "reference": "ANY ANSWER I GUESS NOT",
+      "hypothesis": "ANY ANSWER I GUESS NOT",
+      "edits": 0,
+      "reference_words": 5,
+      "prefill_s": 0.1631,
+      "decode_s": 0.3423
+    },
+    {
+      "id": "2277-149897-0009",
+      "reference": "THE BOY HASTENED AWAY AND THE MANAGER FELL TO HIS MUSINGS",
+      "hypothesis": "THE BOY HASTENED AWAY AND THE MANAGER FELL TO HIS MUSEUS",
+      "edits": 1,
+      "reference_words": 11,
+      "prefill_s": 0.1733,
+      "decode_s": 0.6017
+    },
+    {
+      "id": "2277-149897-0010",
+      "reference": "HE WAS BEATEN FOR TO NIGHT AND HE MIGHT JUST AS WELL MAKE THE BEST OF IT",
+      "hypothesis": "HE WAS BEATEN FOR TONIGHT AND HE MIGHT JUST AS WELL MAKE THE BEST OF IT",
+      "edits": 2,
+      "reference_words": 17,
+      "prefill_s": 0.1795,
+      "decode_s": 0.66
+    },
+    {
+      "id": "2277-149897-0011",
+      "reference": "SHE WOULD TAKE THE ENVELOPE AND KNOW THAT SHE HAD TRIUMPHED",
+      "hypothesis": "SHE WOULD TAKE THE ENVELOPE AND KNOW THAT SHE HAD TRIUMPHED",
+      "edits": 0,
+      "reference_words": 11,
+      "prefill_s": 0.1827,
+      "decode_s": 0.6016
+    },
+    {
+      "id": "2277-149897-0012",
+      "reference": "IF HE ONLY HAD THAT LETTER BACK HE WOULDN'T SEND IT",
+      "hypothesis": "IF HE ONLY HAD THAT LETTER BACK HE WOULDN'T SEND IT",
+      "edits": 0,
+      "reference_words": 12,
+      "prefill_s": 0.1843,
+      "decode_s": 0.5178
+    },
+    {
+      "id": "2277-149897-0013",
+      "reference": "FOR RELIEF HE AROSE AND JOINED IN CONVERSATION WITH A FEW FRIENDS WHO WERE DRINKING",
+      "hypothesis": "FOR BELIEF HE AROSE AND JOINED IN THE CONVERSATION WITH A FEW FRIENDS HE WERE DRINKING",
+      "edits": 3,
+      "reference_words": 15,
+      "prefill_s": 0.1725,
+      "decode_s": 0.7788
+    },
+    {
+      "id": "2277-149897-0014",
+      "reference": "ALL THE TIME HIS THOUGHTS WOULD RUN OUT TO HIS HOME AND SEE THE SCENE BEING THEREIN ENACTED",
+      "hypothesis": "ALL THE TIME HIS THOUGHTS WOULD RUN OUT TO HIS HOME AND SEE THE SCENE BEING THERE AND ACTED",
+      "edits": 3,
+      "reference_words": 18,
+      "prefill_s": 0.1814,
+      "decode_s": 2.8253
+    },
+    {
+      "id": "2277-149897-0015",
+      "reference": "IN ABOUT AN HOUR AND THREE QUARTERS THE BOY RETURNED",
+      "hypothesis": "IN ABOUT A NO HOUR AND THREE QUARTERS THE BOY RETURNED",
+      "edits": 2,
+      "reference_words": 10,
+      "prefill_s": 0.1704,
+      "decode_s": 0.4791
+    },
+    {
+      "id": "2277-149897-0016",
+      "reference": "HE FANCIED AS HE SAT AT HIS DESK THAT NOTHING WOULD BE DONE FOR A WEEK OR TWO MEANWHILE HE WOULD HAVE TIME TO THINK",
+      "hypothesis": "HE FANCIESED AS HE SAT AT HIS DESK THAT NOTHING WOULD BE DONE FOR A WEEK OR TWO MEANWHILE HE WOULD HAVE TIME TO THINK",
+      "edits": 1,
+      "reference_words": 25,
+      "prefill_s": 0.2353,
+      "decode_s": 0.935
+    },
+    {
+      "id": "2277-149897-0017",
+      "reference": "HOW ABOUT THAT NOW HIS PAIN AT HER FAILURE TO MEET OR WRITE HIM RAPIDLY INCREASED AS HE DEVOTED HIMSELF TO THIS SUBJECT",
+      "hypothesis": "HOW ABOUT THAT NOW HIS PAIN AT HER FAILURE TO MEET OR WRITE HIM RAPIDLY INCREASED AS HE DEVOLVED HIMSELF TO THE SUBJECT",
+      "edits": 2,
+      "reference_words": 23,
+      "prefill_s": 0.1989,
+      "decode_s": 0.8974
+    },
+    {
+      "id": "2277-149897-0018",
+      "reference": "HE DECIDED TO WRITE HER CARE OF THE WEST SIDE POST OFFICE AND ASK FOR AN EXPLANATION AS WELL AS TO HAVE HER MEET HIM",
+      "hypothesis": "HE DECIDED TO WRITE HER CARE OF THE WEST SIDE POST OFFICE AND ASK FOR AN EXPLANATION AS WELL AS TO HAVE ME",
+      "edits": 3,
+      "reference_words": 25,
+      "prefill_s": 0.2087,
+      "decode_s": 0.8189
+    },
+    {
+      "id": "2277-149897-0019",
+      "reference": "THREE O'CLOCK CAME FOUR FIVE SIX AND NO LETTER",
+      "hypothesis": "THREE CLOCKS CAME FOUR FIVE SIX AND NO LETTER",
+      "edits": 2,
+      "reference_words": 10,
+      "prefill_s": 0.191,
+      "decode_s": 0.505
+    },
+    {
+      "id": "2277-149897-0020",
+      "reference": "THE HELPLESS MANAGER PACED THE FLOOR AND GRIMLY ENDURED THE GLOOM OF DEFEAT",
+      "hypothesis": "THE HELPLESS MANAGER PAYS THE FLOWER AND GRIMLY ENDURED THE GLOOM OF DEFEAT",
+      "edits": 2,
+      "reference_words": 13,
+      "prefill_s": 0.1968,
+      "decode_s": 0.7215
+    },
+    {
+      "id": "2277-149897-0021",
+      "reference": "HE SAW A BUSY SATURDAY USHERED OUT THE SABBATH IN AND NOTHING DONE",
+      "hypothesis": "HE SAW A BIG BIZ SADATRAE ASHURD OUT THE SABATH IN AND NOTHING DONE",
+      "edits": 5,
+      "reference_words": 13,
+      "prefill_s": 0.2069,
+      "decode_s": 0.6608
+    },
+    {
+      "id": "2277-149897-0023",
+      "reference": "IT WAS THE WORST SUNDAY HE HAD SPENT IN HIS LIFE",
+      "hypothesis": "IT WAS THE WORST SUNDAY HE HAD SPENT IN HIS LIFE",
+      "edits": 0,
+      "reference_words": 11,
+      "prefill_s": 0.1887,
+      "decode_s": 0.5418
+    },
+    {
+      "id": "2277-149897-0024",
+      "reference": "IT SEEMED AS IF HIS FAMILY TROUBLES WERE JUST BEGINNING",
+      "hypothesis": "it seemed as if his family troubles were just beginning",
+      "edits": 0,
+      "reference_words": 10,
+      "prefill_s": 0.184,
+      "decode_s": 2.6795
+    },
+    {
+      "id": "2277-149897-0025",
+      "reference": "HE WAS QUITE CERTAIN NOW THAT SHE KNEW HE WAS MARRIED AND WAS ANGERED AT HIS PERFIDY",
+      "hypothesis": "HE WAS QUITE CERTAIN NOW THAT SHE KNEW HE WAS MARRIED AND WAS ANGLERED AT HIS PERFIDY",
+      "edits": 1,
+      "reference_words": 17,
+      "prefill_s": 0.1713,
+      "decode_s": 0.7597
+    },
+    {
+      "id": "2277-149897-0026",
+      "reference": "HE HAD LOVED HER EARNESTLY ENOUGH BUT NOW THAT THE POSSIBILITY OF LOSING HER STARED HIM IN THE FACE SHE SEEMED MUCH MORE ATTRACTIVE",
+      "hypothesis": "HE HAD LOVED HER ETERNALLY ENOUGH BUT NOW THAT THE POSSIBILITY OF LOOSING HER STAINED HIM IN THE FACE SHE SEEMED MUCH MORE ATTRACTIVE",
+      "edits": 3,
+      "reference_words": 24,
+      "prefill_s": 0.2091,
+      "decode_s": 1.013
+    },
+    {
+      "id": "2277-149897-0027",
+      "reference": "HE WOULD GO TO HER AND TELL HER ALL HIS FAMILY COMPLICATIONS",
+      "hypothesis": "HE WOULD GO TO HER AND TELL HER ALL OF HIS FAMILY COMPLICATIONS",
+      "edits": 1,
+      "reference_words": 12,
+      "prefill_s": 0.1722,
+      "decode_s": 0.5624
+    },
+    {
+      "id": "2277-149897-0028",
+      "reference": "HE WOULD EXPLAIN TO HER JUST WHERE HE STOOD AND HOW MUCH HE NEEDED HER",
+      "hypothesis": "HE WOULD INCLINE TO HER JUST WHERE HE STOOD AND HOW MUCH HE NEEDED HER",
+      "edits": 1,
+      "reference_words": 15,
+      "prefill_s": 0.1799,
+      "decode_s": 0.6421
+    },
+    {
+      "id": "2277-149897-0029",
+      "reference": "HE DID MANAGE TO BRING HIMSELF INTO THE MOOD TO GO OUT TO CARRIE BUT WHEN HE GOT IN OGDEN PLACE HE THOUGHT HE SAW A MAN WATCHING HIM AND WENT AWAY",
+      "hypothesis": "He did managed to bring himself into the mood to go out of care but when he got in ogde place he thought he saw a man watching him and went out of care but when he got in ogde place he thought he saw a man watching him and went out of care",
+      "edits": 27,
+      "reference_words": 32,
+      "prefill_s": 0.2064,
+      "decode_s": 1.4159
+    },
+    {
+      "id": "2277-149897-0030",
+      "reference": "HE DID NOT GO WITHIN A BLOCK OF THE HOUSE",
+      "hypothesis": "HE DID NOT GO WITHIN A BLOCK OF THE HOUSE",
+      "edits": 0,
+      "reference_words": 10,
+      "prefill_s": 0.1595,
+      "decode_s": 0.439
+    },
+    {
+      "id": "2277-149897-0031",
+      "reference": "HE TROUBLED OVER MANY LITTLE DETAILS AND TALKED PERFUNCTORILY TO EVERYBODY",
+      "hypothesis": "HE TREMBLED OVER MANY LITTLE DETAILS AND TALKED PROFUNDLY TO EVERYBODY",
+      "edits": 2,
+      "reference_words": 11,
+      "prefill_s": 0.1874,
+      "decode_s": 0.6034
+    },
+    {
+      "id": "2277-149897-0032",
+      "reference": "HE STAYED AT HIS DESK LONG AFTER ALL OTHERS HAD GONE AND ONLY QUITTED IT WHEN THE NIGHT WATCHMAN ON HIS ROUND PULLED AT THE FRONT DOOR TO SEE IF IT WAS SAFELY LOCKED",
+      "hypothesis": "HE STAYED AT HIS DESK LONG AFTER ALL OTHERS HAD GONE AND ONLY QUITTED IT WHEN THE KNIGHT WATCHMAN ON HIS ROUND PULLD AT THE FRONT DOOR TO SEE IF IT WAS SAFE ENOUGH TO GO",
+      "edits": 6,
+      "reference_words": 34,
+      "prefill_s": 0.2126,
+      "decode_s": 1.2111
+    },
+    {
+      "id": "2277-149897-0033",
+      "reference": "ON WEDNESDAY HE RECEIVED ANOTHER POLITE NOTE FROM MC GREGOR JAMES AND HAY IT READ",
+      "hypothesis": "ON WEDNESDAY HE RECEIVED ANOTHER POLITE NOTE FROM THE MIGRATOR JAMES AND HAY IT READ",
+      "edits": 2,
+      "reference_words": 15,
+      "prefill_s": 0.1836,
+      "decode_s": 0.6427
+    },
+    {
+      "id": "2277-149897-0035",
+      "reference": "VERY TRULY YOURS ET CETERA COMPROMISE",
+      "hypothesis": "VERY TRULY LOVELY FLOWERS AT ACCIDENTAL COMPROMISE",
+      "edits": 4,
+      "reference_words": 6,
+      "prefill_s": 0.174,
+      "decode_s": 0.5447
+    },
+    {
+      "id": "2277-149897-0036",
+      "reference": "SO HERE IT WAS SPREAD OUT CLEAR BEFORE HIM AND NOW HE KNEW WHAT TO EXPECT",
+      "hypothesis": "SO HE IT WAS SPREAD OUT CLEAR BEFORE HIM AND NOW HE KNEW WHAT TO EXPECT",
+      "edits": 1,
+      "reference_words": 16,
+      "prefill_s": 0.1958,
+      "decode_s": 0.6239
+    },
+    {
+      "id": "2277-149897-0037",
+      "reference": "IF HE DIDN'T GO AND SEE THEM THEY WOULD SUE HIM PROMPTLY",
+      "hypothesis": "IF HE DIDN'T GO AND SEE THEM THEY WOULD'VE SUE HIM PRAMPTLY",
+      "edits": 2,
+      "reference_words": 13,
+      "prefill_s": 0.1785,
+      "decode_s": 0.639
+    },
+    {
+      "id": "2277-149874-0001",
+      "reference": "TO CARRIE THE SOUND OF THE LITTLE BELLS UPON THE HORSE CARS AS THEY TINKLED IN AND OUT OF HEARING WAS AS PLEASING AS IT WAS NOVEL",
+      "hypothesis": "TO CARRY THE SOUND OF THE LITTLE BELLS UPON THE HORSE CARTS AS THEY TINGLED IN AND OUT OF HEARING WAS AS PLEASING AS IT WAS NOBLE",
+      "edits": 4,
+      "reference_words": 27,
+      "prefill_s": 0.1976,
+      "decode_s": 1.0533
+    },
+    {
+      "id": "2277-149874-0002",
+      "reference": "TO HIM THE PRESENCE OR ABSENCE OF HIS WIFE'S SISTER WAS A MATTER OF INDIFFERENCE",
+      "hypothesis": "TO HIM THE PRESENCE OF HIS WIFE'S SISTER WAS A MATTER OF INDIFFERENCE",
+      "edits": 2,
+      "reference_words": 16,
+      "prefill_s": 0.1843,
+      "decode_s": 0.6633
+    },
+    {
+      "id": "2277-149874-0003",
+      "reference": "HE WAS OF A CLEAN SAVING DISPOSITION AND HAD ALREADY PAID A NUMBER OF MONTHLY INSTALMENTS ON TWO LOTS FAR OUT ON THE WEST SIDE",
+      "hypothesis": "HE WAS OF A CLEANEST SAVING DISPOSITION AND HAD ARDLY PAID A NUMBER OF MONTHLY INSTALMENTS ON TWO LOTS FAR OUT ON THE WEST SIDE",
+      "edits": 2,
+      "reference_words": 25,
+      "prefill_s": 0.2451,
+      "decode_s": 0.9568
+    },
+    {
+      "id": "2277-149874-0004",
+      "reference": "HIS AMBITION WAS SOME DAY TO BUILD A HOUSE ON THEM",
+      "hypothesis": "HIS AMBITION WAS SOME DAY TO BUILD A HOUSE ON THEM",
+      "edits": 0,
+      "reference_words": 11,
+      "prefill_s": 0.1773,
+      "decode_s": 0.5243
+    },
+    {
+      "id": "2277-149874-0005",
+      "reference": "SHE HAD SOME SLIGHT GIFT OF OBSERVATION AND THAT SENSE SO RICH IN EVERY WOMAN INTUITION",
+      "hypothesis": "SHE HAD SOME SLIGHT GIFT OF OBSERVATION AND THAT SENSE OF WHAT WAS APPROPRIATE",
+      "edits": 6,
+      "reference_words": 16,
+      "prefill_s": 0.1821,
+      "decode_s": 0.6408
+    },
+    {
+      "id": "2277-149874-0006",
+      "reference": "THE WALLS OF THE ROOMS WERE DISCORDANTLY PAPERED",
+      "hypothesis": "THE WALLS OF THE ROOMS WERE DISCORDANTLY PAPERED",
+      "edits": 0,
+      "reference_words": 8,
+      "prefill_s": 0.1609,
+      "decode_s": 0.5184
+    },
+    {
+      "id": "2277-149874-0007",
+      "reference": "THE FLOORS WERE COVERED WITH MATTING AND THE HALL LAID WITH A THIN RAG CARPET",
+      "hypothesis": "THE FLOWERS WERE COVERED WITH MADDING AND THE HALL LAYED WITH THE THIN RAG OF CARPET",
+      "edits": 5,
+      "reference_words": 15,
+      "prefill_s": 0.1865,
+      "decode_s": 0.7216
+    },
+    {
+      "id": "2277-149874-0008",
+      "reference": "THEN SHE WALKED AND SANG TO IT UNTIL HANSON DISTURBED IN HIS READING CAME AND TOOK IT",
+      "hypothesis": "then she walked and sang to it until handsome disturbed in his reading came and took it",
+      "edits": 1,
+      "reference_words": 17,
+      "prefill_s": 0.2118,
+      "decode_s": 0.6031
+    },
+    {
+      "id": "2277-149874-0009",
+      "reference": "ONE COULD SEE THAT HE WAS VERY MUCH WRAPPED UP IN HIS OFFSPRING",
+      "hypothesis": "ONE COULD SEE THAT HE WAS VERY MUCH RAPPED UP IN HIS OWN OFFSPRING",
+      "edits": 2,
+      "reference_words": 13,
+      "prefill_s": 0.1852,
+      "decode_s": 0.5632
+    },
+    {
+      "id": "2277-149874-0010",
+      "reference": "NOW NOW HE SAID WALKING THERE THERE AND THERE WAS A CERTAIN SWEDISH ACCENT NOTICEABLE IN HIS VOICE",
+      "hypothesis": "NOW NOW HE SAID WALKED THERE THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE AND THERE",
+      "edits": 121,
+      "reference_words": 18,
+      "prefill_s": 0.1984,
+      "decode_s": 2.7855
+    },
+    {
+      "id": "2277-149874-0011",
+      "reference": "HE SEEMED TO BE THINKING OF SOMETHING ELSE",
+      "hypothesis": "HE SEEMED TO BE THINKING OF SOMETHING ELSE",
+      "edits": 0,
+      "reference_words": 8,
+      "prefill_s": 0.1537,
+      "decode_s": 0.4806
+    },
+    {
+      "id": "2277-149874-0012",
+      "reference": "MINNIE BEGAN TO EXPLAIN BUT HER HUSBAND TOOK THIS PART OF THE CONVERSATION TO HIMSELF",
+      "hypothesis": "Manny Beagane to explain but her husband took this part of the conversation to himself",
+      "edits": 2,
+      "reference_words": 15,
+      "prefill_s": 0.193,
+      "decode_s": 0.6245
+    },
+    {
+      "id": "2277-149874-0013",
+      "reference": "YOU COULD GET HOME EASY TOO IT ISN'T VERY FAR",
+      "hypothesis": "YOU COULD GET HOME EASY TOO IT ISN'T VERY FAR",
+      "edits": 0,
+      "reference_words": 11,
+      "prefill_s": 0.1656,
+      "decode_s": 2.7554
+    },
+    {
+      "id": "2277-149874-0014",
+      "reference": "SHE ASKED MINNIE FOR INK AND PAPER WHICH WERE UPON THE MANTEL IN THE DINING ROOM AND WHEN THE LATTER HAD GONE TO BED AT TEN GOT OUT DROUET'S CARD AND WROTE HIM",
+      "hypothesis": "SHE ASKED MINNIE FOR AN INK AND PAPER WHICH WERE UPON THE MANTLE IN THE DINING ROOM AND WHEN THE LATTAR HAD GONE TO BED AT TEN GOT OUT DREW A CARD AND WROTE HIM",
+      "edits": 5,
+      "reference_words": 34,
+      "prefill_s": 0.2135,
+      "decode_s": 1.232
+    },
+    {
+      "id": "2277-149874-0015",
+      "reference": "SHE WANTED TO MAKE SOME REFERENCE TO THEIR RELATIONS UPON THE TRAIN BUT WAS TOO TIMID",
+      "hypothesis": "SHE WANTED TO MAKE SOME REFERENCE TO THE RELATIONS UPON THE TRAIN BUT WAS TOO TIMID",
+      "edits": 1,
+      "reference_words": 16,
+      "prefill_s": 0.1767,
+      "decode_s": 0.659
+    },
+    {
+      "id": "2277-149874-0016",
+      "reference": "ANYTHING WAS GOOD ENOUGH SO LONG AS IT PAID SAY FIVE DOLLARS A WEEK TO BEGIN WITH",
+      "hypothesis": "ANYTHING WAS GOOD ENOUGH SO LONG AS IT PAID SAY FIVE DOLLARS A WEEK TO BEGIN WITH",
+      "edits": 0,
+      "reference_words": 17,
+      "prefill_s": 0.203,
+      "decode_s": 0.6823
+    },
+    {
+      "id": "2277-149874-0017",
+      "reference": "A SHOP GIRL WAS THE DESTINY PREFIGURED FOR THE NEWCOMER",
+      "hypothesis": "A shop girl was the destiny prefigured for the newcomer.",
+      "edits": 0,
+      "reference_words": 10,
+      "prefill_s": 0.1771,
+      "decode_s": 0.4832
+    },
+    {
+      "id": "2277-149874-0018",
+      "reference": "IT WAS UNDER SUCH AUSPICIOUS CIRCUMSTANCES THAT SHE STARTED OUT THIS MORNING TO LOOK FOR WORK",
+      "hypothesis": "IT WAS UNDER SUCH OBSCENE CIRCUMSTANCES THAT SHE STARTED OUT THE MORNING TO LOOK FOR WORK",
+      "edits": 2,
+      "reference_words": 16,
+      "prefill_s": 0.2115,
+      "decode_s": 0.6997
+    },
+    {
+      "id": "2277-149874-0019",
+      "reference": "NARROW BOARD WALKS EXTENDED OUT PASSING HERE A HOUSE AND THERE A STORE AT FAR INTERVALS EVENTUALLY ENDING ON THE OPEN PRAIRIE",
+      "hypothesis": "NARROW BOARD WALKS EXTENDED OUT PASSING HERE A HOUSE AND THERE A STORE AT FAR INTERVALS EVENTUALLY ENDING ON THE OPEN PRAIRIE",
+      "edits": 0,
+      "reference_words": 22,
+      "prefill_s": 0.2121,
+      "decode_s": 0.917
+    },
+    {
+      "id": "2277-149874-0020",
+      "reference": "IT GAVE AN IMPOSING APPEARANCE TO MOST OF THE WHOLESALE HOUSES WHOSE OFFICES WERE UPON THE GROUND FLOOR AND IN PLAIN VIEW OF THE STREET",
+      "hypothesis": "IT GAVE AN IMPOSING APPEARANCE TO MOST OF THE WHOLE HOUSE WHICH WAS UPON THE GROUND FLOOR AND IN PLAIN VIEW OF THE STREET",
+      "edits": 5,
+      "reference_words": 25,
+      "prefill_s": 0.2142,
+      "decode_s": 0.9177
+    },
+    {
+      "id": "2277-149874-0021",
+      "reference": "THESE VAST BUILDINGS WHAT WERE THEY",
+      "hypothesis": "THEE VAST BUILDINGS WHAT WE ARE THEY",
+      "edits": 3,
+      "reference_words": 6,
+      "prefill_s": 0.1667,
+      "decode_s": 2.7002
+    },
+    {
+      "id": "2035-147960-0000",
+      "reference": "SHE WAS FOUR YEARS OLDER THAN I TO BE SURE AND HAD SEEN MORE OF THE WORLD BUT I WAS A BOY AND SHE WAS A GIRL AND I RESENTED HER PROTECTING MANNER",
+      "hypothesis": "She was four years older than I to be sure and had seen more of the world than I to be sure and had seen more of the world than I to be sure and had seen more of the world than I to be sure",
+      "edits": 26,
+      "reference_words": 33,
+      "prefill_s": 0.2217,
+      "decode_s": 1.2306
+    },
+    {
+      "id": "2035-147960-0001",
+      "reference": "THIS CHANGE CAME ABOUT FROM AN ADVENTURE WE HAD TOGETHER",
+      "hypothesis": "THIS CHANGE CAME ABOUT FROM AN ADVENTURE WE HAD TOGETHER",
+      "edits": 0,
+      "reference_words": 10,
+      "prefill_s": 0.1751,
+      "decode_s": 0.5221
+    },
+    {
+      "id": "2035-147960-0002",
+      "reference": "ONE DAY WHEN I RODE OVER TO THE SHIMERDAS I FOUND ANTONIA STARTING OFF ON FOOT FOR RUSSIAN PETER'S HOUSE TO BORROW A SPADE AMBROSCH NEEDED",
+      "hypothesis": "ONE DAY WHEN I WROTE OVER TO THE CHAMERAS I FOUND ANATONIA STARTING OFF ON FOOT FOR RUSHAN PETER'S HOUSE TO BARROW A SPADE AMBROSE NEEDED",
+      "edits": 6,
+      "reference_words": 27,
+      "prefill_s": 0.2589,
+      "decode_s": 1.1337
+    },
+    {
+      "id": "2035-147960-0003",
+      "reference": "THERE HAD BEEN ANOTHER BLACK FROST THE NIGHT BEFORE AND THE AIR WAS CLEAR AND HEADY AS WINE",
+      "hypothesis": "THERE'D BEEN ANOTHER BLACK FROST THE NIGHT BEFORE AND THE AIR WAS CLEAR AND HEAVY AS WINE",
+      "edits": 2,
+      "reference_words": 18,
+      "prefill_s": 0.2186,
+      "decode_s": 0.703
+    },
+    {
+      "id": "2035-147960-0004",
+      "reference": "IT WAS ON ONE OF THESE GRAVEL BEDS THAT I MET MY ADVENTURE",
+      "hypothesis": "IT WAS ON ONE OF THESE GRAVEL BEDS THAT I MET MY ADVENTURE",
+      "edits": 0,
+      "reference_words": 13,
+      "prefill_s": 0.1994,
+      "decode_s": 0.6074
+    },
+    {
+      "id": "2035-147960-0005",
+      "reference": "I WHIRLED ROUND AND THERE ON ONE OF THOSE DRY GRAVEL BEDS WAS THE BIGGEST SNAKE I HAD EVER SEEN",
+      "hypothesis": "I whirl round and there on one of those dry gravel beds was the biggest snake I had ever seen.",
+      "edits": 1,
+      "reference_words": 20,
+      "prefill_s": 0.1931,
+      "decode_s": 0.7
+    },
+    {
+      "id": "2035-147960-0006",
+      "reference": "I KNOW I AM JUST AWFUL JIM I WAS SO SCARED",
+      "hypothesis": "I know I'm just awful gym I was so scared",
+      "edits": 2,
+      "reference_words": 11,
+      "prefill_s": 0.1667,
+      "decode_s": 0.5029
+    },
+    {
+      "id": "2035-147960-0007",
+      "reference": "I NEVER KNOW YOU WAS SO BRAVE JIM SHE WENT ON COMFORTINGLY",
+      "hypothesis": "I never know you was so brave Jim she went on comfortingly",
+      "edits": 0,
+      "reference_words": 12,
+      "prefill_s": 0.1882,
+      "decode_s": 0.5447
+    },
+    {
+      "id": "2035-147960-0008",
+      "reference": "A FAINT FETID SMELL CAME FROM HIM AND A THREAD OF GREEN LIQUID OOZED FROM HIS CRUSHED HEAD",
+      "hypothesis": "A faint feathered smell came from him and a thread of green liquid oozed from his crunched head",
+      "edits": 2,
+      "reference_words": 18,
+      "prefill_s": 0.2239,
+      "decode_s": 0.6468
+    },
+    {
+      "id": "2035-147960-0009",
+      "reference": "LOOK TONY THAT'S HIS POISON I SAID",
+      "hypothesis": "Look Tony that's his poison I saidogaogaogaogaogaogaogaogaogaogaogaoga",
+      "edits": 1,
+      "reference_words": 8,
+      "prefill_s": 0.1856,
+      "decode_s": 2.7691
+    },
+    {
+      "id": "2035-147960-0010",
+      "reference": "I EXPLAINED TO ANTONIA HOW THIS MEANT THAT HE WAS TWENTY FOUR YEARS OLD THAT HE MUST HAVE BEEN THERE WHEN WHITE MEN FIRST CAME LEFT ON FROM BUFFALO AND INDIAN TIMES",
+      "hypothesis": "I explain to Antonio how this meant that he was twenty four years old that he must have been there when white man first came laughed on from buffalo no",
+      "edits": 7,
+      "reference_words": 32,
+      "prefill_s": 0.21,
+      "decode_s": 0.9171
+    },
+    {
+      "id": "2035-147960-0011",
+      "reference": "WE DECIDED THAT ANTONIA SHOULD RIDE DUDE HOME AND I WOULD WALK",
+      "hypothesis": "WE DECIDED THAT ANATONIA SHOULD RIDE DUDE HOME AND I WOULD WALK",
+      "edits": 1,
+      "reference_words": 12,
+      "prefill_s": 0.1782,
+      "decode_s": 0.6229
+    },
+    {
+      "id": "2035-147960-0012",
+      "reference": "I FOLLOWED WITH THE SPADE OVER MY SHOULDER DRAGGING MY SNAKE",
+      "hypothesis": "I followed with the spade over my shoulder dragging my snake",
+      "edits": 0,
+      "reference_words": 11,
+      "prefill_s": 0.1854,
+      "decode_s": 0.5062
+    },
+    {
+      "id": "2035-147960-0013",
+      "reference": "OTTO FUCHS WAS THE FIRST ONE WE MET",
+      "hypothesis": "Otto Fuchs was the first one we met.",
+      "edits": 0,
+      "reference_words": 8,
+      "prefill_s": 0.1684,
+      "decode_s": 2.7198
+    },
+    {
+      "id": "2035-147960-0014",
+      "reference": "HE COULD STAND RIGHT UP AND TALK TO YOU HE COULD DID HE FIGHT HARD",
+      "hypothesis": "YOU COULD STAND RIGHT UP AND TALK TO YOU HE COULD DID HE FIGHT HARD",
+      "edits": 1,
+      "reference_words": 15,
+      "prefill_s": 0.2055,
+      "decode_s": 0.5854
+    },
+    {
+      "id": "2035-147960-0015",
+      "reference": "OTTO WINKED AT ME",
+      "hypothesis": "Oh, you winked at me.",
+      "edits": 2,
+      "reference_words": 4,
+      "prefill_s": 0.1565,
+      "decode_s": 2.7213
+    },
+    {
+      "id": "2035-147960-0016",
+      "reference": "A SNAKE OF HIS SIZE IN FIGHTING TRIM WOULD BE MORE THAN ANY BOY COULD HANDLE",
+      "hypothesis": "THE SNAKE OF HIS SIZE IN FIGHTING TRIM WOULD BE MORE THAN ANY BOY COULD HANDLE",
+      "edits": 1,
+      "reference_words": 16,
+      "prefill_s": 0.1749,
+      "decode_s": 0.6368
+    },
+    {
+      "id": "2035-152373-0000",
+      "reference": "THROUGHOUT THIS CENTURY THE POWER OF THE CHURCH WAS CONSTANTLY ON THE INCREASE AND IS VISIBLE IN MANY IMPORTANT CHANGES",
+      "hypothesis": "throughout the century the power of the church was constantly on the increase and as visible in the increase and as visible in the increase",
+      "edits": 10,
+      "reference_words": 20,
+      "prefill_s": 0.2254,
+      "decode_s": 0.8258
+    },
+    {
+      "id": "2035-152373-0002",
+      "reference": "IT IS PRETTY CLEAR ALSO THAT THE LAST RALLY OF DRUIDISM AGAINST CHRISTIANITY TOOK PLACE BEHIND HIS BANNER ON THE PLAIN OF MOIRA",
+      "hypothesis": "IT IS PRETTY CLEAR ALSO THAT THE LAST REALLY OF DRUVIDISM AGAINST CHRISTIANITY TO BE HELD BY THE LATE RALLY OF DRUVIDISM AGAINST CHRISTIANITY TO BE HELD BY THE LATE RALLY OF",
+      "edits": 20,
+      "reference_words": 23,
+      "prefill_s": 0.2741,
+      "decode_s": 1.2492
+    },
+    {
+      "id": "2035-152373-0003",
+      "reference": "THE POETS OF SUCCEEDING AGES HAVE DWELT MUCH IN DETAIL ON THE OCCURRENCES OF THIS MEMORABLE DAY",
+      "hypothesis": "THE POWETS OF SUCCLEADING AGES HAVE DWELL'D MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DEALT WITH MUCH IN DE",
+      "edits": 97,
+      "reference_words": 17,
+      "prefill_s": 0.2362,
+      "decode_s": 2.8038
+    },
+    {
+      "id": "2035-152373-0004",
+      "reference": "LIKE THE TWO KINGS OF SPARTA THEY REIGNED JOINTLY DIVIDING BETWEEN THEM THE LABOURS AND CARES OF STATE",
+      "hypothesis": "LIKE THE TWO KINGS OF SPARTA THEY WERE IN DIGNITY DIVIDING BETWEEN THEM THE LABORERS AND CARERS OF STATE",
+      "edits": 5,
+      "reference_words": 18,
+      "prefill_s": 0.1998,
+      "decode_s": 0.8191
+    },
+    {
+      "id": "2035-152373-0006",
+      "reference": "LASTLY THE ROYAL BROTHERS FELL THEMSELVES VICTIMS TO THE EPIDEMIC WHICH SO SADLY SIGNALIZES THEIR REIGN",
+      "hypothesis": "LASTLY THE ROYAL BROTHERS FELL THEMSELVES VICTIMS TO THE EPIDEMIC WHICH SO SADLY SIGNALISED THEIR REIGN",
+      "edits": 1,
+      "reference_words": 16,
+      "prefill_s": 0.2245,
+      "decode_s": 0.8983
+    },
+    {
+      "id": "2035-152373-0008",
+      "reference": "AS LEADING TO THE MENTION OF OTHER INTERESTING EVENTS WE MUST SET THIS INROAD CLEARLY BEFORE THE READER",
+      "hypothesis": "AS LEADING TO THE MENTION OF OTHER INTERESTING EVENTS WE MUST SET THE INRODE CLEARLY BEFORE THE READER",
+      "edits": 2,
+      "reference_words": 18,
+      "prefill_s": 0.2247,
+      "decode_s": 0.7781
+    },
+    {
+      "id": "2035-152373-0010",
+      "reference": "THE KINGDOM OF NORTHUMBRIA AS THE NAME IMPLIES EMBRACED NEARLY ALL THE COUNTRY FROM THE HUMBER TO THE PICTISH BORDER",
+      "hypothesis": "the kingdom of northumbria as the name implues embrace nearly all the country from the humber to the wash and from the the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the humber to the wash and from the",
+      "edits": 98,
+      "reference_words": 20,
+      "prefill_s": 0.1981,
+      "decode_s": 2.7732
+    },
+    {
+      "id": "2035-152373-0014",
+      "reference": "SO SLOW AND PATIENT IS THE PROCESS BY WHICH CHRISTIANITY INFUSES ITSELF INTO THE SOCIAL LIFE OF A CONVERTED PEOPLE",
+      "hypothesis": "SO SLOE IN PACTION IS THE PROCESS BY WHICH CHRISTIANITY INFLUENCES ITSSELF INTO THE SOCIAL LIFE OF A CONVERTED PEOPLE",
+      "edits": 5,
+      "reference_words": 20,
+      "prefill_s": 0.2138,
+      "decode_s": 0.8607
+    },
+    {
+      "id": "2035-152373-0015",
+      "reference": "HERE THE HOLY PRELATE OF FERNS MET HIM AND RELATED A VISION IN WHICH HE HAD BEEN INSTRUCTED TO DEMAND THE ABOLITION OF THE IMPOST",
+      "hypothesis": "HERE THE HOLY PRELATE OF AFERNS MET HIM AND RELATED A VISION IN WHICH HE HAD BEEN INSTRUCTED TO DEMAND THE ABOLITION OF THE IMPOSTURE",
+      "edits": 2,
+      "reference_words": 25,
+      "prefill_s": 0.2554,
+      "decode_s": 1.0217
+    },
+    {
+      "id": "2035-152373-0016",
+      "reference": "THE TRIBUTE WAS AT THIS PERIOD ENORMOUS FIFTEEN THOUSAND HEAD OF CATTLE ANNUALLY",
+      "hypothesis": "The tribute was at the period enormous fifteen thousand head of cattle annually",
+      "edits": 1,
+      "reference_words": 13,
+      "prefill_s": 0.2364,
+      "decode_s": 0.5453
+    },
+    {
+      "id": "2035-152373-0017",
+      "reference": "SAINT MOLING SURVIVED HIM THREE YEARS AND SAINT ADAMNAN SO INTIMATELY CONNECTED WITH HIS REIGN TEN YEARS",
+      "hypothesis": "SAINT MOULING SERVED HIM THREE YEARS AND SAINT ADAMN SON TO INTIMATELY CONNECTED WITH HIS RAIN TEN YEARS",
+      "edits": 6,
+      "reference_words": 17,
+      "prefill_s": 0.208,
+      "decode_s": 0.8424
+    },
+    {
+      "id": "2035-152373-0018",
+      "reference": "NOTHING COULD BE MORE NATURAL THAN SUCH AN ASSEMBLY IN SUCH A PLACE AT SUCH A PERIOD",
+      "hypothesis": "Nothing could be more natural than such an assembly in such a place at such a period",
+      "edits": 0,
+      "reference_words": 17,
+      "prefill_s": 0.1978,
+      "decode_s": 0.6045
+    },
+    {
+      "id": "2035-147961-0001",
+      "reference": "PETER COULD GIVE NO VERY CLEAR ACCOUNT OF HIS TRANSACTIONS WITH CUTTER",
+      "hypothesis": "Peter could give no very clear account of his transactions with cutter.",
+      "edits": 0,
+      "reference_words": 12,
+      "prefill_s": 0.1872,
+      "decode_s": 0.5453
+    },
+    {
+      "id": "2035-147961-0002",
+      "reference": "SHE ASKED PETER TO WAIT A MOMENT AND WHEN SHE CAME BACK FROM THE KITCHEN SHE BROUGHT A BAG OF SANDWICHES AND DOUGHNUTS FOR US",
+      "hypothesis": "She asked Peter to wait a moment and when she came back from the kitchen she brought a bag of sandwiches and doughnuts for us",
+      "edits": 0,
+      "reference_words": 25,
+      "prefill_s": 0.2416,
+      "decode_s": 0.8198
+    },
+    {
+      "id": "2035-147961-0003",
+      "reference": "WE LAY STILL AND DID NOT TALK",
+      "hypothesis": "WE LAY STILL AND DID NOT TALK",
+      "edits": 0,
+      "reference_words": 7,
+      "prefill_s": 0.1744,
+      "decode_s": 0.3833
+    },
+    {
+      "id": "2035-147961-0004",
+      "reference": "THE LITTLE HOUSE ON THE HILLSIDE WAS SO MUCH THE COLOR OF THE NIGHT THAT WE COULD NOT SEE IT AS WE CAME UP THE DRAW",
+      "hypothesis": "the little house on the hill side was so much the colour of the night that we could not see it as we came up the draw",
+      "edits": 3,
+      "reference_words": 26,
+      "prefill_s": 0.1856,
+      "decode_s": 0.7972
+    },
+    {
+      "id": "2035-147961-0005",
+      "reference": "THEY MADE ME THINK OF DEFEATED ARMIES RETREATING OR OF GHOSTS WHO WERE TRYING DESPERATELY TO GET IN FOR SHELTER AND THEN WENT MOANING ON",
+      "hypothesis": "THEY MADE ME THINK OF DEFEATED ARMIES RETREATING OR OF GHOSTS WHO WERE TRYING DESPERATELY TO GET IN FOR SHELTER AND THEN WENT MOANING ON",
+      "edits": 0,
+      "reference_words": 25,
+      "prefill_s": 0.2489,
+      "decode_s": 1.1194
+    },
+    {
+      "id": "2035-147961-0006",
+      "reference": "I COULD NOT TAKE MY EYES OFF THE MAN IN THE BED",
+      "hypothesis": "I could not take my eyes off the man in the bed.",
+      "edits": 0,
+      "reference_words": 12,
+      "prefill_s": 0.1659,
+      "decode_s": 0.459
+    },
+    {
+      "id": "2035-147961-0007",
+      "reference": "THE SHARP SMELL OF SPIRITS WENT THROUGH THE ROOM",
+      "hypothesis": "THE SHARP SMELL OF SPICES WENT THROUGH THE ROOM",
+      "edits": 1,
+      "reference_words": 9,
+      "prefill_s": 0.1729,
+      "decode_s": 0.4584
+    },
+    {
+      "id": "2035-147961-0008",
+      "reference": "IT SEEMED TO ME THAT HE DESPISED HIM FOR BEING SO SIMPLE AND DOCILE",
+      "hypothesis": "it seemed to me that he despised him for being so simple and docile",
+      "edits": 0,
+      "reference_words": 14,
+      "prefill_s": 0.2007,
+      "decode_s": 0.5454
+    },
+    {
+      "id": "2035-147961-0009",
+      "reference": "THE SICK MAN RAGED AND SHOOK HIS FIST",
+      "hypothesis": "THE SICK MAN RAGED AND SHOOK HIS FISTS",
+      "edits": 1,
+      "reference_words": 8,
+      "prefill_s": 0.1808,
+      "decode_s": 0.4584
+    }
+  ]
+}

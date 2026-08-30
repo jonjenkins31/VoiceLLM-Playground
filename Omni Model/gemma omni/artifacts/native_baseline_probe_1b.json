@@ -1,0 +1,32 @@
+{
+  "format": "gemma-native-gguf-audio-information-v1",
+  "architecture": {
+    "graph": "MiniCPM_Whisper->native_linear2->Gemma_Q4_K_M",
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/.lmstudio/models/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
+    "audio_projector": "/Users/jonathanjenkins/models/gemma-omni-yolo/audio/MiniCPM-o-4_5-audio-F16.gguf",
+    "prompt": "Gemma native user(raw audio embeddings)->model",
+    "temperature": 0.0
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 23,
+    "word_edits": 4,
+    "wer": 0.17391304347826086,
+    "word_retention": 0.8260869565217391,
+    "exact_utterances": 0,
+    "exact_ratio": 0.0,
+    "elapsed_s": 1.3
+  },
+  "rows": [
+    {
+      "id": "2277-149896-0000",
+      "reference": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HIS WIFE'S ACTION THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "hypothesis": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HE WAS ACTUALLY THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "edits": 4,
+      "reference_words": 23,
+      "prefill_s": 0.1279,
+      "decode_s": 0.9724
+    }
+  ]
+}

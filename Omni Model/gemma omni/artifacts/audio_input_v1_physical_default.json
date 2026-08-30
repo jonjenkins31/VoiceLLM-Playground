@@ -1,0 +1,467 @@
+{
+  "transcript": "it varies by plan SOMEBE DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE YOU DEFERTILIZE YOUR PLANTS YES BUT NOT TOO OFTEN OVER FATALISING CAN HURT PLANTS WHAT KIND OF POTS DO YOU USE JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT SOME PERHER PLASTIC POT THAT RETRAIN MOISTURE BETTER INTERESTING HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS I use Neam oil spray ITS NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS CONVERSATION THREE WORK",
+  "tagged_transcript": "S0: it varies by plan S0: SOMEBE DIRECT SUNLIGHT S0: WHILE OTHERS PREFER SHADE S0: RESEARCH IS IMPORTANT S0: I SEE YOU DEFERTILIZE YOUR PLANTS S0: YES BUT NOT TOO OFTEN S0: OVER FATALISING CAN HURT PLANTS S0: WHAT KIND OF POTS DO YOU USE S0: JUST STANDARD TERRACOTTA POTS S0: IS THERE A BETTER OPTION DEPENDS ON THE PLANT S0: SOME PERHER PLASTIC POT THAT RETRAIN MOISTURE BETTER S0: INTERESTING HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS S0: I use Neam oil spray S0: ITS NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS S0: CONVERSATION THREE S0: WORK",
+  "speaker_count": 0,
+  "speaker_attribution_requested": false,
+  "speaker_attribution_available": false,
+  "speaker_error": null,
+  "speaker_similarities": [],
+  "commits": [
+    [
+      0,
+      "it varies by plan"
+    ],
+    [
+      1,
+      "SOMEBE DIRECT SUNLIGHT"
+    ],
+    [
+      2,
+      "WHILE OTHERS PREFER SHADE"
+    ],
+    [
+      3,
+      "RESEARCH IS IMPORTANT"
+    ],
+    [
+      4,
+      "I SEE YOU DEFERTILIZE YOUR PLANTS"
+    ],
+    [
+      5,
+      "YES BUT NOT TOO OFTEN"
+    ],
+    [
+      6,
+      "OVER FATALISING CAN HURT PLANTS"
+    ],
+    [
+      7,
+      "WHAT KIND OF POTS DO YOU USE"
+    ],
+    [
+      8,
+      "JUST STANDARD TERRACOTTA POTS"
+    ],
+    [
+      9,
+      "IS THERE A BETTER OPTION DEPENDS ON THE PLANT"
+    ],
+    [
+      10,
+      "SOME PERHER PLASTIC POT THAT RETRAIN MOISTURE BETTER"
+    ],
+    [
+      11,
+      "INTERESTING HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS"
+    ],
+    [
+      12,
+      "I use Neam oil spray"
+    ],
+    [
+      13,
+      "ITS NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS"
+    ],
+    [
+      14,
+      "CONVERSATION THREE"
+    ],
+    [
+      15,
+      "WORK"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 2.07,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 4.608277231454849e-05,
+      "completion_s": 0.7347651249729097,
+      "text": "it varies by plan",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.07,
+        "audio_tokens": 20,
+        "generated_tokens": 4,
+        "front_end_s": 0.36203308310359716,
+        "prepare_s": 0.3805539160966873,
+        "ttft_s": 0.26243491703644395,
+        "generation_s": 0.35349429212510586,
+        "total_s": 0.7346407501026988
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 2.19,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 0.7247675000689924,
+      "completion_s": 1.0087992080952972,
+      "text": "SOMEBE DIRECT SUNLIGHT",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.19,
+        "audio_tokens": 22,
+        "generated_tokens": 5,
+        "front_end_s": 0.05992545885965228,
+        "prepare_s": 0.060821291990578175,
+        "ttft_s": 0.11682629096321762,
+        "generation_s": 0.223138083005324,
+        "total_s": 0.2839876669459045
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 2.1,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 1.0004933748859912,
+      "completion_s": 1.340692040976137,
+      "text": "WHILE OTHERS PREFER SHADE",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.1,
+        "audio_tokens": 21,
+        "generated_tokens": 8,
+        "front_end_s": 0.05166554101742804,
+        "prepare_s": 0.05286041600629687,
+        "ttft_s": 0.11710070795379579,
+        "generation_s": 0.2872451660223305,
+        "total_s": 0.3401381659787148
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 1.86,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 1.333667374914512,
+      "completion_s": 1.5970106250606477,
+      "text": "RESEARCH IS IMPORTANT",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 1.86,
+        "audio_tokens": 18,
+        "generated_tokens": 3,
+        "front_end_s": 0.047860875027254224,
+        "prepare_s": 0.048772583017125726,
+        "ttft_s": 0.11549170780926943,
+        "generation_s": 0.21449016593396664,
+        "total_s": 0.26329254102893174
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 3.27,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 1.5839664589148015,
+      "completion_s": 1.9911358340177685,
+      "text": "I SEE YOU DEFERTILIZE YOUR PLANTS",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 3.27,
+        "audio_tokens": 32,
+        "generated_tokens": 9,
+        "front_end_s": 0.061425874941051006,
+        "prepare_s": 0.08134404197335243,
+        "ttft_s": 0.12941283406689763,
+        "generation_s": 0.3257379170972854,
+        "total_s": 0.4071231670677662
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 2.52,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 1.9812142080627382,
+      "completion_s": 2.279239875031635,
+      "text": "YES BUT NOT TOO OFTEN",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.52,
+        "audio_tokens": 25,
+        "generated_tokens": 6,
+        "front_end_s": 0.05183933419175446,
+        "prepare_s": 0.0527044590562582,
+        "ttft_s": 0.11550783389247954,
+        "generation_s": 0.2452405421063304,
+        "total_s": 0.2979782922193408
+      }
+    },
+    {
+      "index": 6,
+      "audio_s": 2.82,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 2.267968500033021,
+      "completion_s": 2.6051443750038743,
+      "text": "OVER FATALISING CAN HURT PLANTS",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.82,
+        "audio_tokens": 28,
+        "generated_tokens": 8,
+        "front_end_s": 0.05131912510842085,
+        "prepare_s": 0.052267791936174035,
+        "ttft_s": 0.11713533313013613,
+        "generation_s": 0.28483337513171136,
+        "total_s": 0.33713141712360084
+      }
+    },
+    {
+      "index": 7,
+      "audio_s": 2.19,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 2.5962349590845406,
+      "completion_s": 2.9251884589903057,
+      "text": "WHAT KIND OF POTS DO YOU USE",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.19,
+        "audio_tokens": 22,
+        "generated_tokens": 8,
+        "front_end_s": 0.034426124999299645,
+        "prepare_s": 0.035392291843891144,
+        "ttft_s": 0.11577991605736315,
+        "generation_s": 0.29348183306865394,
+        "total_s": 0.3289019998628646
+      }
+    },
+    {
+      "index": 8,
+      "audio_s": 2.37,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 2.9153200001455843,
+      "completion_s": 3.2523048331495374,
+      "text": "JUST STANDARD TERRACOTTA POTS",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.37,
+        "audio_tokens": 23,
+        "generated_tokens": 8,
+        "front_end_s": 0.04709958401508629,
+        "prepare_s": 0.04802441690117121,
+        "ttft_s": 0.11562604201026261,
+        "generation_s": 0.2888664589263499,
+        "total_s": 0.3369140839204192
+      }
+    },
+    {
+      "index": 9,
+      "audio_s": 3.66,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 3.2376533751375973,
+      "completion_s": 3.6511089999694377,
+      "text": "IS THERE A BETTER OPTION DEPENDS ON THE PLANT",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 3.66,
+        "audio_tokens": 36,
+        "generated_tokens": 11,
+        "front_end_s": 0.052633624989539385,
+        "prepare_s": 0.053695542039349675,
+        "ttft_s": 0.11746262502856553,
+        "generation_s": 0.3596852500922978,
+        "total_s": 0.4134129590820521
+      }
+    },
+    {
+      "index": 10,
+      "audio_s": 3.99,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 3.6352431250270456,
+      "completion_s": 4.139627541881055,
+      "text": "SOME PERHER PLASTIC POT THAT RETRAIN MOISTURE BETTER",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 3.99,
+        "audio_tokens": 40,
+        "generated_tokens": 13,
+        "front_end_s": 0.06207674997858703,
+        "prepare_s": 0.06334495800547302,
+        "ttft_s": 0.11979791685007513,
+        "generation_s": 0.4409722089767456,
+        "total_s": 0.5043422500602901
+      }
+    },
+    {
+      "index": 11,
+      "audio_s": 3.78,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 4.1255364168901,
+      "completion_s": 4.603080834029242,
+      "text": "INTERESTING HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 3.78,
+        "audio_tokens": 37,
+        "generated_tokens": 14,
+        "front_end_s": 0.05629620817489922,
+        "prepare_s": 0.057394167175516486,
+        "ttft_s": 0.12018812517635524,
+        "generation_s": 0.4200826659798622,
+        "total_s": 0.4775023330003023
+      }
+    },
+    {
+      "index": 12,
+      "audio_s": 2.31,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 4.594166958006099,
+      "completion_s": 4.888030707836151,
+      "text": "I use Neam oil spray",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 2.31,
+        "audio_tokens": 23,
+        "generated_tokens": 6,
+        "front_end_s": 0.04528279113583267,
+        "prepare_s": 0.04624637495726347,
+        "ttft_s": 0.11482687504030764,
+        "generation_s": 0.2475241250358522,
+        "total_s": 0.29379658307880163
+      }
+    },
+    {
+      "index": 13,
+      "audio_s": 4.08,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 4.8725022920407355,
+      "completion_s": 5.289525584084913,
+      "text": "ITS NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 4.08,
+        "audio_tokens": 40,
+        "generated_tokens": 11,
+        "front_end_s": 0.05774462502449751,
+        "prepare_s": 0.05883770785294473,
+        "ttft_s": 0.11959050013683736,
+        "generation_s": 0.35811033309437335,
+        "total_s": 0.41697170794941485
+      }
+    },
+    {
+      "index": 14,
+      "audio_s": 1.95,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 5.269939458929002,
+      "completion_s": 5.506616584025323,
+      "text": "CONVERSATION THREE",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 1.95,
+        "audio_tokens": 19,
+        "generated_tokens": 4,
+        "front_end_s": 0.04322020895779133,
+        "prepare_s": 0.04413874982856214,
+        "ttft_s": 0.11585162486881018,
+        "generation_s": 0.19243808393366635,
+        "total_s": 0.2365987088996917
+      }
+    },
+    {
+      "index": 15,
+      "audio_s": 0.57,
+      "hard_split": false,
+      "turn_wav": null,
+      "queue_wait_s": 5.504711791872978,
+      "completion_s": 5.648044208064675,
+      "text": "WORK",
+      "speaker": 0,
+      "speaker_purity": 0.0,
+      "timing": {
+        "audio_s": 0.57,
+        "audio_tokens": 5,
+        "generated_tokens": 1,
+        "front_end_s": 0.0364073331002146,
+        "prepare_s": 0.03725100005976856,
+        "ttft_s": 0.08665750012733042,
+        "generation_s": 0.10597425000742078,
+        "total_s": 0.14325379207730293
+      }
+    }
+  ],
+  "packets": 1495,
+  "samples_published": 717600,
+  "samples_endpoint_processed": 717600,
+  "samples_modelled": 667680,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 49920,
+  "turn_queue_high_watermark": 16,
+  "hard_splits": 0,
+  "vad_backend": "silero",
+  "vad_mode": null,
+  "silero_model": "/Users/jonathanjenkins/models/gemma-audio-adapter/silero_vad_16k_op15.onnx",
+  "silero_threshold": 0.3,
+  "silero_release_threshold": 0.125,
+  "silero_energy_release": false,
+  "silero_probability_mean": 0.49241374372239893,
+  "silero_probability_max": 0.9993438124656677,
+  "vad_speech_frames": 973,
+  "vad_non_speech_frames": 522,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 16,
+  "start_max_spectral_flatness": 0.04,
+  "start_quality_pass_frames": 66,
+  "start_quality_rejected_frames": 0,
+  "endpoint_rms": 0.0,
+  "endpoint_silence_ms": 450,
+  "turn_wav_dir": null,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+  "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_sparse_vox1375_k022_b000.npz",
+  "adapter_sha256": "8393460562cfd97f9d705aaccbc91171ea733e62fd1b876631c7d1cdd47ef250",
+  "audio_gguf": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf",
+  "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_acceptance.wav",
+  "audio_s": 44.85,
+  "model_load_s": 7.087294083088636,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "word_loop_ngram_size": 4,
+  "word_max_ngram_occurrences": 1,
+  "capture_wall_s": 0.18308741715736687,
+  "drain_s": 5.648622083012015,
+  "paced": false,
+  "microphone": null,
+  "capture_wav": null,
+  "calibration": null,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "It varies by plant. Some need direct sunlight, while others prefer shade. Research is important. I see. Do you fertilize your plants? Yes, but not too often. Overfertilizing can harm plants. What kind of pots do you use? Just standard terracotta pots. Is there a better option? Depends on the plant. Some prefer plastic pots that retain moisture better. Interesting. How do you deal with pests on your plants? I use neem oil spray. It's natural and effective against many common pests. Conversation 3. Organize your plants.",
+  "word_edits": 18,
+  "reference_words": 88,
+  "wer": 0.20454545454545456
+}

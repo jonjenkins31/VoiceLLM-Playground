@@ -1,0 +1,292 @@
+{
+  "transcript": "IT VARIES BY PLAN SOMEBODY NEED DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE DEERBITALISE YOUR PLANTS YES BUT NOT TOO OFTEN OVER FURTILIZING CAN HARM PLANTS WHAT KIND OF POTS DO YOU USE JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT SOME PERCEIVE PLASTIC POTS THAT RETRAIN MOISTURE BETTER ENTRESTER HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS I USE NEEM OIL SPRAY IT'S NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS COMPOUND SATION THREE ORGANIZE",
+  "commits": [
+    [
+      0,
+      "IT VARIES BY PLAN SOMEBODY NEED DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE"
+    ],
+    [
+      1,
+      "DEERBITALISE YOUR PLANTS"
+    ],
+    [
+      2,
+      "YES BUT NOT TOO OFTEN"
+    ],
+    [
+      3,
+      "OVER FURTILIZING CAN HARM PLANTS"
+    ],
+    [
+      4,
+      "WHAT KIND OF POTS DO YOU USE"
+    ],
+    [
+      5,
+      "JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT"
+    ],
+    [
+      6,
+      "SOME PERCEIVE PLASTIC POTS THAT RETRAIN MOISTURE BETTER"
+    ],
+    [
+      7,
+      "ENTRESTER"
+    ],
+    [
+      8,
+      "HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS I USE NEEM OIL SPRAY IT'S NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS"
+    ],
+    [
+      9,
+      "COMPOUND SATION THREE ORGANIZE"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 9.51,
+      "hard_split": true,
+      "queue_wait_s": 6.341608241200447e-05,
+      "completion_s": 1.7443433329463005,
+      "text": "IT VARIES BY PLAN SOMEBODY NEED DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE",
+      "timing": {
+        "audio_s": 9.51,
+        "audio_tokens": 95,
+        "generated_tokens": 23,
+        "front_end_s": 0.29492191690951586,
+        "prepare_s": 0.37865816708654165,
+        "ttft_s": 0.9152494168374687,
+        "generation_s": 1.3630737499333918,
+        "total_s": 1.742736625019461
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.8,
+      "hard_split": false,
+      "queue_wait_s": 4.291697405278683e-05,
+      "completion_s": 0.3551006668712944,
+      "text": "DEERBITALISE YOUR PLANTS",
+      "timing": {
+        "audio_s": 1.8,
+        "audio_tokens": 18,
+        "generated_tokens": 8,
+        "front_end_s": 0.07515599997714162,
+        "prepare_s": 0.07886991603299975,
+        "ttft_s": 0.1226727501489222,
+        "generation_s": 0.2759943751152605,
+        "total_s": 0.3549087911378592
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 2.61,
+      "hard_split": false,
+      "queue_wait_s": 4.824995994567871e-05,
+      "completion_s": 0.45103270816616714,
+      "text": "YES BUT NOT TOO OFTEN",
+      "timing": {
+        "audio_s": 2.61,
+        "audio_tokens": 26,
+        "generated_tokens": 6,
+        "front_end_s": 0.08270791708491743,
+        "prepare_s": 0.10708975000306964,
+        "ttft_s": 0.2280375410337001,
+        "generation_s": 0.3436514160130173,
+        "total_s": 0.4507890830282122
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 2.61,
+      "hard_split": false,
+      "queue_wait_s": 0.0007076670881360769,
+      "completion_s": 0.5217861670535058,
+      "text": "OVER FURTILIZING CAN HARM PLANTS",
+      "timing": {
+        "audio_s": 2.61,
+        "audio_tokens": 26,
+        "generated_tokens": 9,
+        "front_end_s": 0.11269116611219943,
+        "prepare_s": 0.13631208310835063,
+        "ttft_s": 0.21332037495449185,
+        "generation_s": 0.38428466697223485,
+        "total_s": 0.5206394579727203
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 2.52,
+      "hard_split": false,
+      "queue_wait_s": 3.708386793732643e-05,
+      "completion_s": 0.458393458975479,
+      "text": "WHAT KIND OF POTS DO YOU USE",
+      "timing": {
+        "audio_s": 2.52,
+        "audio_tokens": 25,
+        "generated_tokens": 8,
+        "front_end_s": 0.07732137502171099,
+        "prepare_s": 0.09601624985225499,
+        "ttft_s": 0.2100443330127746,
+        "generation_s": 0.3621285001281649,
+        "total_s": 0.4581830829847604
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 6.03,
+      "hard_split": false,
+      "queue_wait_s": 4.4291140511631966e-05,
+      "completion_s": 0.7403287079650909,
+      "text": "JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT",
+      "timing": {
+        "audio_s": 6.03,
+        "audio_tokens": 60,
+        "generated_tokens": 19,
+        "front_end_s": 0.09834737493656576,
+        "prepare_s": 0.12270075012929738,
+        "ttft_s": 0.2556295420508832,
+        "generation_s": 0.6173394590150565,
+        "total_s": 0.7400790420360863
+      }
+    },
+    {
+      "index": 6,
+      "audio_s": 3.81,
+      "hard_split": false,
+      "queue_wait_s": 3.579189069569111e-05,
+      "completion_s": 0.6089383750222623,
+      "text": "SOME PERCEIVE PLASTIC POTS THAT RETRAIN MOISTURE BETTER",
+      "timing": {
+        "audio_s": 3.81,
+        "audio_tokens": 38,
+        "generated_tokens": 15,
+        "front_end_s": 0.08401504089124501,
+        "prepare_s": 0.10008312482386827,
+        "ttft_s": 0.22309983288869262,
+        "generation_s": 0.5086282079573721,
+        "total_s": 0.6087544159963727
+      }
+    },
+    {
+      "index": 7,
+      "audio_s": 1.47,
+      "hard_split": false,
+      "queue_wait_s": 4.316703416407108e-05,
+      "completion_s": 0.24103145813569427,
+      "text": "ENTRESTER",
+      "timing": {
+        "audio_s": 1.47,
+        "audio_tokens": 14,
+        "generated_tokens": 3,
+        "front_end_s": 0.07341379090212286,
+        "prepare_s": 0.09030591603368521,
+        "ttft_s": 0.09366587502881885,
+        "generation_s": 0.15049579204060137,
+        "total_s": 0.24084724998101592
+      }
+    },
+    {
+      "index": 8,
+      "audio_s": 8.97,
+      "hard_split": false,
+      "queue_wait_s": 5.625002086162567e-05,
+      "completion_s": 1.0305379170458764,
+      "text": "HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS I USE NEEM OIL SPRAY IT'S NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS",
+      "timing": {
+        "audio_s": 8.97,
+        "audio_tokens": 89,
+        "generated_tokens": 32,
+        "front_end_s": 0.12046404113061726,
+        "prepare_s": 0.13956100004725158,
+        "ttft_s": 0.275665916968137,
+        "generation_s": 0.8906510828528553,
+        "total_s": 1.0302582909353077
+      }
+    },
+    {
+      "index": 9,
+      "audio_s": 2.52,
+      "hard_split": false,
+      "queue_wait_s": 9.320792742073536e-05,
+      "completion_s": 0.4860204579308629,
+      "text": "COMPOUND SATION THREE ORGANIZE",
+      "timing": {
+        "audio_s": 2.52,
+        "audio_tokens": 25,
+        "generated_tokens": 10,
+        "front_end_s": 0.06796699995175004,
+        "prepare_s": 0.09410987491719425,
+        "ttft_s": 0.200665834126994,
+        "generation_s": 0.39157166704535484,
+        "total_s": 0.48575112503021955
+      }
+    }
+  ],
+  "packets": 1495,
+  "samples_published": 717600,
+  "samples_endpoint_processed": 717600,
+  "samples_modelled": 669600,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 48000,
+  "turn_queue_high_watermark": 2,
+  "hard_splits": 1,
+  "vad_backend": "silero",
+  "vad_mode": null,
+  "silero_model": "/Users/jonathanjenkins/models/gemma-audio-adapter/silero_vad_16k_op15.onnx",
+  "silero_threshold": 0.3,
+  "silero_release_threshold": 0.125,
+  "silero_energy_release": true,
+  "silero_probability_mean": 0.49241374372239893,
+  "silero_probability_max": 0.9993438124656677,
+  "vad_speech_frames": 857,
+  "vad_non_speech_frames": 638,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 10,
+  "start_max_spectral_flatness": 0.04,
+  "start_quality_pass_frames": 44,
+  "start_quality_rejected_frames": 0,
+  "endpoint_rms": 0.008138981647789478,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "microphone",
+  "audio_s": 44.85,
+  "model_load_s": 10.10009125014767,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 45.15506816608831,
+  "drain_s": 0.4868921658489853,
+  "paced": true,
+  "microphone": {
+    "samples_captured": 717600,
+    "packets_captured": 1495,
+    "queue_high_watermark": 1,
+    "status_events": [],
+    "callback_error": null
+  },
+  "capture_wav": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_acceptance.wav",
+  "calibration": {
+    "seconds": 1.5,
+    "frames": 50,
+    "median_rms": 0.004069490823894739,
+    "threshold_rms": 0.008138981647789478,
+    "microphone": {
+      "samples_captured": 24000,
+      "packets_captured": 50,
+      "queue_high_watermark": 1,
+      "status_events": [],
+      "callback_error": null
+    }
+  },
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "The quick brown fox jumps over the lazy dog. Please count every word once and never repeat this sentence. Audio input should stay responsive while the previous turn is still processing.",
+  "word_edits": 84,
+  "reference_words": 31,
+  "wer": 2.7096774193548385
+}

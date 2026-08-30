@@ -1,0 +1,186 @@
+{
+  "transcript": "WE CHOOSE TO GO TO THE MOON IN THIS DETACHED AND DO THE OTHER THINGS NOT BECAUSE THEY ARE HARD BECAUSE THAT GOAL WELL SERVED TO ORGANIZED AND MEASURE THE BEST OH ERNESTY'S AND SKILLS BECAUSE THAT CHALLENGE IS ONE THAT WE'RE WILLING TO ACCEPT ONE WHOLE I'LL UNWILLING TO POSTONE AND ONE WE INTEND TO WIN AND THE OTHERS TOO",
+  "commits": [
+    [
+      0,
+      "WE CHOOSE TO GO TO THE MOON IN THIS DETACHED AND DO THE OTHER THINGS NOT BECAUSE THEY ARE HARD"
+    ],
+    [
+      1,
+      "BECAUSE THAT GOAL"
+    ],
+    [
+      2,
+      "WELL SERVED TO ORGANIZED AND MEASURE THE BEST"
+    ],
+    [
+      3,
+      "OH ERNESTY'S AND SKILLS"
+    ],
+    [
+      4,
+      "BECAUSE THAT CHALLENGE IS ONE THAT WE'RE WILLING TO ACCEPT"
+    ],
+    [
+      5,
+      "ONE WHOLE I'LL UNWILLING TO POSTONE"
+    ],
+    [
+      6,
+      "AND ONE WE INTEND TO WIN AND THE OTHERS TOO"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 8.46,
+      "hard_split": false,
+      "queue_wait_s": 7.24580604583025e-05,
+      "completion_s": 0.9535087910480797,
+      "text": "WE CHOOSE TO GO TO THE MOON IN THIS DETACHED AND DO THE OTHER THINGS NOT BECAUSE THEY ARE HARD",
+      "timing": {
+        "audio_s": 8.46,
+        "audio_tokens": 84,
+        "generated_tokens": 24,
+        "front_end_s": 0.2447953331284225,
+        "prepare_s": 0.26644158316776156,
+        "ttft_s": 0.2623236661311239,
+        "generation_s": 0.6865752500016242,
+        "total_s": 0.9530176250264049
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.98,
+      "hard_split": false,
+      "queue_wait_s": 5.333404988050461e-05,
+      "completion_s": 0.3363733340520412,
+      "text": "BECAUSE THAT GOAL",
+      "timing": {
+        "audio_s": 1.98,
+        "audio_tokens": 19,
+        "generated_tokens": 5,
+        "front_end_s": 0.06367191695608199,
+        "prepare_s": 0.07820091699250042,
+        "ttft_s": 0.17051458405330777,
+        "generation_s": 0.25799758406355977,
+        "total_s": 0.33619920909404755
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 3.45,
+      "hard_split": false,
+      "queue_wait_s": 4.779198206961155e-05,
+      "completion_s": 0.48533204197883606,
+      "text": "WELL SERVED TO ORGANIZED AND MEASURE THE BEST",
+      "timing": {
+        "audio_s": 3.45,
+        "audio_tokens": 34,
+        "generated_tokens": 11,
+        "front_end_s": 0.07393583306111395,
+        "prepare_s": 0.08574716607108712,
+        "ttft_s": 0.20625854097306728,
+        "generation_s": 0.39939908287487924,
+        "total_s": 0.48514708294533193
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 2.07,
+      "hard_split": false,
+      "queue_wait_s": 3.929203376173973e-05,
+      "completion_s": 0.41769424988888204,
+      "text": "OH ERNESTY'S AND SKILLS",
+      "timing": {
+        "audio_s": 2.07,
+        "audio_tokens": 20,
+        "generated_tokens": 9,
+        "front_end_s": 0.06535929208621383,
+        "prepare_s": 0.07410316704772413,
+        "ttft_s": 0.18582304217852652,
+        "generation_s": 0.34343108418397605,
+        "total_s": 0.41753491712734103
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 3.99,
+      "hard_split": false,
+      "queue_wait_s": 4.816707223653793e-05,
+      "completion_s": 0.5527490831445903,
+      "text": "BECAUSE THAT CHALLENGE IS ONE THAT WE'RE WILLING TO ACCEPT",
+      "timing": {
+        "audio_s": 3.99,
+        "audio_tokens": 40,
+        "generated_tokens": 15,
+        "front_end_s": 0.07987641612999141,
+        "prepare_s": 0.08972491603344679,
+        "ttft_s": 0.1991592498961836,
+        "generation_s": 0.46285729203373194,
+        "total_s": 0.5525828332174569
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 2.73,
+      "hard_split": false,
+      "queue_wait_s": 4.779198206961155e-05,
+      "completion_s": 0.4881125839892775,
+      "text": "ONE WHOLE I'LL UNWILLING TO POSTONE",
+      "timing": {
+        "audio_s": 2.73,
+        "audio_tokens": 27,
+        "generated_tokens": 12,
+        "front_end_s": 0.06676462502218783,
+        "prepare_s": 0.07797933300025761,
+        "ttft_s": 0.19929129211232066,
+        "generation_s": 0.4099533329717815,
+        "total_s": 0.48793370788916945
+      }
+    },
+    {
+      "index": 6,
+      "audio_s": 4.409,
+      "hard_split": false,
+      "queue_wait_s": 6.250012665987015e-05,
+      "completion_s": 0.4896931250113994,
+      "text": "AND ONE WE INTEND TO WIN AND THE OTHERS TOO",
+      "timing": {
+        "audio_s": 4.409,
+        "audio_tokens": 44,
+        "generated_tokens": 12,
+        "front_end_s": 0.07641004212200642,
+        "prepare_s": 0.0854467919562012,
+        "ttft_s": 0.19329520920291543,
+        "generation_s": 0.40404854202643037,
+        "total_s": 0.4894962499383837
+      }
+    }
+  ],
+  "packets": 903,
+  "samples_published": 433424,
+  "samples_endpoint_processed": 433424,
+  "samples_modelled": 433424,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 0,
+  "turn_queue_high_watermark": 2,
+  "hard_splits": 0,
+  "endpoint_rms": 0.015,
+  "endpoint_silence_ms": 450,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/PywisperCpp/samples/jfk_moon.wav",
+  "audio_s": 27.089,
+  "model_load_s": 7.9867197079584,
+  "capture_wall_s": 27.095981457969174,
+  "drain_s": 0.4905298750381917,
+  "paced": true,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills, because that challenge is one that we are willing to accept, one we are unwilling to postpone, and one which we intend to win, and the others, too.",
+  "word_edits": 18,
+  "reference_words": 69,
+  "wer": 0.2608695652173913
+}

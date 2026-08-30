@@ -1,0 +1,57 @@
+[
+  {
+    "wer": 47.16,
+    "edits": 457,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_mindsvox.npz",
+    "scale": "divided",
+    "seconds": 58.0
+  },
+  {
+    "wer": 39.11,
+    "edits": 379,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the lunatic classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_mindsvox.step002500.npz",
+    "scale": "divided",
+    "seconds": 50.6
+  },
+  {
+    "wer": 41.49,
+    "edits": 402,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the lunatic classes and we are glad to whom his gospel.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_mindsvox.step005000.npz",
+    "scale": "divided",
+    "seconds": 51.1
+  },
+  {
+    "wer": 43.55,
+    "edits": 422,
+    "words": 969,
+    "empty": 0,
+    "sample": "Miss Porter is the apostle of the modern classes and we are glad to welcome his gospel.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_mindsvox.step007500.npz",
+    "scale": "divided",
+    "seconds": 55.9
+  },
+  {
+    "wer": 47.16,
+    "edits": 457,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the modern classes and we are glad to welcome his gospel.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_h4096_mindsvox.step010000.npz",
+    "scale": "divided",
+    "seconds": 53.0
+  }
+]

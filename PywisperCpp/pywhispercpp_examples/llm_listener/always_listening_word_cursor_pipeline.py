@@ -44,7 +44,7 @@ from pywhispercpp_examples.common import build_model, segments_text
 # ---------------------------------------------------------------------------
 
 # STT.
-MODEL = "base.en"
+MODEL = "medium.en"
 LANGUAGE = "en"
 THREADS = None
 INPUT_DEVICE = None

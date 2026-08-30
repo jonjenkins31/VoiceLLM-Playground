@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "jaeger_audio_node",
+  "runtime": "stock_whisper_gemma_streaming",
+  "id": "stock-whisper-large-v3-stream-untrained",
+  "slot": "audio_perception",
+  "enabled_by_default": false,
+  "consumes": ["pcm_s16le_16khz_mono", "self_speech_flag_25hz"],
+  "produces": ["gemma_audio_embeddings_2560", "perception_events_25hz"],
+  "status": "untrained_scaffold_awaiting_encoder_bakeoff",
+  "implementation": "runtime.py:build",
+  "encoder": {
+    "id": "openai/whisper-large-v3-turbo",
+    "boundary": "stock_whisper_encoder_50hz",
+    "output_dim": 1280,
+    "decoder_runtime": false,
+    "why_turbo": "the turbo variant's ENCODER is identical to large-v3; only the decoder is pruned, and we never run the decoder. Same encoder quality, smaller download.",
+    "weights_not_materialised": "downloaded on first use; no local copy is pinned until this node earns promotion"
+  },
+  "adapter": {
+    "path": "weights/adapter.npz",
+    "sha256": null,
+    "architecture": "streaming_causal_v1",
+    "pool_step": 2,
+    "attention": "causal",
+    "lineage": "qwen_free",
+    "note": "NOT TRAINED. A medium-trained adapter cannot be reused here: 1024-d and 1280-d are different transfer contracts, and the front end raises on the width mismatch rather than silently mis-projecting."
+  },
+  "backbone": {
+    "family": "gemma-4-e4b",
+    "runtime_variant": "gemma-4-E4B-it-4bit-mlx",
+    "frozen": true
+  },
+  "capabilities": {
+    "streaming": true,
+    "causal_attention": true,
+    "self_voice_aware": true,
+    "perception_heads": ["speaker_change", "overlap", "turn_end"]
+  },
+  "rationale": {
+    "why_this_node_exists": "the encoder is the ceiling. Our adapter cannot transcribe better than the encoder's states permit, and whisper-medium's own decoder WER (2.97% on matched clips) is close to where we now sit (3.136%), so we are approaching that ceiling rather than the architecture's.",
+    "why_it_is_affordable": "measured latency leaves 87x real-time headroom. large-v3-turbo's encoder is ~3x medium's cost, which still leaves ~29x — comfortably real-time.",
+    "cost_to_evaluate": "every cached feature is 1024-d and must be re-encoded at 1280-d. Decide BEFORE the large 600h encode job, not after."
+  },
+  "evaluation": {
+    "instructed_wer": null,
+    "empty_prompt_wer": null,
+    "note": "no numbers may be quoted for this node until it is trained and evaluated"
+  }
+}

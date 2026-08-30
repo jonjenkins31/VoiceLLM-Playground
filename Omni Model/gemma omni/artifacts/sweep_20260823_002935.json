@@ -1,0 +1,12 @@
+[
+  {
+    "wer": 89.43,
+    "edits": 220,
+    "words": 246,
+    "empty": 0,
+    "sample": "Such choirs is the passage of the lot classes we are laid to account his discourse",
+    "checkpoint": "adapter_distill_t100.step002500.npz",
+    "scale": "divided",
+    "seconds": 39.1
+  }
+]

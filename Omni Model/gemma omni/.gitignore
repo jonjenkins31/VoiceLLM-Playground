@@ -1,0 +1,14 @@
+# large artefacts: hashes in manifests are what make a node reproducible,
+# not the bytes being in version control
+checkpoints/
+cleanroom_cache50/
+benchmark_results/
+__pycache__/
+*.pyc
+app/_minicpm_runtime/
+
+# Large derived arrays. Regenerable from the training scripts and 42 MB each;
+# binary blobs in git history cannot be removed later without a rewrite.
+artifacts/*.npy
+artifacts/*.npz
+artifacts/**/*.log

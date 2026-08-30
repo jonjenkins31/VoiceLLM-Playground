@@ -1,0 +1,101 @@
+[
+  {
+    "wer": 32.72,
+    "edits": 143,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Kotter is the apostle of the littered classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.npz",
+    "scale": "divided",
+    "seconds": 35.1
+  },
+  {
+    "wer": 70.02,
+    "edits": 306,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Currier is the pastor of the United classes and I would like to commend his pastoral",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step005000.npz",
+    "scale": "divided",
+    "seconds": 30.5
+  },
+  {
+    "wer": 55.38,
+    "edits": 242,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Kohler is the apostol of the order classes and we are glad to accompany his castle",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step010000.npz",
+    "scale": "divided",
+    "seconds": 29.7
+  },
+  {
+    "wer": 50.34,
+    "edits": 220,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Kohler is the apost of the older classes and we are glad to have him as a guest.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step015000.npz",
+    "scale": "divided",
+    "seconds": 29.1
+  },
+  {
+    "wer": 46.91,
+    "edits": 205,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Kohler is the apostol of the littered classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step020000.npz",
+    "scale": "divided",
+    "seconds": 29.0
+  },
+  {
+    "wer": 52.63,
+    "edits": 230,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Kohler is the apostol of the littered classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step025000.npz",
+    "scale": "divided",
+    "seconds": 30.1
+  },
+  {
+    "wer": 37.07,
+    "edits": 162,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the lesser classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step030000.npz",
+    "scale": "divided",
+    "seconds": 28.9
+  },
+  {
+    "wer": 47.14,
+    "edits": 206,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Porter is the apostle of the littered classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step035000.npz",
+    "scale": "divided",
+    "seconds": 30.0
+  },
+  {
+    "wer": 32.72,
+    "edits": 143,
+    "words": 437,
+    "empty": 0,
+    "sample": "Mr Kotter is the apostle of the littered classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_long.step040000.npz",
+    "scale": "divided",
+    "seconds": 28.8
+  }
+]

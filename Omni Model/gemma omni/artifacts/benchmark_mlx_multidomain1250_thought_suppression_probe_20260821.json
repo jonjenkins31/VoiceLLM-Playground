@@ -1,0 +1,64 @@
+{
+  "format": "gemma-mlx-audio-timing-v1",
+  "architecture": {
+    "graph": "cached_MiniCPM_frontend->linear2->Gemma_MLX_4bit",
+    "cache_excludes_audio_encoder": false,
+    "live_audio_front_end": true,
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+    "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_multidomain_28h.step001250.npz",
+    "adapter_sha256": "d88dff6e78d17272d4346223c453caa6621d3895feab7e181febc0d6b93f037a",
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "repetition_context": 20,
+    "thinking_suppressed": true
+  },
+  "evaluation_data": {
+    "split": "validation",
+    "start": 105,
+    "requested_examples": 1,
+    "sources": [
+      "librispeech:validation"
+    ],
+    "licenses": [
+      "CC-BY-4.0"
+    ]
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 4,
+    "word_edits": 91,
+    "wer": 22.75,
+    "word_retention": 0.0,
+    "exact_utterances": 0,
+    "exact_ratio": 0.0,
+    "generated_tokens": 128,
+    "excess_repeated_4grams": 0,
+    "utterances_without_eos": 1,
+    "model_load_s": 5.251867,
+    "front_end_load_s": 4.610238,
+    "evaluation_s": 2.950142
+  },
+  "rows": [
+    {
+      "id": "2035-147960-0015",
+      "source": "librispeech:validation",
+      "dataset": "openslr/librispeech_asr",
+      "license": "CC-BY-4.0",
+      "reference": "OTTO WINKED AT ME",
+      "hypothesis": "thought\nThinking Process:\n\n1.  **Analyze the input:** The input is a transcription of speech: \"oh awfully winked at me\".\n2.  **Identify the goal:** The user has provided a fragment of speech (likely from an audio source) and expects a continuation or completion, or perhaps just a clean transcription of the fragment itself. Since the fragment is incomplete (it ends abruptly after \"me\"), the most helpful response is usually to provide the clean transcription of what was given, or if context suggests it's a prompt, to wait for more.\n3.  **Transcribe the input accurately:**",
+      "edits": 91,
+      "reference_words": 4,
+      "audio_frames": 15,
+      "generated_tokens": 128,
+      "reached_eos": false,
+      "excess_repeated_4grams": 0,
+      "front_end_s": 0.187189,
+      "prepare_s": 0.199129,
+      "ttft_s": 0.502062,
+      "decode_after_first_s": 2.248276,
+      "generation_s": 2.750338,
+      "total_s": 2.949467
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "format": "gemma-mlx-audio-timing-v1",
+  "architecture": {
+    "graph": "cached_MiniCPM_frontend->linear2->Gemma_MLX_4bit",
+    "cache_excludes_audio_encoder": true,
+    "live_audio_front_end": false,
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+    "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_residual_smoke.npz",
+    "adapter_sha256": "3e9fb3b8ad352bd4a38cea3dac678f9b803077b55e21a682d4794b94b1621a54",
+    "adapter_residual_dim": 64,
+    "temperature": 0.0,
+    "repetition_penalty": 1.05,
+    "repetition_context": 20,
+    "thinking_suppressed": true,
+    "prompt_instruction": ""
+  },
+  "evaluation_data": {
+    "split": "validation",
+    "start": 0,
+    "requested_examples": 1,
+    "sources": [
+      "librispeech:validation"
+    ],
+    "licenses": [
+      "CC-BY-4.0"
+    ]
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 23,
+    "word_edits": 0,
+    "wer": 0.0,
+    "word_retention": 1.0,
+    "exact_utterances": 1,
+    "exact_ratio": 1.0,
+    "generated_tokens": 35,
+    "excess_repeated_4grams": 0,
+    "utterances_without_eos": 0,
+    "model_load_s": 6.1242,
+    "front_end_load_s": 0.0,
+    "evaluation_s": 0.839888
+  },
+  "rows": [
+    {
+      "id": "2277-149896-0000",
+      "source": "librispeech:validation",
+      "dataset": "openslr/librispeech_asr",
+      "license": "CC-BY-4.0",
+      "reference": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HIS WIFE'S ACTION THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "hypothesis": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HIS WIFE'S ACTION THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "edits": 0,
+      "reference_words": 23,
+      "audio_frames": 66,
+      "generated_tokens": 35,
+      "reached_eos": true,
+      "excess_repeated_4grams": 0,
+      "front_end_s": 0.0,
+      "prepare_s": 0.023496,
+      "ttft_s": 0.197326,
+      "decode_after_first_s": 0.618514,
+      "generation_s": 0.81584,
+      "total_s": 0.839337
+    }
+  ]
+}

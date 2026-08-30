@@ -1,0 +1,186 @@
+{
+  "transcript": "IT VARIES BY PLAN SOMEBODY NEED DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE DEERBITALISE YOUR PLANTS YES BUT NOT TOO OFTEN OVER FATALISING CAN HARM PLANTS WHAT KIND OF POTS DO YOU USE JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT SOME PREFERRED ALL PLASTIC POTS THAT RETRAIN MOISTURE BETTER INTERESTING HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS",
+  "commits": [
+    [
+      0,
+      "IT VARIES BY PLAN SOMEBODY NEED DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE"
+    ],
+    [
+      1,
+      "DEERBITALISE YOUR PLANTS"
+    ],
+    [
+      2,
+      "YES BUT NOT TOO OFTEN OVER FATALISING CAN HARM PLANTS"
+    ],
+    [
+      3,
+      "WHAT KIND OF POTS DO YOU USE JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT SOME PREFERRED"
+    ],
+    [
+      4,
+      "ALL PLASTIC POTS THAT RETRAIN MOISTURE BETTER INTERESTING HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS"
+    ],
+    [
+      5,
+      "NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS"
+    ]
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "audio_s": 9.51,
+      "hard_split": true,
+      "queue_wait_s": 0.00011958298273384571,
+      "completion_s": 1.6332600829191506,
+      "text": "IT VARIES BY PLAN SOMEBODY NEED DIRECT SUNLIGHT WHILE OTHERS PREFER SHADE RESEARCH IS IMPORTANT I SEE",
+      "timing": {
+        "audio_s": 9.51,
+        "audio_tokens": 95,
+        "generated_tokens": 23,
+        "front_end_s": 0.28251762478612363,
+        "prepare_s": 0.35805849987082183,
+        "ttft_s": 0.8297694169450551,
+        "generation_s": 1.273329832823947,
+        "total_s": 1.6328617078252137
+      }
+    },
+    {
+      "index": 1,
+      "audio_s": 1.92,
+      "hard_split": false,
+      "queue_wait_s": 1.6235482499469072,
+      "completion_s": 1.9507135418243706,
+      "text": "DEERBITALISE YOUR PLANTS",
+      "timing": {
+        "audio_s": 1.92,
+        "audio_tokens": 19,
+        "generated_tokens": 8,
+        "front_end_s": 0.059807707788422704,
+        "prepare_s": 0.061643665889278054,
+        "ttft_s": 0.1147487498819828,
+        "generation_s": 0.2653543339110911,
+        "total_s": 0.3270381249021739
+      }
+    },
+    {
+      "index": 2,
+      "audio_s": 5.22,
+      "hard_split": false,
+      "queue_wait_s": 1.9292710409499705,
+      "completion_s": 2.409486999968067,
+      "text": "YES BUT NOT TOO OFTEN OVER FATALISING CAN HARM PLANTS",
+      "timing": {
+        "audio_s": 5.22,
+        "audio_tokens": 52,
+        "generated_tokens": 14,
+        "front_end_s": 0.06679008388891816,
+        "prepare_s": 0.06812049984000623,
+        "ttft_s": 0.1462663752026856,
+        "generation_s": 0.4119171660859138,
+        "total_s": 0.4800722498912364
+      }
+    },
+    {
+      "index": 3,
+      "audio_s": 9.51,
+      "hard_split": true,
+      "queue_wait_s": 2.371468875091523,
+      "completion_s": 3.211659374879673,
+      "text": "WHAT KIND OF POTS DO YOU USE JUST STANDARD TERRACOTTA POTS IS THERE A BETTER OPTION DEPENDS ON THE PLANT SOME PREFERRED",
+      "timing": {
+        "audio_s": 9.51,
+        "audio_tokens": 95,
+        "generated_tokens": 30,
+        "front_end_s": 0.0841610839124769,
+        "prepare_s": 0.08572516706772149,
+        "ttft_s": 0.17896470800042152,
+        "generation_s": 0.7542187920771539,
+        "total_s": 0.8399707090575248
+      }
+    },
+    {
+      "index": 4,
+      "audio_s": 9.51,
+      "hard_split": true,
+      "queue_wait_s": 3.172578667057678,
+      "completion_s": 3.915939375059679,
+      "text": "ALL PLASTIC POTS THAT RETRAIN MOISTURE BETTER INTERESTING HOW DO YOU DEAL WITH PESTS ON YOUR PLANTS",
+      "timing": {
+        "audio_s": 9.51,
+        "audio_tokens": 95,
+        "generated_tokens": 25,
+        "front_end_s": 0.0847075420897454,
+        "prepare_s": 0.08624533307738602,
+        "ttft_s": 0.1789765409193933,
+        "generation_s": 0.6568787079304457,
+        "total_s": 0.7431463750544935
+      }
+    },
+    {
+      "index": 5,
+      "audio_s": 9.06,
+      "hard_split": false,
+      "queue_wait_s": 3.8794778750743717,
+      "completion_s": 4.363164333160967,
+      "text": "NATURAL AND EFFECTIVE AGAINST MANY COMMON PESTS",
+      "timing": {
+        "audio_s": 9.06,
+        "audio_tokens": 90,
+        "generated_tokens": 11,
+        "front_end_s": 0.09510995796881616,
+        "prepare_s": 0.09669920802116394,
+        "ttft_s": 0.17740891687572002,
+        "generation_s": 0.3867978327907622,
+        "total_s": 0.4835443329066038
+      }
+    }
+  ],
+  "packets": 1495,
+  "samples_published": 717600,
+  "samples_endpoint_processed": 717600,
+  "samples_modelled": 715680,
+  "samples_dropped": 0,
+  "non_speech_samples_not_modelled": 1920,
+  "turn_queue_high_watermark": 6,
+  "hard_splits": 3,
+  "vad_backend": "silero",
+  "vad_mode": null,
+  "silero_model": "/Users/jonathanjenkins/models/gemma-audio-adapter/silero_vad_16k_op15.onnx",
+  "silero_threshold": 0.3,
+  "silero_release_threshold": 0.125,
+  "silero_energy_release": true,
+  "silero_probability_mean": 0.49241374372239893,
+  "silero_probability_max": 0.9993438124656677,
+  "vad_speech_frames": 893,
+  "vad_non_speech_frames": 602,
+  "speech_start_frames": 4,
+  "speech_start_window_frames": 6,
+  "speech_starts_confirmed": 6,
+  "start_max_spectral_flatness": 0.04,
+  "start_quality_pass_frames": 26,
+  "start_quality_rejected_frames": 0,
+  "endpoint_rms": 0.008138981647789478,
+  "endpoint_silence_ms": 720,
+  "schema": "gemma-mlx-direct-endpointed-v1",
+  "architecture": "PCM->MiniCPM_Whisper->linear1/ReLU/AvgPool5->trained_adapter->Gemma4_MLX->text",
+  "transcript_runtime_handoff": false,
+  "audio": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/gemma-backbone/physical_spoken_acceptance.wav",
+  "audio_s": 44.85,
+  "model_load_s": 9.031179332872853,
+  "repetition_penalty": 1.05,
+  "loop_ngram_size": 4,
+  "max_ngram_occurrences": 1,
+  "capture_wall_s": 0.18530070804990828,
+  "drain_s": 4.36354716704227,
+  "paced": false,
+  "microphone": null,
+  "capture_wav": null,
+  "calibration": null,
+  "terminal_matches_ledger": true,
+  "commit_indices_contiguous": true,
+  "reference": "It varies by plant. Some need direct sunlight, while others prefer shade. Research is important. I see. Do you fertilize your plants? Yes, but not too often. Overfertilizing can harm plants. What kind of pots do you use? Just standard terracotta pots. Is there a better option? Depends on the plant. Some prefer plastic pots that retain moisture better. Interesting. How do you deal with pests on your plants? I use neem oil spray. It's natural and effective against many common pests. Conversation 3. Organize your plants.",
+  "word_edits": 22,
+  "reference_words": 88,
+  "wer": 0.25
+}

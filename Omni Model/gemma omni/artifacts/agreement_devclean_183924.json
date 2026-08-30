@@ -1,0 +1,6 @@
+{
+  "split": "devclean",
+  "clips": 24,
+  "agreement_wer": 16.06,
+  "adapter": "/Users/jonathanjenkins/models/jaeger-cleanroom/adapter_ce_kl.step001000.npz"
+}

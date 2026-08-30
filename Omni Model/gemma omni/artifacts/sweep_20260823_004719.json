@@ -1,0 +1,79 @@
+[
+  {
+    "wer": 62.54,
+    "edits": 202,
+    "words": 323,
+    "empty": 0,
+    "sample": "Mr Kohler is the apost of the older classes and we are glad to have him as a guest.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.npz",
+    "scale": "divided",
+    "seconds": 32.8
+  },
+  {
+    "wer": 84.52,
+    "edits": 273,
+    "words": 323,
+    "empty": 0,
+    "sample": "Such choirs is the passage of the lot classes we are laid to account his discourse",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.step002500.npz",
+    "scale": "divided",
+    "seconds": 26.4
+  },
+  {
+    "wer": 85.45,
+    "edits": 276,
+    "words": 323,
+    "empty": 0,
+    "sample": "Mr Currier is the pastor of the United classes and I would like to commend his pastoral",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.step005000.npz",
+    "scale": "divided",
+    "seconds": 27.8
+  },
+  {
+    "wer": 70.28,
+    "edits": 227,
+    "words": 323,
+    "empty": 0,
+    "sample": "Mr Kohler is the apostol of the undertakers and we are glad to commend his chostle",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.step007500.npz",
+    "scale": "divided",
+    "seconds": 25.6
+  },
+  {
+    "wer": 71.52,
+    "edits": 231,
+    "words": 323,
+    "empty": 0,
+    "sample": "Mr Kohler is the apostol of the order classes and we are glad to accompany his castle",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.step010000.npz",
+    "scale": "divided",
+    "seconds": 25.7
+  },
+  {
+    "wer": 67.8,
+    "edits": 219,
+    "words": 323,
+    "empty": 0,
+    "sample": "Mr Kohler is the apost of the letter classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.step012500.npz",
+    "scale": "divided",
+    "seconds": 25.8
+  },
+  {
+    "wer": 62.54,
+    "edits": 202,
+    "words": 323,
+    "empty": 0,
+    "sample": "Mr Kohler is the apost of the older classes and we are glad to have him as a guest.",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_t100.step015000.npz",
+    "scale": "divided",
+    "seconds": 26.4
+  }
+]

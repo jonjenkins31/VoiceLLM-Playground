@@ -1,0 +1,70 @@
+{
+  "model": "hybrid",
+  "model_path": "/Users/jonathanjenkins/models/gemma-omni-yolo/gemma-4-E4B-it-Q4_K_M.gguf",
+  "phase": "simplex",
+  "ok": true,
+  "components": {
+    "llm": {
+      "path": "/Users/jonathanjenkins/models/gemma-omni-yolo/gemma-4-E4B-it-Q4_K_M.gguf",
+      "resolved": "/Users/jonathanjenkins/.lmstudio/models/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
+      "exists": true,
+      "bytes": 5335285280
+    },
+    "audio": {
+      "path": "/Users/jonathanjenkins/models/gemma-omni-yolo/audio/MiniCPM-o-4_5-audio-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/gemma-omni-yolo/audio/MiniCPM-o-4_5-audio-F16.gguf",
+      "exists": true,
+      "bytes": 668550368
+    },
+    "vision": {
+      "path": "/Users/jonathanjenkins/models/gemma-omni-yolo/vision/MiniCPM-o-4_5-vision-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/vision/MiniCPM-o-4_5-vision-F16.gguf",
+      "exists": true,
+      "bytes": 1095113184
+    },
+    "tts": {
+      "path": "/Users/jonathanjenkins/models/gemma-omni-yolo/tts/MiniCPM-o-4_5-tts-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/gemma-omni-yolo/tts/MiniCPM-o-4_5-tts-F16.gguf",
+      "exists": true,
+      "bytes": 1154098688
+    },
+    "tts_projector": {
+      "path": "/Users/jonathanjenkins/models/gemma-omni-yolo/tts/MiniCPM-o-4_5-projector-F16.gguf",
+      "resolved": "/Users/jonathanjenkins/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-projector-F16.gguf",
+      "exists": true,
+      "bytes": 14948640
+    }
+  },
+  "prompt_mode": "gemma_native_outer_prompt_engine_inner_fragments",
+  "load_s": 6.075841500191018,
+  "reference_prefill_s": 0.5734411249868572,
+  "question_prefill_s": 0.41851908387616277,
+  "decode_s": 89.93803062499501,
+  "drain_s": 0.7243543749209493,
+  "audio_settle_s": 5.022553917020559,
+  "audio_settled": false,
+  "total_inference_s": 96.67748970887624,
+  "first_audio_s": null,
+  "decode_ok": true,
+  "drain_ok": true,
+  "text": "\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im_end|>\n<|im_start|>user\n<audio_start>\n<audio_end>\n<|im_end|>\n<|im_start|>assistant\n\n\n\n\n<|tts_bos|>\n\n</tts_bos>\n<|im",
+  "text_preview": "</tts_bos> <|im_end|> <|im_start|>user <audio_start> <audio_end> <|im_end|> <|im_start|>assistant <\u2026",
+  "text_chunks": 228,
+  "word_count": 1173,
+  "unique_word_ratio": 0.0068201193520886615,
+  "repetition_4gram_fraction": 0.9854700854700855,
+  "template_markers": [
+    "<|im_start|>",
+    "<|tts_bos|>",
+    "<|im_end|>"
+  ],
+  "expected_answer": "Paris",
+  "semantic_pass": false,
+  "audio_pass": false,
+  "usable_pass": false,
+  "peak_rss_mb": 7588.859375,
+  "wav_count": 0,
+  "readable_wav_count": 0,
+  "audio_duration_s": 0.0,
+  "audio_bytes": 0
+}

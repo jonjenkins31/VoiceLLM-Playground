@@ -1,0 +1,25 @@
+{
+  "keypoint": "KEYPOINT_ctx41M_93h_3.23pct.npz",
+  "sha256": "0fec52869087ac244c68d44d39a5dc704a6205b3785f9032546301d9b060cdc1",
+  "wer_matched_128clips": {
+    "instructed": 3.234,
+    "empty_prompt": 5.047
+  },
+  "comparators_same_clips": {
+    "minicpm_o_4_5": 1.903,
+    "sparse_bridge": 7.594,
+    "whisper_large_v3_turbo_reference": 2.97
+  },
+  "architecture": "stock whisper-medium encoder -> 41M context adapter (LN->2048->GELU->pool2->attn+FFN->2560) -> frozen Gemma-4 E4B",
+  "training": "distill from Gemma native tower, then CE + text-equivalence KL",
+  "corpus": "93h / 42,498 clips / 744 speakers / 37% RIR+MUSAN room-degraded",
+  "steps": "20k distill (10h corpus) + 2k CE-KL (93h corpus)",
+  "lineage": "Qwen-free, MiniCPM-free",
+  "unproven": [
+    "test-clean lockbox",
+    "test-other lockbox",
+    "room/meeting",
+    "cases12 answers",
+    "5-minute pipeline integrity"
+  ]
+}

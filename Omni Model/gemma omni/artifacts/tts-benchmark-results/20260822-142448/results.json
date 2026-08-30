@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-22T14:25:00.719202-07:00",
+  "question": "/Users/jonathanjenkins/GITHUB/VoiceLLM-Playground/Omni Model/Minicpm 4.5o /assets/question.wav",
+  "expected_answer": "Paris",
+  "results": [
+    {
+      "model": "original",
+      "phase": "simplex",
+      "ok": false,
+      "error": "worker exited 0 without a result",
+      "stderr": ""
+    }
+  ]
+}

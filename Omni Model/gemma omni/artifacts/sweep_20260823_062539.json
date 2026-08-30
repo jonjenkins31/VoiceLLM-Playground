@@ -1,0 +1,68 @@
+[
+  {
+    "wer": 22.39,
+    "edits": 217,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_continue_lr50.npz",
+    "scale": "divided",
+    "seconds": 58.6
+  },
+  {
+    "wer": 24.15,
+    "edits": 234,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_continue_lr50.step002000.npz",
+    "scale": "divided",
+    "seconds": 53.8
+  },
+  {
+    "wer": 23.84,
+    "edits": 231,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_continue_lr50.step004000.npz",
+    "scale": "divided",
+    "seconds": 54.2
+  },
+  {
+    "wer": 23.01,
+    "edits": 223,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the letter classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_continue_lr50.step006000.npz",
+    "scale": "divided",
+    "seconds": 54.0
+  },
+  {
+    "wer": 21.78,
+    "edits": 211,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the letter classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_continue_lr50.step008000.npz",
+    "scale": "divided",
+    "seconds": 53.8
+  },
+  {
+    "wer": 22.39,
+    "edits": 217,
+    "words": 969,
+    "empty": 0,
+    "sample": "Mr Coleridge is the apostle of the middle classes and we are glad to welcome his gospel",
+    "gain": 1.0,
+    "checkpoint": "adapter_distill_stack_residual1024_continue_lr50.step010000.npz",
+    "scale": "divided",
+    "seconds": 55.7
+  }
+]

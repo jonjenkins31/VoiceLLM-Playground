@@ -1,0 +1,65 @@
+{
+  "format": "gemma-mlx-audio-timing-v1",
+  "architecture": {
+    "graph": "cached_MiniCPM_frontend->linear2->Gemma_MLX_4bit",
+    "cache_excludes_audio_encoder": true,
+    "live_audio_front_end": false,
+    "transcript_runtime_handoff": false,
+    "model": "/Users/jonathanjenkins/models/gemma-4-E4B-it-4bit-mlx",
+    "adapter": "/Users/jonathanjenkins/models/gemma-audio-adapter/adapter_multidomain_28h.step001250.npz",
+    "adapter_sha256": "d88dff6e78d17272d4346223c453caa6621d3895feab7e181febc0d6b93f037a",
+    "temperature": 0.0,
+    "repetition_penalty": 1.1,
+    "repetition_context": 20,
+    "thinking_suppressed": true,
+    "prompt_instruction": ""
+  },
+  "evaluation_data": {
+    "split": "validation_minds14",
+    "start": 59,
+    "requested_examples": 1,
+    "sources": [
+      "minds14:en-GB"
+    ],
+    "licenses": [
+      "CC-BY-4.0"
+    ]
+  },
+  "score": {
+    "utterances": 1,
+    "reference_words": 45,
+    "word_edits": 30,
+    "wer": 0.6666666666666666,
+    "word_retention": 0.33333333333333337,
+    "exact_utterances": 0,
+    "exact_ratio": 0.0,
+    "generated_tokens": 26,
+    "excess_repeated_4grams": 0,
+    "utterances_without_eos": 0,
+    "model_load_s": 5.233731,
+    "front_end_load_s": 0.0,
+    "evaluation_s": 0.810606
+  },
+  "rows": [
+    {
+      "id": "minds14:en-GB:en-GB~FREEZE/60268cf6c7abb7f8321389e6.wav",
+      "source": "minds14:en-GB",
+      "dataset": "PolyAI/minds14",
+      "license": "CC-BY-4.0",
+      "reference": "yeah I fell asleep and I'd like to cancel or freeze my account to make sure no payments can happen and probably the side of freezer in case I'll find it but otherwise can I cancel it and get a new car thanks",
+      "hypothesis": "I I've missed my wallet so I'd like to cancel or freeze my account to make sure no payments can happen.",
+      "edits": 30,
+      "reference_words": 45,
+      "audio_frames": 182,
+      "generated_tokens": 26,
+      "reached_eos": true,
+      "excess_repeated_4grams": 0,
+      "front_end_s": 0.0,
+      "prepare_s": 0.024251,
+      "ttft_s": 0.316068,
+      "decode_after_first_s": 0.46975,
+      "generation_s": 0.785818,
+      "total_s": 0.81007
+    }
+  ]
+}
