@@ -502,9 +502,50 @@ class OwnedAdapterWorker(QThread):
         self.primed = primed          # transcriber already built and warmed
         self.audio_q: queue.Queue[np.ndarray] = queue.Queue()
         self._stop_evt = threading.Event()
+        self._followup_deadline = 0.0
+        self._turns = 0
 
     def stop(self) -> None:
         self._stop_evt.set()
+
+    def _route(self, index: int, text: str, speaker) -> None:
+        """The five stages, on the GUI's commit path.
+
+        Without this the GemmaOmni engine answered every committed transcript,
+        including the television — the policy existed in core/turn_policy.py
+        and nothing here called it. Same rules as the shipped voice companion:
+        environment is logged and never addressed; speech is answered only when
+        a wake phrase is present or we are inside the follow-up window.
+        """
+        import turn_policy as P
+        label = f"S{speaker}: {text}" if speaker else text
+        if not text.strip():
+            return
+        if P.is_non_speech(text):
+            self.commit.emit(index, f"[environment] {label}")
+            return
+        started = time.time()
+        in_window = P.turn_started_in_followup(started, self._followup_deadline)
+        hit = P._match_wake(text)
+        if hit is None and not in_window:
+            self.commit.emit(index, f"[overheard] {label}")
+            return
+        command = hit[1] if hit is not None else text
+        if hit is not None:
+            self._turns = 0
+        if not command:                       # wake with nothing after it
+            self._followup_deadline = time.time() + P.followup_window(turns=1)
+            self.commit.emit(index, f"[listening] {label}")
+            return
+        if P.closes_conversation(command):
+            self._followup_deadline = 0.0
+            self._turns = 0
+            self.commit.emit(index, f"{label}  -> Goodbye.")
+            return
+        self._turns += 1
+        self._followup_deadline = time.time() + P.followup_window(
+            turns=self._turns)
+        self.commit.emit(index, label)
 
     def run(self) -> None:
         try:
@@ -514,6 +555,7 @@ class OwnedAdapterWorker(QThread):
             sys.path.insert(0, str(gomni / "core"))
             sys.path.insert(0, str(gomni))
             import mlx_audio_streaming as mas
+            import turn_policy as P
             from node_registry import discover, verify_weights
         except Exception as exc:
             self.failed.emit(f"GemmaOmni runtime import: {exc}")
@@ -564,7 +606,7 @@ class OwnedAdapterWorker(QThread):
                 vad_backend="silero",
                 on_commit=lambda i, txt: None,
                 on_commit_tagged=lambda i, txt, spk:
-                    self.commit.emit(i, f"S{spk}: {txt}" if spk else txt))
+                    self._route(i, txt, spk))
             session.start()
             self.ready.emit()
             self.status.emit(
