@@ -80,3 +80,15 @@ speaks all three node kinds; `nodes/profiles.json` gained `agent-graph-v0`
 (the ten v0 nodes on, trained forge nodes off until they clear their
 gates). v1's superseded app layer is in `../_archive/`. One folder, one
 model program: forge trains → gate clears → graph mounts.
+
+
+## 2026-09-02 — the NN path IS the app now
+
+`--converse` defaults to `--semantic nn`: audio → whisper ENCODER → trained
+adapter → **Gemma decodes** — no text seam, no whisper decoder. Smoke-run
+on this machine: a 4.0 s utterance transcribed verbatim in 3.68 s
+(front-end 1.42 s, TTFT 1.67 s), `SMOKE-OK`. The v0 whisper-text node is
+relabeled `text_fallback_only` (`--semantic text`) and disabled in the
+`agent-graph-v0` profile; the trained node is enabled. The output side
+(reply text → Kokoro) remains the known cascade seam — that is the next
+trained replacement, per the whitepaper.

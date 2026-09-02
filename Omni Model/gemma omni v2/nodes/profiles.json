@@ -48,13 +48,13 @@
         "para-turn-state-v0",
         "para-wake-spotter-v0",
         "semantic-vision-v0",
-        "semantic-whisper-v0",
         "text-input-v0",
-        "tts-kokoro-v0"
+        "tts-kokoro-v0",
+        "stock-whisper-medium-stream-bargein-93h"
       ],
       "disabled": [
-        "stock-whisper-medium-stream-bargein-93h",
-        "stock-whisper-large-v3-stream-untrained"
+        "stock-whisper-large-v3-stream-untrained",
+        "semantic-whisper-v0"
       ]
     }
   }

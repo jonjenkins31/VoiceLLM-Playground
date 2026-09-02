@@ -11,12 +11,12 @@
   "produces": [
     "transcript_text"
   ],
-  "status": "offtheshelf_baseline",
+  "status": "text_fallback_only",
   "implementation": "runtime.py:build",
   "lineage": "voice-family-handcoded-v0",
   "config": {
     "model": "large-v3-turbo",
     "language": "en"
   },
-  "notes": "series channel; endpointed by para-turn-state. Replaced eventually by the v1 encoder+adapter node."
+  "notes": "FALLBACK ONLY (--semantic text). The omni semantic channel is stock-whisper-medium-stream-bargein-93h \u2014 encoder \u2192 trained adapter \u2192 Gemma, no text seam."
 }

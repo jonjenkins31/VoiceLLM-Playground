@@ -256,7 +256,20 @@ def is_garble(rec) -> bool:
     return rec.get("wpm", 0) > 550 and len(rec["text"].split()) >= 5
 
 
-def converse(mode: str, barge: str, with_vision: bool) -> int:
+def load_trained_semantic():
+    """The POINT of this folder: audio -> whisper ENCODER -> trained adapter
+    -> Gemma. No text seam, no whisper decoder. The v0 text path exists only
+    as an explicitly-labeled fallback."""
+    p = HERE / "nodes/stock-whisper-medium-stream-bargein-93h/runtime.py"
+    spec = importlib.util.spec_from_file_location("nn_semantic", p)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules["nn_semantic"] = m
+    spec.loader.exec_module(m)
+    return m.build()
+
+
+def converse(mode: str, barge: str, with_vision: bool,
+             semantic: str = "nn") -> int:
     """--converse half|full: a functioning agent on the v2 node graph.
     Turn-taking lives on the PARALLEL channel (eot_pressure endpoints,
     QbE wake), the duplex tiers and floor policy come from the verified
@@ -266,7 +279,16 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
     turn = load_node("para-turn-state-v0")
     wake = load_node("para-wake-spotter-v0")
     fuse = load_node("fusion-context-v0")
-    stt = load_node("semantic-whisper-v0")
+    if semantic == "nn":
+        print("[converse] semantic channel: TRAINED adapter path "
+              "(encoder→adapter→Gemma, no text seam)…", flush=True)
+        nn = load_trained_semantic()
+        stt = None
+    else:
+        print("[converse] semantic channel: TEXT FALLBACK (whisper decoder) "
+              "— not the omni path", flush=True)
+        nn = None
+        stt = load_node("semantic-whisper-v0")
     llm = load_node("llm-gemma-v0")
     tts = load_node("tts-kokoro-v0")
     txt = load_node("text-input-v0")
@@ -275,7 +297,10 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
     handler = vis.load(with_vision)
     llm.load(handler)
     tts.load()
-    stt.process(np.zeros(16000, np.float32), 0.0)      # warm whisper
+    if stt is not None:
+        stt.process(np.zeros(16000, np.float32), 0.0)  # warm whisper
+    else:
+        nn.transcribe(np.zeros(16000, np.float32))     # warm the NN path
 
     io = None
     monitor = None
@@ -375,7 +400,11 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
                                            .endswith("?") else 20.0)
 
     def on_utterance(audio, s_out, w_hit):
-        text = stt.process(audio, time.time())["text"]
+        if nn is not None:
+            text, _nn_metrics = nn.transcribe(
+                np.asarray(audio, np.float32).reshape(-1))
+        else:
+            text = stt.process(audio, time.time())["text"]
         if not text:
             return
         rec = fuse.process({"text": text, "speaker": s_out,
@@ -444,11 +473,13 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
             frames_src.stop()
         if io is not None:
             io.__exit__(None, None, None)
-        for nid, n in [("para-speaker-embed-v0", spk),
-                       ("para-turn-state-v0", turn),
-                       ("para-wake-spotter-v0", wake),
-                       ("fusion-context-v0", fuse),
-                       ("semantic-whisper-v0", stt)]:
+        stat_nodes = [("para-speaker-embed-v0", spk),
+                      ("para-turn-state-v0", turn),
+                      ("para-wake-spotter-v0", wake),
+                      ("fusion-context-v0", fuse)]
+        if stt is not None:
+            stat_nodes.append(("semantic-whisper-v0", stt))
+        for nid, n in stat_nodes:
             write_stats(nid, n)
     return 0
 
@@ -465,11 +496,15 @@ def main() -> int:
                     help="run the full agent on the node graph")
     ap.add_argument("--barge", choices=["stop", "continue"], default="stop")
     ap.add_argument("--vision", action="store_true")
+    ap.add_argument("--semantic", choices=["nn", "text"], default="nn",
+                    help="nn = the trained adapter path (DEFAULT — the point "
+                         "of this folder); text = whisper-decoder fallback")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
     if args.converse:
-        return converse(args.converse, args.barge, args.vision)
+        return converse(args.converse, args.barge, args.vision,
+                        args.semantic)
     if args.enroll:
         name, wav = args.enroll
         wk = load_node("para-wake-spotter-v0")

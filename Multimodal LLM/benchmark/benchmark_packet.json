@@ -1,0 +1,30 @@
+{
+  "benchmark": "gemma-multimodal-comparison-v1",
+  "cases_file": "cases.json",
+  "generated_assets": {
+    "red_square": {
+      "path": "assets/red_square.png",
+      "sha256": "a288dd934320425f85ed84183b9aebfdd60bc7406c3816bcbe3f9503249f508f"
+    },
+    "three_blue_circles": {
+      "path": "assets/three_blue_circles.png",
+      "sha256": "96cb95ac48a20976151d4a59f458c98007d8a9584a6a4cb177ea7bf495661477"
+    }
+  },
+  "result_contract": {
+    "required_per_case": [
+      "id",
+      "modality",
+      "response",
+      "error"
+    ],
+    "optional_per_case": [
+      "transcript",
+      "total_ms",
+      "first_audio_ms",
+      "audio_samples",
+      "audio_rate"
+    ],
+    "notes": "Set error to null on success. Times begin when the input is submitted."
+  }
+}

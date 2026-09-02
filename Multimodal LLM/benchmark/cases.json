@@ -1,0 +1,51 @@
+{
+  "benchmark": "gemma-multimodal-comparison-v1",
+  "version": 1,
+  "scoring": {
+    "primary": "task_accuracy",
+    "tie_breaker": "median_first_audio_ms",
+    "rule": "Compare latency only when task accuracy differs by at most one case."
+  },
+  "text": [
+    {"id": "text_math", "prompt": "What is 17 plus 28? Answer briefly.", "answer_groups": [["45", "forty five"]]},
+    {"id": "text_fact", "prompt": "What is the capital of Japan? Answer briefly.", "answer_groups": [["tokyo"]]},
+    {"id": "text_sequence", "prompt": "What number comes next: 2, 4, 8, 16? Answer briefly.", "answer_groups": [["32", "thirty two"]]},
+    {"id": "text_instruction", "prompt": "Reply with exactly these two words and nothing else: amber comet", "answer_groups": [["amber comet"]], "exact": "amber comet"}
+  ],
+  "memory": [
+    {
+      "id": "memory_two_facts",
+      "setup": "Remember these two facts for later: my project codename is Violet and its build number is 731. Reply only: remembered.",
+      "prompt": "What project codename and build number did I ask you to remember?",
+      "answer_groups": [["violet"], ["731", "seven hundred thirty one"]]
+    }
+  ],
+  "vision": [
+    {
+      "id": "vision_red_square",
+      "asset": "generated:red_square",
+      "prompt": "Identify the central shape and its color. Answer briefly.",
+      "answer_groups": [["red"], ["square"]]
+    },
+    {
+      "id": "vision_three_blue_circles",
+      "asset": "generated:three_blue_circles",
+      "prompt": "How many shapes are shown, what shape are they, and what color are they? Answer briefly.",
+      "answer_groups": [["3", "three"], ["blue"], ["circle", "circles"]]
+    }
+  ],
+  "spoken": [
+    {"id": "spoken_q00", "wav": "q00.wav", "transcript": "What is two plus two?", "answer_groups": [["4", "four"]]},
+    {"id": "spoken_q01", "wav": "q01.wav", "transcript": "What color is the sky?", "answer_groups": [["blue"]]},
+    {"id": "spoken_q02", "wav": "q02.wav", "transcript": "How many days in a week?", "answer_groups": [["7", "seven"]]},
+    {"id": "spoken_q03", "wav": "q03.wav", "transcript": "What is the capital of France?", "answer_groups": [["paris"]]},
+    {"id": "spoken_q04", "wav": "q04.wav", "transcript": "What is ten minus three?", "answer_groups": [["7", "seven"]]},
+    {"id": "spoken_q05", "wav": "q05.wav", "transcript": "How many legs does a spider have?", "answer_groups": [["8", "eight"]]},
+    {"id": "spoken_q06", "wav": "q06.wav", "transcript": "What is the largest planet?", "answer_groups": [["jupiter"]]},
+    {"id": "spoken_q07", "wav": "q07.wav", "transcript": "What is five times five?", "answer_groups": [["25", "twenty five"]]},
+    {"id": "spoken_q08", "wav": "q08.wav", "transcript": "What season comes after summer?", "answer_groups": [["autumn", "fall"]]},
+    {"id": "spoken_q09", "wav": "q09.wav", "transcript": "How many hours in a day?", "answer_groups": [["24", "twenty four"]]},
+    {"id": "spoken_q10", "wav": "q10.wav", "transcript": "What is the freezing point of water in Celsius?", "answer_groups": [["0", "zero"]]},
+    {"id": "spoken_q11", "wav": "q11.wav", "transcript": "Who wrote Romeo and Juliet?", "answer_groups": [["shakespeare"]]}
+  ]
+}
