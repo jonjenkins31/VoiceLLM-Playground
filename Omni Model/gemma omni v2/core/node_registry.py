@@ -36,7 +36,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-SUPPORTED_KINDS = frozenset({"jaeger_audio_node", "jaeger_neural_node"})
+SUPPORTED_KINDS = frozenset({"jaeger_audio_node", "jaeger_neural_node",
+                             "jaeger_agent_node"})
 REQUIRED_KEYS = {"schema_version", "kind", "id", "slot", "status",
                  "enabled_by_default", "implementation", "consumes", "produces"}
 # statuses that may not be enabled without an explicit opt-in

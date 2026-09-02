@@ -208,3 +208,9 @@ def _resample_to_mic_rate(audio_f32: np.ndarray) -> np.ndarray:
     return np.clip(resampled * 32767.0, -32768, 32767).astype(np.int16)
 
 
+
+
+def build(cfg=None):
+    """Registry entry point. The node exposes its classes; a session
+    constructs the device itself (pyaec is required only then)."""
+    return {"AudioIO": AudioIO, "BargeMonitor": BargeMonitor}

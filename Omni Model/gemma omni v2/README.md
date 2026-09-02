@@ -69,11 +69,14 @@ Beat-the-baseline gates live in WHITEPAPER.md — the trained heads replace
 the v0s row by row, never before clearing their number.
 
 
-## Relationship to `../gemma omni` (v1) — settled 2026-09-02
+## The forge lives here now — v1 dissolved 2026-09-02
 
-v1 is the MODEL FORGE, not a superseded version: it holds the only trained
-artifacts (21 GB checkpoints; the 3.136% WER / 81% barge-F1 node) and the
-training/eval machinery this whitepaper's Phases 1–3 run on. v2 is the
-agent graph. Forge trains → gate clears → graph mounts. Neither replaces
-the other; the superseded part of v1 (its app-layer framework) simply gets
-no further investment.
+Standalone and independent, per design: v1's entire model forge MIGRATED
+in — core/ (model internals + node registry), training/, eval/, tests/,
+docs/, research/, native_runtime/, the trained nodes (stream-bargein-93h:
+3.136% WER, 81% barge F1 — weight hashes verified post-move), checkpoints/
+(21 GB, gitignored), benchmark_results/, artifacts/. The registry now
+speaks all three node kinds; `nodes/profiles.json` gained `agent-graph-v0`
+(the ten v0 nodes on, trained forge nodes off until they clear their
+gates). v1's superseded app layer is in `../_archive/`. One folder, one
+model program: forge trains → gate clears → graph mounts.

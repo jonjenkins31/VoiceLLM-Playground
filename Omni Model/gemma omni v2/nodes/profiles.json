@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "default": "stream-bargein",
+  "profiles": {
+    "stream-bargein": {
+      "enabled": [
+        "stock-whisper-medium-stream-bargein-93h"
+      ],
+      "disabled": [
+        "stock-whisper-large-v3-stream-untrained",
+        "audio-duplex-io-v0",
+        "fusion-context-v0",
+        "llm-gemma-v0",
+        "para-speaker-embed-v0",
+        "para-turn-state-v0",
+        "para-wake-spotter-v0",
+        "semantic-vision-v0",
+        "semantic-whisper-v0",
+        "text-input-v0",
+        "tts-kokoro-v0"
+      ]
+    },
+    "encoder-bakeoff": {
+      "allow_rejected": true,
+      "enabled": [
+        "stock-whisper-large-v3-stream-untrained"
+      ],
+      "disabled": [
+        "stock-whisper-medium-stream-bargein-93h",
+        "audio-duplex-io-v0",
+        "fusion-context-v0",
+        "llm-gemma-v0",
+        "para-speaker-embed-v0",
+        "para-turn-state-v0",
+        "para-wake-spotter-v0",
+        "semantic-vision-v0",
+        "semantic-whisper-v0",
+        "text-input-v0",
+        "tts-kokoro-v0"
+      ]
+    },
+    "agent-graph-v0": {
+      "enabled": [
+        "audio-duplex-io-v0",
+        "fusion-context-v0",
+        "llm-gemma-v0",
+        "para-speaker-embed-v0",
+        "para-turn-state-v0",
+        "para-wake-spotter-v0",
+        "semantic-vision-v0",
+        "semantic-whisper-v0",
+        "text-input-v0",
+        "tts-kokoro-v0"
+      ],
+      "disabled": [
+        "stock-whisper-medium-stream-bargein-93h",
+        "stock-whisper-large-v3-stream-untrained"
+      ]
+    }
+  }
+}

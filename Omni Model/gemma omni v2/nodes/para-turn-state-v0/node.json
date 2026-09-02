@@ -3,7 +3,7 @@
   "kind": "jaeger_audio_node",
   "runtime": "turn_state_envelope_v0",
   "id": "para-turn-state-v0",
-  "slot": "para_perception",
+  "slot": "turn_state",
   "enabled_by_default": true,
   "consumes": [
     "pcm_f32_16khz_mono_30ms"
