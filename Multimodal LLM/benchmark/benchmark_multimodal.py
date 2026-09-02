@@ -418,7 +418,7 @@ def validate() -> int:
     packet = prepare_assets()
     assert len(packet["generated_assets"]) == 2
     for meta in packet["generated_assets"].values():
-        assert Path(meta["path"]).read_bytes().startswith(b"\x89PNG")
+        assert (HERE / meta["path"]).read_bytes().startswith(b"\x89PNG")
     demo = {"engine": "contract-demo", "load_ms": 1,
             "cases": [{"id": "text_math", "modality": "text",
                        "response": "45", "error": None,
@@ -456,8 +456,12 @@ def main() -> int:
     if args.command == "run":
         out = args.output or (RESULTS / f"gemma_{args.engine}_{args.suite}_{time.strftime('%Y%m%d_%H%M%S')}.json")
         result = run_engine(args.engine, args.suite, args.audio_dir, out)
-        print("\n" + report(result))
+        rendered = report(result)
+        report_path = out.with_suffix(".md")
+        report_path.write_text(rendered)
+        print("\n" + rendered)
         print(f"Raw result: {out}")
+        print(f"Summary: {report_path}")
         return 0 if result["summary"]["errors"] == 0 else 2
     if args.command == "score":
         text = report(_json(args.result))

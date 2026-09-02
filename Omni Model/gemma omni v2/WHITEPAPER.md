@@ -220,3 +220,31 @@ The trained V2 ships only when it clears ALL of:
 Until a trained head clears its row, the v0 (hand-coded, cascade-verified)
 holds the slot. That is the whole method: the scaffold converses today,
 and every seam has a yardstick bolted to it.
+
+
+## Addendum 2026-09-02 (later) — the pipeline collapses to ONE model
+
+Probed live (nn_reply_probe, 5/5): the frozen Gemma that receives the
+adapter's audio embeddings FOLLOWS INSTRUCTIONS about them. With a
+system prompt + rolling history around the audio marker, one generation
+emits `HEARD: <verbatim transcript>` + `REPLY: <answer>` — transcript for
+the guards, answer for the mouth, no second model, no input text seam.
+
+Measured, same machine, warm turns:
+
+| path | models | per-turn | TTFT |
+|---|---|---|---|
+| cascade (transcribe → GGUF Gemma → reply) | 2 Gemmas | ~5.5 s | — |
+| **direct reply (`--reply nn`, default)** | **1 Gemma** | **1.4–1.6 s** | **0.44 s** |
+
+Memory works through the audio path (name recall PASS), arithmetic PASS,
+format compliance 3/3. `--converse` now defaults to semantic=nn +
+reply=nn: the second Gemma loads lazily only for typed/image turns.
+Gating is paralinguistic-first (QbE wake / follow-up window); text guards
+run on HEARD post-generation and may discard a reply — one wasted
+generation per guard trip, the honest cost of understanding without text.
+
+Remaining text seam in the entire app: reply text → Kokoro. That is the
+output decoder the forge trains next — and with TTFT at 0.44 s, the
+first-audio gate (<2.0 s; MiniCPM 1.6 s) is now expected to fall to the
+TTS handoff, not the understanding path.

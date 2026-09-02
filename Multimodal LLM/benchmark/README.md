@@ -20,6 +20,26 @@ does not need to import Gemma's implementation.
 Accuracy is primary. Compare latency only when systems differ by no more than
 one correct case; a fast wrong response is not a win.
 
+## Included reference run — 2026-09-02
+
+Both implementations completed the full suite on the same Apple M1 Max host:
+
+| Result | Modular | Canonical single file |
+|---|---:|---:|
+| Correct | 19/19 | 19/19 |
+| Spoken-input WER | 2.90% | 2.90% |
+| Audio-output coverage | 100% | 100% |
+| Model load | 15.70 s | 15.84 s |
+| Median spoken first audio after endpoint | 1.843 s | 1.837 s |
+
+The raw modular baseline is
+`results/gemma_modular_full_20260902_150308.json`; its short report is the
+same filename with `.md`. The canonical result is
+`results/gemma_single_full_20260902_150438.json`, and
+`results/single_vs_modular_20260902.md` records the parity comparison. This is
+one generative run, not a confidence interval; use three repetitions for a
+publishable comparison.
+
 ## Run the Gemma modular baseline
 
 From the repository root:
@@ -39,6 +59,13 @@ The runner uses `audio_mode=plain` and `play=False`: it synthesizes all output
 but does not send it to speakers. Spoken cases enter immediately after the
 fixed WAV endpoint, so measured latency begins at end-of-turn and is not
 distorted by real-time playback of the input fixture.
+
+This suite measures semantic multimodal behavior, STT, TTS availability, and
+post-endpoint latency. It deliberately bypasses wake/VAD and does **not** grade
+live-device AEC, barge-in, duplex overlap, TTS intelligibility, naturalness, or
+speaker similarity. The two generated images are deterministic contract
+checks, not a broad VQA dataset. Keep those surfaces in a separate live/sim
+benchmark instead of blending incomparable metrics into this score.
 
 ## Give this to the other agent
 

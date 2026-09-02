@@ -210,6 +210,14 @@ def selftest() -> int:
     ok(rec["wpm"] == 120.0 and rec["energy_db"] == -20.0,
        "fusion carries wpm+energy so guards run on graph evidence")
 
+    h, rp = parse_heard_reply(
+        "HEARD: what time is it\nREPLY: It is ten o'clock.")
+    ok(h == "what time is it" and rp == "It is ten o'clock.",
+       "one generation carries transcript AND answer")
+    h2, rp2 = parse_heard_reply("just an answer with no format")
+    ok(h2 == "" and rp2 == "just an answer with no format",
+       "format miss degrades to reply-only, never crashes")
+
     for good, what in checks:
         print(f"  {'PASS' if good else 'FAIL'}  {what}")
     bad = sum(1 for g, _ in checks if not g)
@@ -224,6 +232,26 @@ WAKE_NAMES = ("whisper", "jaeger", "assistant", "computer", "google",
               "yeager", "yager", "jager", "wisper")
 _DISMISS = ("goodbye", "good bye", "bye", "that's all", "thats all",
             "stop listening", "go to sleep", "never mind", "nevermind")
+NN_SYSTEM = ("You are a helpful voice assistant. The user's message arrives "
+             "as speech. Reply with EXACTLY two lines:\n"
+             "HEARD: <verbatim transcription of the speech>\n"
+             "REPLY: <your answer in one or two short conversational "
+             "sentences>")
+
+
+def parse_heard_reply(raw: str) -> tuple[str, str]:
+    """One generation carries transcript AND answer (probed 2026-09-02:
+    5/5, warm turns 1.4–1.6 s vs ~5.5 s for the two-model cascade)."""
+    heard, reply = "", raw.strip()
+    for ln in raw.splitlines():
+        t = ln.strip()
+        if t.upper().startswith("HEARD:"):
+            heard = t.split(":", 1)[1].strip()
+        elif t.upper().startswith("REPLY:"):
+            reply = t.split(":", 1)[1].strip()
+    return heard, reply
+
+
 SYSTEM_PROMPT = ("You are a helpful voice assistant. Answer in 1-2 short "
                  "sentences of plain conversational English. No markdown, "
                  "no lists. Each user message may begin with one bracketed "
@@ -269,7 +297,7 @@ def load_trained_semantic():
 
 
 def converse(mode: str, barge: str, with_vision: bool,
-             semantic: str = "nn") -> int:
+             semantic: str = "nn", reply_mode: str = "nn") -> int:
     """--converse half|full: a functioning agent on the v2 node graph.
     Turn-taking lives on the PARALLEL channel (eot_pressure endpoints,
     QbE wake), the duplex tiers and floor policy come from the verified
@@ -289,13 +317,23 @@ def converse(mode: str, barge: str, with_vision: bool,
               "— not the omni path", flush=True)
         nn = None
         stt = load_node("semantic-whisper-v0")
-    llm = load_node("llm-gemma-v0")
+    llm = None                     # loaded LAZILY: nn-reply voice turns
+                                   # never need the second Gemma (~5 GB);
+                                   # typed/image turns load it on first use
+
+    def get_llm():
+        nonlocal llm
+        if llm is None:
+            llm = load_node("llm-gemma-v0")
+            llm.load(vis.handler)
+        return llm
     tts = load_node("tts-kokoro-v0")
     txt = load_node("text-input-v0")
     vis = load_node("semantic-vision-v0")
 
-    handler = vis.load(with_vision)
-    llm.load(handler)
+    vis.load(with_vision)
+    if reply_mode != "nn" or semantic != "nn":
+        get_llm()
     tts.load()
     if stt is not None:
         stt.process(np.zeros(16000, np.float32), 0.0)  # warm whisper
@@ -390,8 +428,8 @@ def converse(mode: str, barge: str, with_vision: bool,
     def respond(user_text, rec, image):
         line = (rec["context_line"] + "\n" + user_text) if rec else user_text
         content = vis.content(line, image)
-        reply = llm.answer(content, SYSTEM_PROMPT)
-        llm.remember(user_text, reply)
+        reply = get_llm().answer(content, SYSTEM_PROMPT)
+        get_llm().remember(user_text, reply)
         print(f"  ⏵ agent: {reply}", flush=True)
         finished = speak(reply)
         if not finished:
@@ -399,7 +437,54 @@ def converse(mode: str, barge: str, with_vision: bool,
         state["followup"] = time.time() + (32.0 if reply.rstrip()
                                            .endswith("?") else 20.0)
 
+    nn_hist: list = []
+
+    def on_utterance_nn_reply(audio, s_out, w_hit):
+        """THE OMNI PATH: one model, one generation — audio embeddings in,
+        transcript + answer out. Paralinguistic gating first (QbE wake /
+        window); text guards run on HEARD afterwards and can discard the
+        reply (a guard trip costs one wasted generation, measured rare)."""
+        in_win = time.time() < state["followup"]
+        if not in_win and w_hit is None and wake.templates:
+            return                        # QbE-gated: not addressed
+        raw, met = nn.respond(np.asarray(audio, np.float32).reshape(-1),
+                              system=NN_SYSTEM, history=nn_hist,
+                              max_tokens=140)
+        heard, reply = parse_heard_reply(raw)
+        rec = fuse.process({"text": heard, "speaker": s_out,
+                            "turn": {"in_turn": False, "turn_ended": True},
+                            "wake": w_hit,
+                            "duration_s": len(audio) / 16000.0}, time.time())
+        print(f"  {rec['context_line']}  {heard}"
+              f"   [nn {met['total_s']:.2f}s ttft {met['ttft_s']:.2f}s]",
+              flush=True)
+        if is_garble(rec):
+            print(f"  [garble dropped] {heard[:60]}", flush=True)
+            return
+        hit = w_hit or text_wake(heard)
+        if hit is None and not in_win:
+            return                        # overheard; reply discarded
+        if not rec["complete"] and hit is None:
+            state["hold"] = {"text": heard, "rec": rec,
+                             "deadline": time.time() + 8.0}
+            print("  [holding — finish your thought]", flush=True)
+            return
+        nn_hist.append({"role": "user", "content": heard or "[speech]"})
+        nn_hist.append({"role": "assistant", "content": reply})
+        del nn_hist[:-16]
+        print(f"  ⏵ agent: {reply}", flush=True)
+        speak(reply)
+        if is_dismissal(heard):
+            state["followup"] = 0.0
+            nn_hist.clear()
+            print("  [conversation closed]", flush=True)
+            return
+        state["followup"] = time.time() + (32.0 if reply.rstrip()
+                                           .endswith("?") else 20.0)
+
     def on_utterance(audio, s_out, w_hit):
+        if nn is not None and reply_mode == "nn":
+            return on_utterance_nn_reply(audio, s_out, w_hit)
         if nn is not None:
             text, _nn_metrics = nn.transcribe(
                 np.asarray(audio, np.float32).reshape(-1))
@@ -496,6 +581,11 @@ def main() -> int:
                     help="run the full agent on the node graph")
     ap.add_argument("--barge", choices=["stop", "continue"], default="stop")
     ap.add_argument("--vision", action="store_true")
+    ap.add_argument("--reply", choices=["nn", "cascade"], default="nn",
+                    help="nn = the SAME Gemma answers the audio embeddings "
+                         "directly, one generation (probed: 1.4–1.6 s warm "
+                         "vs ~5.5 s cascade); cascade = transcript -> "
+                         "second Gemma")
     ap.add_argument("--semantic", choices=["nn", "text"], default="nn",
                     help="nn = the trained adapter path (DEFAULT — the point "
                          "of this folder); text = whisper-decoder fallback")
@@ -504,7 +594,7 @@ def main() -> int:
         return selftest()
     if args.converse:
         return converse(args.converse, args.barge, args.vision,
-                        args.semantic)
+                        args.semantic, args.reply)
     if args.enroll:
         name, wav = args.enroll
         wk = load_node("para-wake-spotter-v0")

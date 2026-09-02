@@ -478,6 +478,38 @@ class MlxGemmaAudioTranscriber:
         for stream in (mx.new_stream(mx.cpu), mx.new_stream(mx.gpu)):
             mx.set_default_stream(stream)
 
+    def respond(self, waveform: np.ndarray, system: str | None = None,
+                history: tuple | list = (),
+                max_tokens: int | None = None
+                ) -> tuple[str, dict[str, float | int]]:
+        """DIRECT REPLY from audio embeddings — the same frozen Gemma that
+        receives the adapter output ANSWERS it; understanding never passes
+        through text. The template around the audio marker becomes
+        system + history + audio-user-turn instead of the bare transcription
+        wrapper. Experimental and MEASURED, never assumed: the adapter was
+        distilled toward transcription. Reuses transcribe()'s generation
+        path verbatim by swapping the cached prompt ids (single-owner-thread
+        contract already enforced there)."""
+        msgs = ([{"role": "system", "content": system}] if system else [])
+        msgs += list(history)
+        msgs += [{"role": "user", "content": AUDIO_MARKER}]
+        rendered = self.tokenizer.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True)
+        if AUDIO_MARKER not in rendered:
+            raise RuntimeError("chat template discarded the audio marker")
+        prefix, suffix = rendered.split(AUDIO_MARKER, 1)
+        saved = (self.prefix_ids, self.suffix_ids, self.max_tokens)
+        try:
+            self.prefix_ids = self.tokenizer.encode(
+                prefix, add_special_tokens=False)
+            self.suffix_ids = self.tokenizer.encode(
+                suffix, add_special_tokens=False)
+            if max_tokens:
+                self.max_tokens = max_tokens
+            return self.transcribe(waveform)
+        finally:
+            (self.prefix_ids, self.suffix_ids, self.max_tokens) = saved
+
     def transcribe(self, waveform: np.ndarray) -> tuple[str, dict[str, float | int]]:
         import mlx.core as mx
         from mlx_lm.generate import generate_step

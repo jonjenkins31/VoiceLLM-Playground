@@ -5,6 +5,12 @@
   "suite": "full",
   "created_at": "2026-09-02T15:03:56-0700",
   "load_ms": 15698.95,
+  "configuration": {
+    "audio_mode": "plain",
+    "play": false,
+    "temperature": 0.7,
+    "max_tokens": 160
+  },
   "cases": [
     {
       "id": "text_math",
@@ -237,7 +243,8 @@
   ],
   "environment": {
     "python": "3.11.9",
-    "platform": "darwin"
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64"
   },
   "summary": {
     "correct": 19,

@@ -1,0 +1,287 @@
+{
+  "schema": "multimodal-agent-result-v1",
+  "benchmark": "gemma-multimodal-comparison-v1",
+  "engine": "gemma-single",
+  "suite": "full",
+  "created_at": "2026-09-02T15:05:26-0700",
+  "load_ms": 15843.23,
+  "cases": [
+    {
+      "id": "text_math",
+      "modality": "text",
+      "response": "Seventeen plus twenty-eight equals forty-five.",
+      "transcript": null,
+      "total_ms": 1158.69,
+      "first_audio_ms": 1158.61,
+      "audio_samples": 76200,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "text_fact",
+      "modality": "text",
+      "response": "The capital of Japan is Tokyo.",
+      "transcript": null,
+      "total_ms": 995.29,
+      "first_audio_ms": 995.22,
+      "audio_samples": 62400,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "text_sequence",
+      "modality": "text",
+      "response": "The next number in the sequence is 32. Each number is double the one before it.",
+      "transcript": null,
+      "total_ms": 1387.68,
+      "first_audio_ms": 1387.63,
+      "audio_samples": 130200,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "text_instruction",
+      "modality": "text",
+      "response": "amber comet",
+      "transcript": null,
+      "total_ms": 764.24,
+      "first_audio_ms": 764.14,
+      "audio_samples": 39000,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "memory_two_facts",
+      "modality": "memory",
+      "response": "Your project codename is Violet and the build number is 731.",
+      "transcript": null,
+      "total_ms": 1512.43,
+      "first_audio_ms": 1512.36,
+      "audio_samples": 125400,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "vision_red_square",
+      "modality": "vision",
+      "response": "The central shape is a square, and its color is red.",
+      "transcript": null,
+      "total_ms": 1390.98,
+      "first_audio_ms": 1390.93,
+      "audio_samples": 85800,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "vision_three_blue_circles",
+      "modality": "vision",
+      "response": "There are three circles shown, and they are blue.",
+      "transcript": null,
+      "total_ms": 1938.26,
+      "first_audio_ms": 1938.09,
+      "audio_samples": 70200,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q00",
+      "modality": "spoken",
+      "response": "Two plus two equals four.",
+      "transcript": "What is 2 plus 2?",
+      "total_ms": 2542.24,
+      "first_audio_ms": 2542.14,
+      "audio_samples": 52200,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q01",
+      "modality": "spoken",
+      "response": "The sky usually appears blue on a clear day. However, it can look white or gray when it is cloudy.",
+      "transcript": "What color is the sky?",
+      "total_ms": 1924.32,
+      "first_audio_ms": 1924.27,
+      "audio_samples": 159600,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q02",
+      "modality": "spoken",
+      "response": "There are seven days in a week. Those days are Sunday through Saturday.",
+      "transcript": "How many days in a week?",
+      "total_ms": 1662.05,
+      "first_audio_ms": 1662.01,
+      "audio_samples": 107400,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q03",
+      "modality": "spoken",
+      "response": "The capital of France is Paris. It is a very famous city known for its art and landmarks.",
+      "transcript": "What is the capital of France?",
+      "total_ms": 1936.74,
+      "first_audio_ms": 1936.69,
+      "audio_samples": 142200,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q04",
+      "modality": "spoken",
+      "response": "Ten minus three is seven.",
+      "transcript": "What is 10 minus 3?",
+      "total_ms": 1237.01,
+      "first_audio_ms": 1236.98,
+      "audio_samples": 50400,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q05",
+      "modality": "spoken",
+      "response": "A spider has eight legs. They are arachnids, not insects.",
+      "transcript": "How many legs does a spider have?",
+      "total_ms": 1531.67,
+      "first_audio_ms": 1531.64,
+      "audio_samples": 98400,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q06",
+      "modality": "spoken",
+      "response": "Jupiter is the largest planet in our solar system. It is much bigger than all the other planets combined.",
+      "transcript": "What is the largest planet?",
+      "total_ms": 1877.91,
+      "first_audio_ms": 1877.87,
+      "audio_samples": 157800,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q07",
+      "modality": "spoken",
+      "response": "Five times five equals twenty-five.",
+      "transcript": "What is 5 times 5?",
+      "total_ms": 1328.98,
+      "first_audio_ms": 1328.95,
+      "audio_samples": 67800,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q08",
+      "modality": "spoken",
+      "response": "Autumn comes after summer. It's also sometimes called fall.",
+      "transcript": "What season comes after summer?",
+      "total_ms": 1451.73,
+      "first_audio_ms": 1451.7,
+      "audio_samples": 94800,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q09",
+      "modality": "spoken",
+      "response": "There are twenty-four hours in a day. That's how we measure the time period between one day and the next.",
+      "transcript": "How many hours in a day?",
+      "total_ms": 2030.71,
+      "first_audio_ms": 2030.67,
+      "audio_samples": 149400,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q10",
+      "modality": "spoken",
+      "response": "The freezing point of water is zero degrees Celsius or thirty-two degrees Fahrenheit.",
+      "transcript": "What is the freezing point of water?",
+      "total_ms": 1796.71,
+      "first_audio_ms": 1796.67,
+      "audio_samples": 138000,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "spoken_q11",
+      "modality": "spoken",
+      "response": "William Shakespeare wrote Romeo and Juliet. It is considered one of the greatest plays ever written.",
+      "transcript": "who wrote Romeo and Juliet.",
+      "total_ms": 1886.46,
+      "first_audio_ms": 1886.42,
+      "audio_samples": 157200,
+      "audio_rate": 24000,
+      "error": null,
+      "correct": true
+    }
+  ],
+  "configuration": {
+    "audio_mode": "plain",
+    "play": false,
+    "temperature": 0.7,
+    "max_tokens": 160
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "summary": {
+    "correct": 19,
+    "n": 19,
+    "task_accuracy": 1.0,
+    "errors": 0,
+    "audio_output_coverage": 1.0,
+    "spoken_wer": 0.029,
+    "by_modality": {
+      "text": {
+        "correct": 4,
+        "n": 4,
+        "accuracy": 1.0,
+        "median_first_audio_ms": 1076.91,
+        "median_total_ms": 1076.99
+      },
+      "memory": {
+        "correct": 1,
+        "n": 1,
+        "accuracy": 1.0,
+        "median_first_audio_ms": 1512.36,
+        "median_total_ms": 1512.43
+      },
+      "vision": {
+        "correct": 2,
+        "n": 2,
+        "accuracy": 1.0,
+        "median_first_audio_ms": 1664.51,
+        "median_total_ms": 1664.62
+      },
+      "spoken": {
+        "correct": 12,
+        "n": 12,
+        "accuracy": 1.0,
+        "median_first_audio_ms": 1837.27,
+        "median_total_ms": 1837.31
+      }
+    }
+  }
+}

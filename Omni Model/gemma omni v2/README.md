@@ -92,3 +92,12 @@ relabeled `text_fallback_only` (`--semantic text`) and disabled in the
 `agent-graph-v0` profile; the trained node is enabled. The output side
 (reply text → Kokoro) remains the known cascade seam — that is the next
 trained replacement, per the whitepaper.
+
+
+## 2026-09-02 (later) — one Gemma, direct reply
+
+`--converse` now defaults to `--reply nn`: the SAME model that receives
+the audio embeddings answers them in one generation (HEARD + REPLY),
+probed at 1.4–1.6 s warm turns / 0.44 s TTFT vs ~5.5 s for the two-Gemma
+cascade. The GGUF Gemma loads lazily only for typed/image turns. The only
+text seam left is reply → Kokoro.
