@@ -1,4 +1,14 @@
-# gemmaomni
+# gemmaomni — THE MODEL FORGE (role clarified 2026-09-02)
+
+Reviewed against v2: NOT superseded — different layer. This folder trains
+and evaluates nodes (the 21 GB of checkpoints, the trained
+stream-bargein-93h node at 3.136% WER / 81% barge F1, the training and
+eval stacks); `../gemma omni v2` is the AGENT GRAPH that mounts them. The
+one thing v2 does supersede is this folder's framework thesis (context in
+the adapter, behind Whisper) — build no new app surface here. The
+pipeline: forge trains a head → it clears its gate (v2 WHITEPAPER) → the
+graph mounts it in place of a v0.
+
 
 A Qwen-free omni audio model: stock Whisper encoder (frozen) → an adapter we
 own and train → Gemma-4 E4B (frozen). MiniCPM-o is a conceptual reference

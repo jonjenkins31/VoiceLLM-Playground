@@ -67,3 +67,13 @@ guards), llm-gemma, tts-kokoro, and the 48 kHz AEC duplex device.
 
 Beat-the-baseline gates live in WHITEPAPER.md — the trained heads replace
 the v0s row by row, never before clearing their number.
+
+
+## Relationship to `../gemma omni` (v1) — settled 2026-09-02
+
+v1 is the MODEL FORGE, not a superseded version: it holds the only trained
+artifacts (21 GB checkpoints; the 3.136% WER / 81% barge-F1 node) and the
+training/eval machinery this whitepaper's Phases 1–3 run on. v2 is the
+agent graph. Forge trains → gate clears → graph mounts. Neither replaces
+the other; the superseded part of v1 (its app-layer framework) simply gets
+no further investment.
