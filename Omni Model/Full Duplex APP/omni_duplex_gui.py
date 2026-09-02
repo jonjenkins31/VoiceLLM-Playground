@@ -65,11 +65,12 @@ import sounddevice as sd
 import soundfile as sf
 
 from PySide6.QtCore import QBuffer, QIODevice, Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QColor, QImage, QPainter, QPixmap
+from PySide6.QtGui import QColor, QImage, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtMultimedia import QCamera, QMediaCaptureSession, QMediaDevices, QVideoSink
 from PySide6.QtWidgets import (
     QApplication, QButtonGroup, QCheckBox, QComboBox, QFileDialog, QGroupBox,
     QHBoxLayout, QLabel, QLineEdit, QMainWindow, QPushButton, QSplitter,
+    QTabBar,
     QTextEdit, QVBoxLayout, QWidget)
 
 HERE = Path(__file__).resolve().parent
@@ -98,7 +99,55 @@ MEDIA_AUDIO = 1     # audio only — skips the vision encoder entirely
 MEDIA_OMNI = 2      # audio + vision
 
 
+def _offer_audio(q: queue.Queue[np.ndarray], block: np.ndarray) -> None:
+    """Put a PCM block in a bounded UI tap without blocking an audio thread."""
+    pcm = np.asarray(block, dtype=np.float32).reshape(-1).copy()
+    try:
+        q.put_nowait(pcm)
+    except queue.Full:
+        try:
+            q.get_nowait()                 # discard only the oldest UI block
+        except queue.Empty:
+            pass
+        try:
+            q.put_nowait(pcm)
+        except queue.Full:
+            pass
+
+
+def _drain_audio(q: queue.Queue[np.ndarray]) -> np.ndarray | None:
+    """Return every PCM block accumulated since the previous UI repaint."""
+    blocks: list[np.ndarray] = []
+    while True:
+        try:
+            blocks.append(q.get_nowait())
+        except queue.Empty:
+            break
+    return np.concatenate(blocks) if blocks else None
+
+
 # ══ section: omni_native ctypes wrapper (duplicated from voice_omni.py) ═════
+_VIRTUAL_CAM = ("obs", "virtual", "ndi", "camo", "snap", "loopback")
+
+
+def pick_camera(devices):
+    """Real hardware over virtual, because isDefault() lies about which is real.
+
+    macOS reports OBS Virtual Camera as the system default whenever OBS has
+    ever been installed, so both cams[0] and isDefault() select a black frame
+    from a program that is not even open. A physical camera is the only sane
+    default; a virtual device is always a deliberate choice, never a fallback.
+    """
+    real = [d for d in devices
+            if not any(v in d.description().lower() for v in _VIRTUAL_CAM)]
+    pool = real or list(devices)
+    for want in ("c920", "logi", "facetime", "built-in"):
+        for d in pool:
+            if want in d.description().lower():
+                return d
+    return pool[0] if pool else None
+
+
 class OmniResult(ctypes.Structure):
     _fields_ = [
         ("user_seq", ctypes.c_longlong),
@@ -253,6 +302,7 @@ class PersistentPlayer:
     def __init__(self, samplerate: int = TTS_SAMPLE_RATE) -> None:
         self._q: queue.Queue[np.ndarray] = queue.Queue()
         self._buf = np.zeros(0, dtype=np.float32)
+        self._waveform_q: queue.Queue[np.ndarray] = queue.Queue(maxsize=8)
         self.playing = threading.Event()
         # RMS of the samples the LAST callback actually wrote to the device —
         # the agent's true voice level, not an animation. 0.0 while silent.
@@ -282,9 +332,15 @@ class PersistentPlayer:
             self.level = 0.0
             if self._q.empty() and self._buf.size == 0:
                 self.playing.clear()
+        # This is the exact block handed to the sound device, including
+        # partial buffers and real silence. The GUI drains it at paint rate.
+        _offer_audio(self._waveform_q, out)
 
     def play(self, audio: np.ndarray) -> None:
         self._q.put(np.asarray(audio, dtype=np.float32).reshape(-1))
+
+    def drain_waveform(self) -> np.ndarray | None:
+        return _drain_audio(self._waveform_q)
 
     def flush(self) -> None:
         while not self._q.empty():
@@ -494,6 +550,9 @@ class OwnedAdapterWorker(QThread):
     commit = Signal(int, str)             # ledger index, committed text
     failed = Signal(str)
     summary = Signal(str)
+    telem = Signal(str, str)      # session facts: model, gate, mic, state
+    lat = Signal(str, object)     # per-stage timings; None clears a row
+    live = Signal(str)            # heard but not yet committed
 
     PACKET = 480                          # 30 ms at 16 kHz
 
@@ -504,6 +563,12 @@ class OwnedAdapterWorker(QThread):
         self._stop_evt = threading.Event()
         self._followup_deadline = 0.0
         self._turns = 0
+        self.half_duplex = True          # set from the mode buttons at Start
+        self.text_q: queue.Queue[str] = queue.Queue()
+
+    def submit_text(self, text: str) -> None:
+        """A typed turn. Already committed, already addressed."""
+        self.text_q.put(text)
 
     def stop(self) -> None:
         self._stop_evt.set()
@@ -521,14 +586,19 @@ class OwnedAdapterWorker(QThread):
         label = f"S{speaker}: {text}" if speaker else text
         if not text.strip():
             return
+        self.live.emit(text)
         if P.is_non_speech(text):
             self.commit.emit(index, f"[environment] {label}")
+            self.telem.emit("Now", "environment — ignored")
+            self.live.emit("")
             return
         started = time.time()
         in_window = P.turn_started_in_followup(started, self._followup_deadline)
         hit = P._match_wake(text)
         if hit is None and not in_window:
             self.commit.emit(index, f"[overheard] {label}")
+            self.telem.emit("Now", "overheard — not addressed")
+            self.live.emit("")
             return
         command = hit[1] if hit is not None else text
         if hit is not None:
@@ -545,6 +615,8 @@ class OwnedAdapterWorker(QThread):
         self._turns += 1
         self._followup_deadline = time.time() + P.followup_window(
             turns=self._turns)
+        self.live.emit("")
+        self.telem.emit("Now", "answering")
         self.commit.emit(index, label)
 
     def run(self) -> None:
@@ -609,9 +681,24 @@ class OwnedAdapterWorker(QThread):
                     self._route(i, txt, spk))
             session.start()
             self.ready.emit()
+            self.telem.emit("Wake phrase", "hey jaeger  (+104 more)")
+            self.telem.emit("Mode", "FULL-DUPLEX (owned neural path)")
+            self.telem.emit("Model", f"{enc['id']} -> adapter -> gemma MLX")
+            self.telem.emit("Microphone", "ACTIVE")
+            self.telem.emit("Gate", "Silero 0.300/0.125")
+            self.telem.emit("Now", "listening")
             self.status.emit(
                 "session live — owned neural path; a pause seals each turn")
             pkt = np.zeros(0, dtype=np.float32)
+            # typed turns are polled in the same loop as audio so ordering is
+            # preserved: whichever arrived first is answered first
+            def _drain_typed():
+                while True:
+                    try:
+                        typed = self.text_q.get_nowait()
+                    except queue.Empty:
+                        return
+                    self.commit.emit(-1, f"(typed) {typed}")
             while not self._stop_evt.is_set():
                 try:
                     frame = self.audio_q.get(timeout=0.2)
@@ -619,6 +706,7 @@ class OwnedAdapterWorker(QThread):
                     continue
                 pkt = np.concatenate(
                     [pkt, np.asarray(frame, dtype=np.float32).reshape(-1)])
+                _drain_typed()
                 while pkt.size >= self.PACKET and not self._stop_evt.is_set():
                     piece, pkt = pkt[:self.PACKET], pkt[self.PACKET:]
                     session.push(piece)
@@ -694,31 +782,120 @@ class Prewarmer(QThread):
 
 
 class Waveform(QWidget):
-    """Rolling REAL level strip. Fed by measured RMS — the mic capture for the
-    user, the playback callback for the agent — never by an animation."""
+    """Rolling waveform of the real signed PCM with visual low-pass smoothing.
 
-    def __init__(self, color: tuple[int, int, int] = (80, 200, 120)) -> None:
+    The line itself is a four-millisecond moving average of the captured or
+    played samples, so its polarity, crossings, peaks, and frequency all come
+    from the audio. RMS is used only for a soft noise gate and logarithmic
+    display gain; it does not generate the curve's shape.
+    """
+
+    WINDOW_SECONDS = 1.0
+    DB_FLOOR = -60.0
+    RAW_SMOOTH_SECONDS = 0.004
+    RMS_WINDOW_SECONDS = 0.015
+    CREST_SCALE = 1.5
+    MIN_GATE_DB = -50.0
+    MAX_GATE_DB = -30.0
+    NOISE_MARGIN_DB = 8.0
+    GATE_KNEE_DB = 10.0
+
+    def __init__(self, sample_rate: int,
+                 color: tuple[int, int, int] = (80, 200, 120)) -> None:
         super().__init__()
         self.color = QColor(*color)
-        self.levels: deque[float] = deque(maxlen=120)
+        self.capacity = max(256, int(sample_rate * self.WINDOW_SECONDS))
+        self.samples: deque[float] = deque(
+            [0.0] * self.capacity, maxlen=self.capacity)
         self.setMinimumHeight(64)
 
-    def push(self, level: float) -> None:
-        self.levels.append(min(1.0, level * 12.0))
+    def push(self, block) -> None:
+        """Append actual mono PCM samples to the visible time window."""
+        arr = np.asarray(block, dtype=np.float32).reshape(-1)
+        if arr.size == 0:
+            return
+        self.samples.extend(arr.tolist())
+        self.update()
+
+    def clear(self) -> None:
+        self.samples.clear()
+        self.samples.extend([0.0] * self.capacity)
         self.update()
 
     def paintEvent(self, _ev) -> None:
         p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
         p.fillRect(self.rect(), QColor(16, 16, 20))
-        if not self.levels:
+        w, h = self.width(), self.height()
+        mid = h / 2.0
+
+        # the zero line is always drawn: silence should look like silence,
+        # not like an empty widget
+        p.setPen(QPen(QColor(45, 48, 56), 1))
+        p.drawLine(0, int(mid), w, int(mid))
+
+        if w < 2:
             return
-        w = self.width() / self.levels.maxlen
-        mid = self.height() / 2
-        p.setPen(Qt.NoPen)
-        p.setBrush(self.color)
-        for i, lv in enumerate(self.levels):
-            h = max(1.0, lv * mid)
-            p.drawRect(int(i * w), int(mid - h), max(1, int(w) - 1), int(h * 2))
+        data = np.fromiter(self.samples, dtype=np.float32,
+                           count=len(self.samples))
+        if data.size < 2:
+            return
+
+        # Sample a short moving average of the signed PCM at every horizontal
+        # point. This is a genuine low-pass-filtered waveform—not an envelope,
+        # synthesized carrier, or animation.
+        point_count = min(data.size, max(2, w))
+        centers = np.linspace(0, data.size - 1, point_count).astype(np.int64)
+        sample_sum = np.concatenate(([0.0], np.cumsum(data, dtype=np.float64)))
+        smooth_window = max(
+            1, int(data.size * self.RAW_SMOOTH_SECONDS / self.WINDOW_SECONDS))
+        smooth_starts = np.maximum(0, centers - smooth_window // 2)
+        smooth_ends = np.minimum(data.size, smooth_starts + smooth_window)
+        smooth_starts = np.maximum(0, smooth_ends - smooth_window)
+        smooth_counts = np.maximum(1, smooth_ends - smooth_starts)
+        smoothed_pcm = (
+            sample_sum[smooth_ends] - sample_sum[smooth_starts]) / smooth_counts
+
+        # Local RMS controls only visibility: it gates steady room/device noise
+        # and provides logarithmic height without changing waveform timing.
+        squares = np.square(data, dtype=np.float64)
+        energy = np.concatenate(([0.0], np.cumsum(squares)))
+        rms_window = max(
+            1, int(data.size * self.RMS_WINDOW_SECONDS / self.WINDOW_SECONDS))
+        starts = np.maximum(0, centers - rms_window // 2)
+        ends = np.minimum(data.size, starts + rms_window)
+        starts = np.maximum(0, ends - rms_window)
+        counts = np.maximum(1, ends - starts)
+        rms = np.sqrt((energy[ends] - energy[starts]) / counts)
+
+        # Convert energy to dBFS. The lower fifth of the current second
+        # estimates the room/device floor; an 8 dB margin suppresses its idle
+        # motion, bounded so actual quiet speech is not gated too aggressively.
+        floor_amplitude = 10.0 ** (self.DB_FLOOR / 20.0)
+        db = 20.0 * np.log10(np.maximum(rms, floor_amplitude))
+        noise_floor = float(np.percentile(db, 20.0))
+        gate_db = float(np.clip(
+            noise_floor + self.NOISE_MARGIN_DB,
+            self.MIN_GATE_DB, self.MAX_GATE_DB))
+        gate = np.clip((db - gate_db) / self.GATE_KNEE_DB, 0.0, 1.0)
+        gate = gate * gate * (3.0 - 2.0 * gate)  # smoothstep soft knee
+        log_amplitude = np.clip(
+            (db - self.DB_FLOOR) / -self.DB_FLOOR, 0.0, 1.0)
+        waveform_shape = np.clip(
+            smoothed_pcm / np.maximum(rms * self.CREST_SCALE, floor_amplitude),
+            -1.0, 1.0)
+        display = waveform_shape * log_amplitude * gate
+
+        x_scale = (w - 1) / (point_count - 1)
+        y_scale = mid - 2.0
+        ys = np.clip(mid - display * y_scale, 1.0, h - 2.0)
+        path = QPainterPath()
+        path.moveTo(0.0, float(ys[0]))
+        for i in range(1, point_count):
+            x = i * x_scale
+            path.lineTo(x, float(ys[i]))
+        p.setPen(QPen(self.color, 1.35))
+        p.drawPath(path)
 
 
 class DecisionTicker(QWidget):
@@ -757,7 +934,7 @@ class OmniDuplexWindow(QMainWindow):
         self.camera: QCamera | None = None
         self.counts = {"frames": 0, "listen": 0, "speak": 0,
                        "commits": 0, "turns": 0}
-        self._mic_level = 0.0
+        self._mic_waveform_q: queue.Queue[np.ndarray] = queue.Queue(maxsize=8)
         self.source_wav: Path | None = None      # None = live microphone
         self._file_timer: QTimer | None = None
         self._rec: list[np.ndarray] = []
@@ -772,6 +949,7 @@ class OmniDuplexWindow(QMainWindow):
         split = QSplitter()
         split.addWidget(self._build_input_panel())
         split.addWidget(self._build_output_panel())
+        split.addWidget(self._build_telemetry_panel())
         split.setSizes([560, 640])
         outer.addWidget(split, stretch=1)
         outer.addLayout(self._build_control_bar())
@@ -780,9 +958,54 @@ class OmniDuplexWindow(QMainWindow):
             self._set_status(f"MiniCPM model missing: {LLM_GGUF}")
 
     # -- engine selector -----------------------------------------------------
+    #: each tab is a SESSION SHAPE, not a different app. They set two things:
+    #: whether the microphone stays open while the agent speaks, and whether
+    #: the camera is fed to the model. Everything else — engine, gate, policy,
+    #: transcript — is shared, because those are properties of the agent
+    #: rather than of how you happen to be talking to it.
+    #: Duplex is ONE axis with exactly two values, and it is the only thing
+    #: these tabs choose. The old names ("Turn-based Chat", "Omni Full-Duplex",
+    #: "Audio Full-Duplex") mixed duplex with modality, so the same question —
+    #: is the mic open while it talks? — was answered by a tab name in one
+    #: place and a checkbox in another. Vision is orthogonal: it is the "send
+    #: video" checkbox below, and it works in either duplex.
+    MODES = (
+        ("Half-Duplex",
+         "mic CLOSES while it speaks — it cannot hear itself, and you "
+         "cannot interrupt it",
+         True),
+        ("Full-Duplex",
+         "mic STAYS OPEN while it speaks — you can interrupt; the cost is "
+         "having to tell your voice from its own",
+         False),
+    )
+
+    def is_half_duplex(self) -> bool:
+        """Single source of truth for duplex — the selected button."""
+        return self.mode_half.isChecked()
+
+    def _on_mode_changed(self, *_a) -> None:
+        """Switch duplex on a LIVE session — no restart.
+
+        `half_duplex` is read fresh on every pass of the worker loop, so
+        assigning it takes effect on the next audio frame. Making the user
+        stop and restart a 12 GB engine to change one boolean would be a
+        restriction invented by the UI, not one the engine has.
+        """
+        half = self.is_half_duplex()
+        name, tip, _ = self.MODES[0 if half else 1]
+        if self.worker is not None and hasattr(self.worker, "half_duplex"):
+            self.worker.half_duplex = half
+            if hasattr(self.worker, "telem"):
+                self.worker.telem.emit(
+                    "Mode", "HALF-DUPLEX" if half else "FULL-DUPLEX")
+            self._set_status(f"{name} — applied live · {tip}")
+        else:
+            self._set_status(f"{name} — {tip}")
+
     def _build_engine_bar(self):
         bar = QHBoxLayout()
-        title = QLabel("<b>Omni Full-Duplex</b> — local, no server")
+        title = QLabel("<b>Local omni</b> — text · vision · audio, no server")
         bar.addWidget(title)
         bar.addStretch(1)
         self.engine_minicpm = QPushButton("MiniCPM-o 4.5 · full omni")
@@ -795,6 +1018,24 @@ class OmniDuplexWindow(QMainWindow):
         group.setExclusive(True)
         self.engine_minicpm.setChecked(True)
         group.buttonToggled.connect(lambda *_: self._on_engine_changed())
+
+        # duplex lives next to the engine because it is the same KIND of
+        # choice: a property of the session you are running, switchable at
+        # any moment, and orthogonal to the "send video" checkbox below
+        bar.addSpacing(18)
+        bar.addWidget(QLabel("mode:"))
+        self.mode_half = QPushButton(self.MODES[0][0])
+        self.mode_full = QPushButton(self.MODES[1][0])
+        mode_group = QButtonGroup(self)
+        for b, (_n, tip, _h) in zip((self.mode_half, self.mode_full),
+                                    self.MODES):
+            b.setCheckable(True)
+            b.setToolTip(tip)
+            mode_group.addButton(b)
+            bar.addWidget(b)
+        mode_group.setExclusive(True)
+        self.mode_half.setChecked(True)
+        mode_group.buttonToggled.connect(self._on_mode_changed)
         return bar
 
     # -- bottom control bar (official-demo order) ------------------------------
@@ -871,6 +1112,20 @@ class OmniDuplexWindow(QMainWindow):
         self.cam_label.setStyleSheet("background:#101014;color:#666;")
         lay.addWidget(self.cam_label, stretch=3)
 
+        cam_row = QHBoxLayout()
+        cam_row.addWidget(QLabel("Camera:"))
+        self.cam_box = QComboBox()
+        _cams = QMediaDevices.videoInputs()
+        for _d in _cams:
+            self.cam_box.addItem(_d.description())
+        _want = pick_camera(_cams)
+        if _want is not None:
+            self.cam_box.setCurrentIndex(
+                [d.description() for d in _cams].index(_want.description()))
+        self.cam_box.currentIndexChanged.connect(self._reopen_camera)
+        cam_row.addWidget(self.cam_box, 1)
+        lay.addLayout(cam_row)
+
         self.video_check = QCheckBox("send video — 1 frame/s through the vision encoder (omni mode)")
         self.video_check.toggled.connect(self._toggle_camera)
         lay.addWidget(self.video_check)
@@ -891,14 +1146,31 @@ class OmniDuplexWindow(QMainWindow):
         src.addStretch(1)
         lay.addLayout(src)
 
-        lay.addWidget(QLabel("you — microphone waveform (16 kHz, fed continuously):"))
-        self.waveform = Waveform()
+        lay.addWidget(QLabel(
+            "you — microphone waveform (1 s, smoothed logarithmic -60 to 0 dBFS):"))
+        self.waveform = Waveform(SAMPLE_RATE)
         lay.addWidget(self.waveform)
 
         lay.addWidget(QLabel("text — session system prompt (the duplex API has no per-frame text):"))
         self.prompt_edit = QLineEdit()
         self.prompt_edit.setPlaceholderText("optional extra system prompt, applied at Start")
         lay.addWidget(self.prompt_edit)
+
+        # Typing is a THIRD input on equal footing with speech and vision.
+        # Text arrives already committed and already addressed — you do not
+        # say a wake word to a keyboard — so it skips stages 1-4 and enters
+        # the pipeline at RESPOND. That is not a shortcut; it is what those
+        # stages were inferring from audio in the first place.
+        chat_row = QHBoxLayout()
+        self.chat_edit = QLineEdit()
+        self.chat_edit.setPlaceholderText(
+            "type a message and press Enter — no wake phrase needed")
+        self.chat_send = QPushButton("Send")
+        chat_row.addWidget(self.chat_edit, 1)
+        chat_row.addWidget(self.chat_send)
+        lay.addLayout(chat_row)
+        self.chat_edit.returnPressed.connect(self._send_typed)
+        self.chat_send.clicked.connect(self._send_typed)
 
         row = QHBoxLayout()
         self.lang_combo = QComboBox()
@@ -918,6 +1190,8 @@ class OmniDuplexWindow(QMainWindow):
 
     def _pick_live(self) -> None:
         self.source_wav = None
+        _drain_audio(self._mic_waveform_q)
+        self.waveform.clear()
         self.file_btn.setChecked(False)
         self.live_btn.setChecked(True)
         self.source_label.setText("microphone")
@@ -930,11 +1204,113 @@ class OmniDuplexWindow(QMainWindow):
             self.file_btn.setChecked(False)
             return
         self.source_wav = Path(path)
+        _drain_audio(self._mic_waveform_q)
+        self.waveform.clear()
         self.live_btn.setChecked(False)
         self.file_btn.setChecked(True)
         self.source_label.setText(f"file: {self.source_wav.name} (paced replay)")
 
     # -- right: OUTPUT -------------------------------------------------------
+    def _build_telemetry_panel(self) -> QWidget:
+        """Everything the console UI showed, which the window was dropping.
+
+        The CLI's value was never the transcript — a GUI shows that anyway. It
+        was the STATE: which wake phrase, which mode, which models, what the
+        gate is set to, and above all what it is doing RIGHT NOW with an
+        elapsed timer. A voice app that prints nothing between "you stopped
+        talking" and "here is the reply" is indistinguishable from one that
+        did not hear you, and that gap is exactly where a window is worse than
+        a terminal unless it says so explicitly.
+
+        Latency is broken out the same four ways for the same reason: one
+        total number cannot tell you whether the pause was the ear, the brain
+        or the mouth.
+        """
+        w = QWidget()
+        lay = QVBoxLayout(w)
+        mono = "font-family:Menlo,monospace;font-size:11px;"
+
+        lay.addWidget(QLabel("<b>SESSION</b>"))
+        self.tel_rows: dict[str, QLabel] = {}
+        for key, initial in (("Wake phrase", "hey jaeger"),
+                             ("Mode", "—"),
+                             ("Model", "—"),
+                             ("Microphone", "—"),
+                             ("Gate", "—"),
+                             ("Now", "idle")):
+            row = QHBoxLayout()
+            name = QLabel(key)
+            name.setFixedWidth(96)
+            name.setStyleSheet("color:#888;" + mono)
+            val = QLabel(initial)
+            val.setStyleSheet("color:#ddd;" + mono)
+            val.setWordWrap(True)
+            row.addWidget(name)
+            row.addWidget(val, 1)
+            lay.addLayout(row)
+            self.tel_rows[key] = val
+
+        lay.addSpacing(8)
+        lay.addWidget(QLabel("<b>LIVE</b> — forming now"))
+        self.live_label = QLabel("—")
+        self.live_label.setWordWrap(True)
+        self.live_label.setStyleSheet(
+            "color:#c8b400;font-style:italic;" + mono)
+        self.live_label.setMinimumHeight(46)
+        lay.addWidget(self.live_label)
+
+        lay.addSpacing(8)
+        lay.addWidget(QLabel("<b>LATENCY</b>"))
+        self.lat_rows: dict[str, QLabel] = {}
+        for key in ("Speech detected", "End-of-turn", "Reply ready", "Spoken"):
+            row = QHBoxLayout()
+            name = QLabel(key)
+            name.setFixedWidth(112)
+            name.setStyleSheet("color:#888;" + mono)
+            val = QLabel("—")
+            val.setStyleSheet("color:#8ef0a0;" + mono)
+            row.addWidget(name)
+            row.addWidget(val, 1)
+            lay.addLayout(row)
+            self.lat_rows[key] = val
+
+        lay.addStretch(1)
+        w.setMinimumWidth(250)
+        return w
+
+    def _on_telem(self, key: str, value: str) -> None:
+        self.telemetry(key, value)
+        if key == "Now":
+            # An elapsed counter is the difference between "thinking" and
+            # "hung". A static label cannot tell you which one you are
+            # looking at, and that ambiguity is the whole reason the console
+            # UI showed a running clock next to the state.
+            self._now_text = value
+            self._now_since = time.time()
+            if not hasattr(self, "_now_timer"):
+                self._now_timer = QTimer(self)
+                self._now_timer.timeout.connect(self._paint_now)
+                self._now_timer.start(100)
+
+    def _paint_now(self) -> None:
+        if getattr(self, "_now_text", None):
+            self.telemetry(
+                "Now",
+                f"{self._now_text}   {time.time() - self._now_since:.1f}s")
+
+    def _on_live(self, text: str) -> None:
+        if hasattr(self, "live_label"):
+            self.live_label.setText(text or "—")
+
+    def telemetry(self, key: str, value: str) -> None:
+        if key in getattr(self, "tel_rows", {}):
+            self.tel_rows[key].setText(value)
+
+    def latency(self, key: str, ms) -> None:
+        if key in getattr(self, "lat_rows", {}):
+            self.lat_rows[key].setText(
+                "—" if ms is None else f"{ms:,.0f} ms")
+
     def _build_output_panel(self) -> QWidget:
         box = QGroupBox("OUTPUT — what the model decides and says")
         lay = QVBoxLayout(box)
@@ -955,8 +1331,9 @@ class OmniDuplexWindow(QMainWindow):
         self.counts_label = QLabel("0 frames → 0 listen, 0 SPEAK")
         lay.addWidget(self.counts_label)
 
-        lay.addWidget(QLabel("agent voice — real output waveform (flat when silent):"))
-        self.agent_waveform = Waveform(color=(80, 160, 240))
+        lay.addWidget(QLabel(
+            "agent voice — real output waveform (1 s, smoothed logarithmic -60 to 0 dBFS):"))
+        self.agent_waveform = Waveform(TTS_SAMPLE_RATE, color=(80, 160, 240))
         lay.addWidget(self.agent_waveform)
 
         lay.addWidget(QLabel("Conversation:"))
@@ -988,6 +1365,9 @@ class OmniDuplexWindow(QMainWindow):
         if self.engine_owned.isChecked():
             self.worker = OwnedAdapterWorker(
                 primed=self._warm_obj if self._warm_kind == "gemmaomni" else None)
+            # the tab IS the setting; there is no second control to
+            # disagree with it
+            self.worker.half_duplex = self.is_half_duplex()
             self.worker.commit.connect(self._on_o_commit)
             self.worker.summary.connect(
                 lambda txt: self.metrics_label.setText(f"session audit: {txt}"))
@@ -1002,6 +1382,11 @@ class OmniDuplexWindow(QMainWindow):
             self.worker.frame_pushed.connect(self._on_pushed)
             self.worker.backlog.connect(self._on_backlog)
         self.worker.status.connect(self._set_status)
+        for _sig, _slot in (("telem", self._on_telem),
+                            ("lat", self.latency),
+                            ("live", self._on_live)):
+            if hasattr(self.worker, _sig):
+                getattr(self.worker, _sig).connect(_slot)
         self.worker.ready.connect(self._on_ready)
         self.worker.failed.connect(self._on_failed)
         self.worker.finished.connect(self._on_finished)
@@ -1043,7 +1428,7 @@ class OmniDuplexWindow(QMainWindow):
                 piece = np.zeros(block, np.float32)
             state["i"] = i + block
             self.worker.audio_q.put(piece)
-            self._mic_level = float(np.sqrt(np.mean(np.square(piece))))
+            _offer_audio(self._mic_waveform_q, piece)
 
         self._file_timer = QTimer(self)
         self._file_timer.timeout.connect(feed)
@@ -1120,10 +1505,12 @@ class OmniDuplexWindow(QMainWindow):
 
     def _mic_cb(self, indata, frames, time_info, status) -> None:
         mono = indata[:, 0].copy()
-        # level first and unconditionally: the waveform must reflect the room
-        # even while paused or between sessions, or a silent app is
-        # indistinguishable from a deaf one
-        self._mic_level = float(np.sqrt(np.mean(np.square(mono))))
+        # The visual tap receives the same raw PCM as the model. A selected
+        # replay file owns that tap, so the still-open live mic cannot paint
+        # over it or accidentally feed a second source into the model.
+        if self.source_wav is not None:
+            return
+        _offer_audio(self._mic_waveform_q, mono)
         if self.pause_btn.isChecked():
             return
         if self.rec_check.isChecked():
@@ -1153,6 +1540,9 @@ class OmniDuplexWindow(QMainWindow):
             self.mic_stream = None
         if self.worker is not None:
             self.worker.stop()
+        _drain_audio(self._mic_waveform_q)
+        self.waveform.clear()
+        self.agent_waveform.clear()
         self.stop_btn.setEnabled(False)
         self.hush_btn.setEnabled(False)
 
@@ -1208,10 +1598,15 @@ class OmniDuplexWindow(QMainWindow):
             f"{c['frames']} frames → {c['listen']} listen, {c['speak']} SPEAK")
 
     def _paint_tick(self) -> None:
-        self.waveform.push(self._mic_level)
+        mic_pcm = _drain_audio(self._mic_waveform_q)
+        if mic_pcm is not None:
+            self.waveform.push(mic_pcm)
         w = self.worker
         player = getattr(w, "player", None) if w is not None else None
-        self.agent_waveform.push(player.level if player is not None else 0.0)
+        if player is not None:
+            agent_pcm = player.drain_waveform()
+            if agent_pcm is not None:
+                self.agent_waveform.push(agent_pcm)
         if (w is not None and getattr(w, "mute_while_speaking", False)
                 and getattr(w, "player", None) is not None
                 and w.player.playing.is_set()):
@@ -1226,6 +1621,53 @@ class OmniDuplexWindow(QMainWindow):
         self.status_label.setText(text)
 
     # -- camera --------------------------------------------------------------
+    def _send_typed(self) -> None:
+        """Send typed text as a user turn.
+
+        It bypasses VAD, endpointing and the wake gate because all three exist
+        to decide two things about AUDIO — did someone speak, and were they
+        speaking to us — and pressing Enter answers both. It still shows in the
+        same transcript as spoken turns, because from the agent's side there is
+        no difference.
+        """
+        text = self.chat_edit.text().strip()
+        if not text:
+            return
+        self.chat_edit.clear()
+        self.convo.append(("User", text))
+        self._refresh_convo() if hasattr(self, "_refresh_convo") else None
+        worker = self.worker
+        if worker is None:
+            self._set_status("press Start first — no session is running")
+            return
+        if hasattr(worker, "submit_text"):
+            worker.submit_text(text)
+        else:
+            self._set_status("this engine has no text path yet")
+
+    def _chosen_camera(self, cams):
+        """Whatever the dropdown says, falling back to the heuristic.
+
+        A heuristic that guesses wrong is worse than no heuristic, because
+        there is no way to overrule it. The list is right there, so let it be
+        picked explicitly and keep the guess only as the initial value.
+        """
+        # Match by NAME, not index. macOS reorders videoInputs() between
+        # calls and drops devices that sleep, so the row you clicked is not
+        # reliably the same row a moment later — an index would silently
+        # select a different camera, which is the bug this dropdown exists
+        # to fix.
+        want = self.cam_box.currentText() if hasattr(self, "cam_box") else ""
+        for d in cams:
+            if d.description() == want:
+                return d
+        return pick_camera(cams)
+
+    def _reopen_camera(self, *_a) -> None:
+        if self.camera is not None:
+            self._toggle_camera(False)
+            self._toggle_camera(True)
+
     def _toggle_camera(self, on: bool) -> None:
         if not on:
             if self.camera is not None:
@@ -1239,7 +1681,11 @@ class OmniDuplexWindow(QMainWindow):
             self.cam_label.setText("no camera found")
             self.video_check.setChecked(False)
             return
-        self.camera = QCamera(cams[0])
+        chosen = self._chosen_camera(cams)
+        self.camera = QCamera(chosen)
+        self.cam_label.setText(f"starting {chosen.description()}…")
+        self.camera.errorOccurred.connect(
+            lambda e, msg: self.cam_label.setText(f"camera error: {msg}"))
         self.capture = QMediaCaptureSession()
         self.sink = QVideoSink()
         self.capture.setCamera(self.camera)

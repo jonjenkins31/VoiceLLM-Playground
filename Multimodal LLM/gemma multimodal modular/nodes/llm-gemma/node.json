@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "jaeger_agent_node",
+  "runtime": "llm_gemma",
+  "id": "llm-gemma",
+  "slot": "brain",
+  "enabled_by_default": true,
+  "consumes": [
+    "gemma_chat_content",
+    "system_prompt"
+  ],
+  "produces": [
+    "reply_text"
+  ],
+  "status": "verified_2026-09-02",
+  "implementation": "runtime.py:build",
+  "lineage": "gemma_multimodal-decomposition",
+  "notes": "Gemma-4 E4B. Memory = the rolling 8-exchange log, nothing else; probe-verified recall across text and voice turns."
+}

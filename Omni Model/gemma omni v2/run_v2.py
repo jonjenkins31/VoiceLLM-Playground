@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""gemma omni v2 harness — wires the parallel and series channels.
+
+    python run_v2.py --selftest            # node contracts, no models
+    python run_v2.py --enroll NAME F.wav   # one-shot wake enrollment
+    python run_v2.py --wav F.wav           # deterministic full pipeline
+    python run_v2.py --mic                 # live microphone
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+FRAME = 480                                   # 30 ms at 16 kHz
+
+
+def load_node(node_id):
+    p = HERE / "nodes" / node_id / "runtime.py"
+    spec = importlib.util.spec_from_file_location(f"n_{node_id}", p)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[f"n_{node_id}"] = m
+    spec.loader.exec_module(m)
+    return m.build()
+
+
+def write_stats(node_id, node):
+    p = HERE / "nodes" / node_id / "stats"
+    p.mkdir(exist_ok=True)
+    (p / f"session_{int(time.time())}.json").write_text(
+        json.dumps(node.stats(), indent=2) + "\n")
+
+
+def run_stream(frames, *, with_stt: bool):
+    """Feed 30 ms frames through the parallel nodes; cut utterances on the
+    turn-state channel; run series STT per utterance; fuse."""
+    spk = load_node("para-speaker-embed-v0")
+    turn = load_node("para-turn-state-v0")
+    wake = load_node("para-wake-spotter-v0")
+    fuse = load_node("fusion-context-v0")
+    stt = load_node("semantic-whisper-v0") if with_stt else None
+
+    logs = HERE / "logs"
+    logs.mkdir(exist_ok=True)
+    out = open(logs / f"v2_{time.strftime('%Y-%m-%d')}.jsonl", "a",
+               buffering=1)
+    utter: list[np.ndarray] = []
+    wake_hit = None
+    records = []
+    t = 0.0
+    for fr in frames:
+        t += 0.03
+        s_out = spk.process(fr, t)
+        t_out = turn.process(fr, t)
+        w_out = wake.process(fr, t)
+        if w_out.get("wake"):
+            wake_hit = w_out["wake"]
+            print(f"[wake] «{wake_hit}» dist={w_out['dist']}", flush=True)
+        if t_out["in_turn"] or t_out["speaking"]:
+            utter.append(np.asarray(fr, np.float32).reshape(-1))
+        if t_out["turn_ended"] and utter:
+            audio = np.concatenate(utter)
+            utter = []
+            text = (stt.process(audio, t)["text"] if stt else
+                    f"<{len(audio)/16000:.1f}s utterance>")
+            rec = fuse.process({"text": text, "speaker": s_out,
+                                "turn": t_out, "wake": wake_hit}, t)
+            wake_hit = None
+            out.write(json.dumps(rec) + "\n")
+            print(f"{rec['context_line']}  {text}", flush=True)
+            records.append(rec)
+    spk.save()
+    for nid, n in [("para-speaker-embed-v0", spk), ("para-turn-state-v0", turn),
+                   ("para-wake-spotter-v0", wake), ("fusion-context-v0", fuse)]:
+        write_stats(nid, n)
+    if stt:
+        write_stats("semantic-whisper-v0", stt)
+    return records
+
+
+def wav_frames(path):
+    import soundfile as sf
+    a, sr = sf.read(path, dtype="float32")
+    if a.ndim > 1:
+        a = a[:, 0]
+    if sr != 16000:
+        idx = np.linspace(0, len(a) - 1, int(len(a) * 16000 / sr))
+        a = a[idx.astype(int)].astype(np.float32)
+    n = len(a) // FRAME * FRAME
+    return [a[i:i + FRAME] for i in range(0, n, FRAME)]
+
+
+def mic_frames():
+    import queue
+    import sounddevice as sd
+    q: queue.Queue = queue.Queue()
+    with sd.InputStream(samplerate=16000, channels=1, dtype="float32",
+                        blocksize=FRAME,
+                        callback=lambda ind, f, ti, st: q.put(ind[:, 0].copy())):
+        print("listening — Ctrl-C to stop", flush=True)
+        try:
+            while True:
+                yield q.get()
+        except KeyboardInterrupt:
+            return
+
+
+# ── selftest: node contracts, synthetic audio, no models ─────────────────
+def _voice(f0, gain=0.08, secs=1.5, mod=3.0):
+    t = np.arange(int(16000 * secs)) / 16000
+    sig = sum(a * np.sin(2 * np.pi * f0 * k * t)
+              for k, a in [(1, 1.0), (2, 0.5), (3, 0.25)])
+    return (gain * sig / 1.75 * (1 + 0.3 * np.sin(2 * np.pi * mod * t))
+            ).astype(np.float32)
+
+
+def _frames(sig):
+    n = len(sig) // FRAME * FRAME
+    return [sig[i:i + FRAME] for i in range(0, n, FRAME)]
+
+
+def selftest() -> int:
+    checks = []
+    ok = lambda c, w: checks.append((bool(c), w))
+
+    spk = load_node("para-speaker-embed-v0")
+    spk.centroids, spk.counts = [], []          # ignore persisted state
+    t = 0.0
+    for fr in _frames(_voice(125, secs=2.0)):
+        t += 0.03
+        a = spk.process(fr, t)
+    for fr in _frames(_voice(210, secs=2.0)):
+        t += 0.03
+        b = spk.process(fr, t)
+    ok(a["speaker"] == 1 and b["speaker"] == 2,
+       "parallel speaker channel separates two voices")
+
+    turn = load_node("para-turn-state-v0")
+    ended = []
+    t = 0.0
+    for fr in _frames(_voice(125, secs=1.0)) + [np.zeros(FRAME, np.float32)] * 25:
+        t += 0.03
+        ended.append(turn.process(fr, t)["turn_ended"])
+    ok(any(ended), "turn-state channel endpoints speech through silence")
+    ok(sum(ended) == 1, "one utterance ends exactly once")
+
+    wk = load_node("para-wake-spotter-v0")
+    wk.templates = {}
+    phrase = _voice(180, secs=1.0, mod=7.0)      # distinctive cadence
+    wk.enroll("test-wake", phrase)
+    ok((HERE / "nodes/para-wake-spotter-v0/weights/templates.npz").exists(),
+       "one-shot enrollment persists a template in the node's own weights")
+    t, hit = 0.0, None
+    for fr in _frames(np.concatenate([np.zeros(16000, np.float32), phrase])):
+        t += 0.03
+        r = wk.process(fr, t)
+        if r.get("wake"):
+            hit = r["wake"]
+    ok(hit == "test-wake", "the enrolled waveform is spotted — no STT involved")
+    wk2 = load_node("para-wake-spotter-v0")      # fresh instance, loads weights
+    t, hit2 = 100.0, None
+    for fr in _frames(_voice(95, secs=1.2, mod=1.0)):
+        t += 0.03
+        if wk2.process(fr, t).get("wake"):
+            hit2 = True
+    ok(hit2 is None, "a different voice/cadence does not false-wake")
+
+    fuse = load_node("fusion-context-v0")
+    rec = fuse.process({"text": "hello there.",
+                        "speaker": {"speaker": 2, "conf": 0.8,
+                                    "pitch_hz": 200.0},
+                        "turn": {"in_turn": False, "turn_ended": True},
+                        "wake": "test-wake"}, 1.0)
+    ok(rec["context_line"].startswith("[context: speaker=S2")
+       and rec["wake"] == "test-wake" and rec["complete"],
+       "fusion converges the channels into one record")
+
+    ok(text_wake("hey computer what time is it") is not None
+       and text_wake("computer, status report")[0] == "computer"
+       and text_wake("i bought a new computer yesterday") is None,
+       "text-wake fallback: two-token, address-position, no mid-sentence")
+    ok(is_dismissal("okay goodbye now") and not is_dismissal("good bag"),
+       "dismissal closes; lookalikes don't")
+    ok(is_garble({"wpm": 900, "text": "one two three four five six"})
+       and not is_garble({"wpm": 900, "text": "yes please"}),
+       "garble guard runs on graph evidence, short bursts exempt")
+    txt_n = load_node("text-input-v0")
+    txt_n.submit("  hello  ")
+    ok(txt_n.poll() == "hello" and txt_n.poll() is None,
+       "text channel is a declared node with a clean contract")
+    rec = load_node("fusion-context-v0").process(
+        {"text": "hello there friend", "speaker": {"speaker": 1, "conf": 0.9,
+         "pitch_hz": 120.0, "energy_db": -20.0},
+         "turn": {"in_turn": False, "turn_ended": True}, "wake": None,
+         "duration_s": 1.5}, 0.0)
+    ok(rec["wpm"] == 120.0 and rec["energy_db"] == -20.0,
+       "fusion carries wpm+energy so guards run on graph evidence")
+
+    for good, what in checks:
+        print(f"  {'PASS' if good else 'FAIL'}  {what}")
+    bad = sum(1 for g, _ in checks if not g)
+    print(f"\n{len(checks)-bad}/{len(checks)} checks passed")
+    return 1 if bad else 0
+
+
+# ── conversation layer: the para channel RUNS turn-taking ─────────────────
+WAKE_PREFIXES = ("ok", "okay", "hey", "yo", "hi")
+WAKE_NAMES = ("whisper", "jaeger", "assistant", "computer", "google",
+              "siri", "alexa", "jarvis", "gemini", "claude",
+              "yeager", "yager", "jager", "wisper")
+_DISMISS = ("goodbye", "good bye", "bye", "that's all", "thats all",
+            "stop listening", "go to sleep", "never mind", "nevermind")
+SYSTEM_PROMPT = ("You are a helpful voice assistant. Answer in 1-2 short "
+                 "sentences of plain conversational English. No markdown, "
+                 "no lists. Each user message may begin with one bracketed "
+                 "[context: ...] line describing how it was spoken; use it "
+                 "to judge tone, never mention it.")
+
+
+def text_wake(text: str):
+    """Text-domain fallback wake: the QbE spotter (waveform, one-shot) is
+    preferred when templates are enrolled; this covers the unenrolled case."""
+    import re as _re
+    words = _re.sub(r"[^a-z0-9 ]+", " ", text.lower()).split()
+    for i in range(len(words) - 1):
+        if words[i] in WAKE_PREFIXES and words[i + 1] in WAKE_NAMES:
+            return " ".join(words[i:i + 2]), " ".join(words[i + 2:])
+    for i in (0, len(words) - 1) if words else ():
+        if words[i] in WAKE_NAMES:
+            rest = words[1:] if i == 0 else words[:-1]
+            return words[i], " ".join(rest)
+    return None
+
+
+def is_dismissal(text: str) -> bool:
+    t = " ".join(text.lower().split())
+    return any(d in t for d in _DISMISS)
+
+
+def is_garble(rec) -> bool:
+    """Cascade lesson: AEC residue decodes at impossible density."""
+    return rec.get("wpm", 0) > 550 and len(rec["text"].split()) >= 5
+
+
+def converse(mode: str, barge: str, with_vision: bool) -> int:
+    """--converse half|full: a functioning agent on the v2 node graph.
+    Turn-taking lives on the PARALLEL channel (eot_pressure endpoints,
+    QbE wake), the duplex tiers and floor policy come from the verified
+    cascade family. This is the scaffold every trained head drops into."""
+    import sounddevice as sd
+    spk = load_node("para-speaker-embed-v0")
+    turn = load_node("para-turn-state-v0")
+    wake = load_node("para-wake-spotter-v0")
+    fuse = load_node("fusion-context-v0")
+    stt = load_node("semantic-whisper-v0")
+    llm = load_node("llm-gemma-v0")
+    tts = load_node("tts-kokoro-v0")
+    txt = load_node("text-input-v0")
+    vis = load_node("semantic-vision-v0")
+
+    handler = vis.load(with_vision)
+    llm.load(handler)
+    tts.load()
+    stt.process(np.zeros(16000, np.float32), 0.0)      # warm whisper
+
+    io = None
+    monitor = None
+    if mode == "full":
+        dx = importlib.util.spec_from_file_location(
+            "node_dx", HERE / "nodes/audio-duplex-io-v0/runtime.py")
+        dxm = importlib.util.module_from_spec(dx)
+        sys.modules["node_dx"] = dxm
+        dx.loader.exec_module(dxm)
+        if dxm.pyaec is None:
+            raise SystemExit("pyaec required for --converse full")
+        dxm.BARGE_MODE = barge
+        io = dxm.AudioIO().__enter__()
+        monitor_cls = dxm.BargeMonitor
+    print(f"[converse] {mode} duplex · barge={barge} · say 'hey computer …' "
+          f"or type (Enter). Ctrl-C to quit.", flush=True)
+
+    state = {"followup": 0.0, "utt": [], "hold": None, "speaking": False,
+             "image": None}
+    q: queue.Queue = queue.Queue()
+
+    def feed(fr, t):
+        s_out = spk.process(fr, t)
+        t_out = turn.process(fr, t)
+        w_out = wake.process(fr, t)
+        if t_out["in_turn"] or t_out["speaking"]:
+            state["utt"].append(np.asarray(fr, np.float32).reshape(-1))
+        return s_out, t_out, w_out
+
+    def speak(reply: str) -> bool:
+        state["speaking"] = True
+        finished = True
+        try:
+            if io is None:                      # HALF: device closed
+                for ch in tts.synth(reply):
+                    sd.play(ch, 24000); sd.wait()
+                time.sleep(0.1)
+                with q.mutex:
+                    q.queue.clear()
+            else:                               # FULL: live mic + barge
+                io.clear_barge()
+                mon = monitor_cls()
+                stop = {"x": False, "barged": False}
+                def _watch():
+                    while not stop["x"]:
+                        try:
+                            fr = io.q.get(timeout=0.05)
+                        except queue.Empty:
+                            continue
+                        feed(fr.reshape(-1), time.monotonic())
+                        if (dxm.BARGE_MODE == "stop" and not stop["barged"]
+                                and mon.feed(fr)):
+                            io.interrupt_playback()
+                            stop["barged"] = True
+                    return
+                w = threading.Thread(target=_watch, daemon=True)
+                w.start()
+                for ch in tts.synth(reply):
+                    if stop["barged"]:
+                        break
+                    io.play_chunk(ch)
+                while io.is_playing() and not stop["barged"]:
+                    time.sleep(0.02)
+                time.sleep(0.1)
+                stop["x"] = True
+                w.join(timeout=0.5)
+                finished = not stop["barged"]
+        finally:
+            state["speaking"] = False
+        return finished
+
+    def respond(user_text, rec, image):
+        line = (rec["context_line"] + "\n" + user_text) if rec else user_text
+        content = vis.content(line, image)
+        reply = llm.answer(content, SYSTEM_PROMPT)
+        llm.remember(user_text, reply)
+        print(f"  ⏵ agent: {reply}", flush=True)
+        finished = speak(reply)
+        if not finished:
+            print("  ✂ barged", flush=True)
+        state["followup"] = time.time() + (32.0 if reply.rstrip()
+                                           .endswith("?") else 20.0)
+
+    def on_utterance(audio, s_out, w_hit):
+        text = stt.process(audio, time.time())["text"]
+        if not text:
+            return
+        rec = fuse.process({"text": text, "speaker": s_out,
+                            "turn": {"in_turn": False, "turn_ended": True},
+                            "wake": w_hit,
+                            "duration_s": len(audio) / 16000.0}, time.time())
+        if is_garble(rec):
+            print(f"  [garble dropped] {text[:60]}", flush=True)
+            return
+        hit = w_hit or text_wake(text)
+        in_win = time.time() < state["followup"]
+        print(f"  {rec['context_line']}  {text}", flush=True)
+        if state["hold"] and (in_win or hit):
+            text = state["hold"] + " " + text
+            state["hold"] = None
+        if hit is None and not in_win:
+            return                              # overheard
+        if not rec["complete"] and hit is None:
+            state["hold"] = text                # HOLDING-lite
+            print("  [holding — finish your thought]", flush=True)
+            return
+        if is_dismissal(text):
+            respond(text, rec, None)            # farewell THEN close
+            state["followup"] = 0.0
+            llm.clear()
+            print("  [conversation closed]", flush=True)
+            return
+        image, state["image"] = state["image"], None
+        respond(text, rec, image)
+
+    frames_src = None
+    if io is None:
+        frames_src = sd.InputStream(
+            samplerate=16000, channels=1, dtype="float32", blocksize=480,
+            callback=lambda ind, n, ti, st: q.put(ind[:, 0].copy()))
+        frames_src.start()
+    try:
+        last_wake = None
+        while True:
+            typed = txt.poll()
+            if typed:
+                if state["speaking"] and io is not None and barge == "stop":
+                    io.interrupt_playback()
+                print(f"  you (typed): {typed}", flush=True)
+                respond(typed, None, state["image"])
+                state["image"] = None
+            src_q = io.q if io is not None else q
+            try:
+                fr = src_q.get(timeout=0.2)
+            except queue.Empty:
+                if state["hold"] and time.time() > state["followup"]:
+                    pass
+                continue
+            if state["speaking"]:
+                continue
+            s_out, t_out, w_out = feed(np.asarray(fr).reshape(-1),
+                                       time.monotonic())
+            if w_out.get("wake"):
+                last_wake = w_out["wake"]
+            if t_out["turn_ended"] and state["utt"]:
+                audio = np.concatenate(state["utt"])
+                state["utt"] = []
+                w_hit, last_wake = last_wake, None
+                on_utterance(audio, s_out, w_hit)
+    except KeyboardInterrupt:
+        print("\nbye", flush=True)
+    finally:
+        if frames_src is not None:
+            frames_src.stop()
+        if io is not None:
+            io.__exit__(None, None, None)
+        for nid, n in [("para-speaker-embed-v0", spk),
+                       ("para-turn-state-v0", turn),
+                       ("para-wake-spotter-v0", wake),
+                       ("fusion-context-v0", fuse),
+                       ("semantic-whisper-v0", stt)]:
+            write_stats(nid, n)
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--enroll", nargs=2, metavar=("NAME", "WAV"))
+    ap.add_argument("--wav")
+    ap.add_argument("--mic", action="store_true")
+    ap.add_argument("--no-stt", action="store_true",
+                    help="parallel channels only — no whisper load")
+    ap.add_argument("--converse", choices=["half", "full"],
+                    help="run the full agent on the node graph")
+    ap.add_argument("--barge", choices=["stop", "continue"], default="stop")
+    ap.add_argument("--vision", action="store_true")
+    args = ap.parse_args()
+    if args.selftest:
+        return selftest()
+    if args.converse:
+        return converse(args.converse, args.barge, args.vision)
+    if args.enroll:
+        name, wav = args.enroll
+        wk = load_node("para-wake-spotter-v0")
+        audio = np.concatenate(wav_frames(wav))
+        wk.enroll(name, audio)
+        print(f"enrolled «{name}» from one example "
+              f"({len(audio)/16000:.1f}s) -> weights/templates.npz")
+        return 0
+    if args.wav:
+        run_stream(wav_frames(args.wav), with_stt=not args.no_stt)
+        return 0
+    if args.mic:
+        run_stream(mic_frames(), with_stt=not args.no_stt)
+        return 0
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

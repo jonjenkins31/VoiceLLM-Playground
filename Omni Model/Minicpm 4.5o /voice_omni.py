@@ -203,7 +203,7 @@ def hardware_render(info: dict) -> str:
 #!/usr/bin/env python3
 """Shared noise gating and wake-word logic for the voice demos.
 
-voice_sequential_halfduplex.py and voice_sequential_fullduplex.py both need the same answer to one question:
+voice_halfduplex.py and voice_quasi_fullduplex.py both need the same answer to one question:
 is this segment someone talking to me, or is it the TV, music, or a keyboard?
 
 Three cheap layers, in the order they should run. Anything a layer rejects never

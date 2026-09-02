@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "jaeger_audio_node",
+  "runtime": "pywhispercpp_utterance_v0",
+  "id": "semantic-whisper-v0",
+  "slot": "audio_perception",
+  "enabled_by_default": true,
+  "consumes": [
+    "utterance_pcm_f32_16khz"
+  ],
+  "produces": [
+    "transcript_text"
+  ],
+  "status": "offtheshelf_baseline",
+  "implementation": "runtime.py:build",
+  "lineage": "voice-family-handcoded-v0",
+  "config": {
+    "model": "large-v3-turbo",
+    "language": "en"
+  },
+  "notes": "series channel; endpointed by para-turn-state. Replaced eventually by the v1 encoder+adapter node."
+}

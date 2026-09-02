@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn-taking policy for GemmaOmni — the same rules the voice apps ship.
 
-Lifted from `Voice LLm production/voice_companion_sequential_halfduplex.py` by
+Lifted from `Voice LLm production/voice_halfduplex.py` by
 dependency closure rather than rewritten, because that version has a
 regression suite and a real-room measurement behind it: 120 s of two-person
 conversation produced three transcribed turns and zero false wakes. A second

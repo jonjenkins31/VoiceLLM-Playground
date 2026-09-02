@@ -1,0 +1,30 @@
+[16:20:05] Ignored (no wake): How are you addressing your challenge?   · 510ms quiet + 426ms stt (2.2s audio)
+[16:20:07] Ignored (no wake): I'm trying to set stricter boundaries.   · 510ms quiet + 444ms stt (2.0s audio)
+[16:20:14] Ignored (no wake): I'm using a sleep tracking app and avoiding screens before bed.   · 510ms quiet + 480ms stt (4.2s audio)
+[16:20:17] Ignored (no wake): Has it been hard to set boundaries?   · 510ms quiet + 440ms stt (1.9s audio)
+[16:20:20] Ignored (no wake): especially with urgent projects.   · 510ms quiet + 405ms stt (1.6s audio)
+[16:20:25] Ignored (no wake): It's helping, but it's a slow process.   · 510ms quiet + 465ms stt (1.9s audio)
+[16:20:27] Ignored (no wake): Have you considered talking to me?   · 510ms quiet + 414ms stt (1.4s audio)
+[16:20:29] Ignored (no wake): to your manager about work.   · 510ms quiet + 398ms stt (1.6s audio)
+[16:20:39] Ignored (no wake): conversation 18   · 510ms quiet + 373ms stt (2.1s audio)
+[16:20:48] Ignored (no wake): What should we do for our day out this weekend?   · 510ms quiet + 1219ms stt (2.9s audio)
+[16:20:55] Ignored (no wake): Should we pack a picnic lunch?   · 510ms quiet + 733ms stt (2.2s audio)
+[16:20:58] Ignored (no wake): sandwiches if you can bring snails.   · 510ms quiet + 446ms stt (1.7s audio)
+[16:21:03] Ignored (no wake): What time should we start to avoid the midday heat?   · 510ms quiet + 483ms stt (2.9s audio)
+[16:21:05] Ignored (no wake): Let's aim to set out by...   · 510ms quiet + 509ms stt (1.6s audio)
+[16:21:08] Ignored (no wake): too early for you?   · 510ms quiet + 588ms stt (1.5s audio)
+[16:21:12] Ignored (no wake): Should we invite anyone else to join us?   · 510ms quiet + 663ms stt (2.7s audio)
+[16:21:22] Ignored (no wake): conversation 19   · 510ms quiet + 654ms stt (2.1s audio)
+[16:21:28] Ignored (no wake): Did you hear about...   · 510ms quiet + 415ms stt (1.5s audio)
+[Ignored (no wake): Well, I was thinking we could start by cutting back on eating out. ]
+[Ignored (no wake): That makes sense. ]
+[Ignored (no wake): We have been ordering in a lot. ]
+[Ignored (no wake): Maybe we could cook more at home? ]
+[Ignored (no wake): Exactly. ]
+[Ignored (no wake): And I think we should set up a proper budget. That's a good idea. ]
+[Ignored (no wake): Should we use an app or spreadsheet to track our spending? ]
+[Ignored (no wake): An app might be easier. ]
+[Ignored (no wake): Have you heard of Mint? ]
+[Ignored (no wake): It's supposed to be good for budgeting. ]
+[Ignored (no wake): I've heard of it, but... ]
+Ignored (no wake): Testing 1, 2, 3.

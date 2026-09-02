@@ -18,10 +18,27 @@ from pywhispercpp.model import Model
 
 # === Default Paths Section ===
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SAMPLES_DIR = os.path.join(BASE_DIR, "samples")
-DEFAULT_AUDIO_FILE = os.path.join(SAMPLES_DIR, "jfk_moon.wav")
-DEFAULT_OUTPUT_FILE = os.path.join(SAMPLES_DIR, "transcript.txt")
 DEFAULT_MODEL = "medium.en"
+
+def _find_default_sample() -> str:
+    """This folder has no samples/ of its own — the wavs live in the sibling
+    demo trees. Search the known homes so the no-argument run just works, and
+    if none exist, say WHERE we looked instead of tracebacking on a path the
+    user never chose."""
+    candidates = [
+        os.path.join(BASE_DIR, "samples", "jfk_moon.wav"),
+        os.path.join(BASE_DIR, "..", "..", "PywisperCpp", "samples", "jfk_moon.wav"),
+        os.path.join(BASE_DIR, "..", "..", "PywisperCpp", "samples", "jfk_moon_full.wav"),
+        os.path.join(BASE_DIR, "..", "samples", "jfk_moon_full.wav"),
+    ]
+    for c in candidates:
+        if os.path.isfile(c):
+            return os.path.abspath(c)
+    raise SystemExit(
+        "no sample audio found — pass one with --input. Looked in:\n  "
+        + "\n  ".join(os.path.abspath(c) for c in candidates))
+
+DEFAULT_AUDIO_FILE = None   # resolved lazily so --input never triggers the search
 
 def transcribe_file(model_path: str, audio_path: str) -> str:
     """
@@ -47,14 +64,15 @@ def main():
         "-m", "--model", default=DEFAULT_MODEL, help=f"Whisper model to use (default: {DEFAULT_MODEL})"
     )
     parser.add_argument(
-        "-i", "--input", default=DEFAULT_AUDIO_FILE, help=f"Path to input audio file (default: {DEFAULT_AUDIO_FILE})"
+        "-i", "--input", default=None,
+        help="Path to input audio file (default: first JFK sample found in the demo tree)"
     )
     parser.add_argument(
         "-o", "--output", default=None, help="Optional path to save the transcript as a text file"
     )
     args = parser.parse_args()
 
-    audio_path = os.path.abspath(args.input) if args.input else DEFAULT_AUDIO_FILE
+    audio_path = os.path.abspath(args.input) if args.input else _find_default_sample()
     model_path = args.model
     output_path = args.output if args.output else None
 

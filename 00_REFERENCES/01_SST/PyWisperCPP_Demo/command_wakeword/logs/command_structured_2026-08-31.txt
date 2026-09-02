@@ -1,0 +1,377 @@
+S1 · 100%
+No problem. Happy to help.
+
+S1 · 99%
+Chapter 4: Rentings and Apartment listen and practice.
+
+S1 · 100%
+I'm looking for an apartment to rent. Can you help me?
+
+Sure. What kind of apartment are you looking for?
+
+S1 · 100%
+something with two bedrooms and close to public transportation. I have a few listings that match
+your criteria.
+
+S1 · 99%
+What is the average rent for a two-bedroom apartment?
+
+S1 · 99%
+It ranges from $1,200 to $1,800 per month, depending on how you can get your money.
+
+S1 · 99%
+Hello, this is me. This is a test. One, two, three.
+
+S1 · 99%
+Can you hear me?
+
+Test 1, 2, 3.
+
+S1 · 100%
+A checking account for daily transactions. You'll need to bring some identification and proof of
+address. What documents are acceptable for proof of address?
+
+Utility bills or a rental agreement usually work. Is there a minimum deposit required to open
+the account?
+
+Thank you.
+
+S1 · 53%
+for ABC Bank, it's $100. Do they offer online banking?
+
+Yes, their online banking system is quite user-friendly. Are there any monthly fees?
+
+It depends on the account type, but some accounts have no fees if you maintain a minimum
+balance. Can I get a debit card immediately?
+
+Yes, they'll issue a temporary card, and the permanent one will be mailed to you. How long does
+it take to set up Thank you.
+
+S1 · 81%
+You're welcome. Good luck with your new account. Chapter 9. Applying for a credit card. Listen
+and practice. I want to apply for a credit card. Can you help me understand the process?
+
+Sure. Have you chosen a bank yet?
+
+I was thinking of applying at XYZ Bank. That's a good option. Do you know which card you want?
+
+I'm looking for one with good rewards and low interest rates. That's why...
+
+S1 · 68%
+YZ Bank's Platinum Card might be a good fit for you. What are the requirements to apply?
+
+You need to have a good credit score and proof of income. How long does the approval process
+take?
+
+It usually takes a few days to a week. Are there any annual fees?
+
+The Platinum Card has no annual fee for the first year. What kind of rewards can I earn?
+
+You can earn points on purchases, which can be redeemed for travel, cash back, and more. How
+high is the interest rate?
+
+Thank you.
+
+S1 · 100%
+There were some clues left behind.
+
+That's interesting.
+
+S3 · 100%
+I'm just going to say,
+
+S1 · 83%
+How many boys are there in this?
+
+S4 · 100%
+class. There are 15 boys. in the class. And how many girls there are 10 girls.
+
+S3 · 63%
+I'm going to go.
+
+S1 · 62%
+How many boys are there in this?
+
+S4 · 79%
+class. There are 15 blocks.
+
+S1 · 67%
+boys in the class. roles?
+
+S2 · 66%
+10 girls.
+
+S3 · 78%
+- which do you like better, apples or oranges?
+
+S4 · 53%
+oranges. I prefer apples overurones.
+
+S1 · 65%
+Me too. Apples are delicious. Especially... when they're fresh and Chris. . We which do you like
+better, apples or oranges?
+
+S2 · 69%
+I prefer over Uranus.
+
+S3 · 58%
+Me too. Apple's delicious. especially when there's they're fresh. Thank you.
+
+S2 · 49%
+*music* testing one two three
+
+S1 · 54%
+*music* office lunch plans.
+
+S1 · 47%
+Listen and practice.
+
+S2 · 57%
+What are your plans for lunch today?
+
+S1 · 60%
+I was thinking about trying that new sushi place down the street.
+
+S2 · 70%
+That sounds interesting. I've heard good things about it.
+
+S1 · 67%
+Want to join me?
+
+We can take a longer lunch break today.
+
+S1 · 59%
+Sure. I could use a break from the usual sandwich.
+
+S1 · 75%
+Great. Let's leave around noon. Sounds good.
+
+S2 · 51%
+I'll finish up this for report by then. Perfect. I'm looking forward to it.
+
+S4 · 43%
+Thank you. talking about about weather. - Listen and practice.
+
+S2 · 84%
+It's such a nice
+
+S1 · 71%
+Yes, the weather is perfect. - Perfect for a picnic. Do you want
+
+S2 · 58%
+- I'm gonna go to the park later. - That sounds like a great idea. - What should we bring?
+
+S1 · 81%
+How about some sandwiches and drinks?
+
+S2 · 77%
+I'll make the sandwich - Which is?
+
+S1 · 68%
+Great, I'll bring the drinks.
+
+S2 · 56%
+Cleaning the house
+
+S1 · 48%
+Listen and practice.
+
+S2 · 66%
+Can you help me clean the house today?
+
+S1 · 68%
+Sure, what do you need help with?
+
+S2 · 58%
+I'll vacuum if you can dust.
+
+S1 · 86%
+No problem. Where's the duster?
+
+S2 · 87%
+It's in the closet. Got it. Let's get started.
+
+S2 · 66%
+This place will look - Great in no time. - Agreed.
+
+S1 · 67%
+Asking about a job opening.
+
+S1 · 52%
+Listen and practice.
+
+S2 · 57%
+I'm interested
+
+S1 · 60%
+in the job opening for the marketing position.
+
+S1 · 63%
+Great. Do you have a resume with you?
+
+S1 · 100%
+Can I take your order?
+
+S2 · 100%
+I'll have a burger and fries. Would you like a drink?
+
+S3 · 100%
+Yes, a Coke. Please. Anything else?
+
+S2 · 69%
+No, that's all.
+
+S4 · 100%
+Your total is $8.50 $8.50 here's $10. Keep the change.
+
+S1 · 82%
+Out of job interview.
+
+S3 · 63%
+Listen and practice.
+
+S4 · 62%
+Why do you want to work here?
+
+S2 · 57%
+I admire your company's values.
+
+S1 · 67%
+What experience do you have in this field?
+
+S2 · 86%
+I've worked in similar roles for five years.
+
+S3 · 61%
+That's impressive. Thank you. I believe I can contribute a lot. We'll be in touch soon. I look
+forward to it.
+
+S1 · 82%
+Dinner plans.
+
+S3 · 56%
+Listen and practice.
+
+S1 · 81%
+What should we have for dinner tonight?
+
+S2 · 56%
+How about pasta?
+
+S2 · 35%
+Okay, Google, what time is it?
+
+S2 · 41%
+Aaron, do you know what time it is?
+
+S2 · 38%
+Aaron, do you know what time it is?
+
+S2 · 45%
+Aaron Yeager
+
+S2 · 42%
+Listen to me, boy. I need to do something.
+
+S3 · 33%
+*clap*
+
+Okay.
+
+S3 · 41%
+*thud*
+
+S2 · 47%
+Hey Google, what time is it?
+
+S3 · 53%
+*Rainful music* thank you.
+
+S4 · 37%
+Thank you.
+
+S3 · 58%
+The King of the King
+
+S1 · 47%
+*Rain* i'm going to go.
+
+S1 · 56%
+you i'm going to go to the next one.
+
+S4 · 52%
+I'm going to go. I'm going to go. I'm going to go.
+
+S1 · 58%
+Thank you.
+
+S4 · 52%
+Thank you.
+
+S1 · 40%
+This beach looks perfectly clean, but watch what happened
+
+S3 · 71%
+when this robot gets to work. As it drives across the sand. It sifts through
+
+S3 · 61%
+the top layer, pulling out trash that's buried out of sight. Cigarette buds, plastic fragments,
+bottle caps, and other litter most people never notice. It's fully electric, remotely
+controlled, and can clean thousands of square meters every hour. So while the beach looks clean
+on the surface, this robot is finding the pollution hiding under
+
+S2 · 34%
+underneath.
+
+S3 · 73%
+So
+
+Ignored (no wake): Sounds good. Do we have everything we need?
+Ignored (no wake): We need more tomatoes.
+Ignored (no wake): I can go to the store.
+Ignored (no wake): Thanks. I'll start prepping the rest.
+Ignored (no wake): Don't forget the garlic bread.
+Ignored (no wake): I won't.
+Ignored (no wake): at the dentist.
+Ignored (no wake): Listen and practice.
+Ignored (no wake): I have a three p...
+Ignored (no wake): Hey, can you hear me?
+Ignored (no wake): Okay, you call. What time is it?
+Command: «Okay Google,» what time is it?   (okay google 1.00)
+Command: «Hey, Yeager,» what time is it?   (hey jaeger 1.00)
+Ignored (no wake): Okay, listen, I need you to help me.
+Ignored (no wake): Hmm.
+Ignored (no wake): My wife told me she was gonna jump in the shower.
+Ignored (no wake): at your age. I think it's better if
+Ignored (no wake): You just stand.
+Ignored (no wake): Bye, wife.
+Ignored (no wake): -
+Ignored (no wake): Thank you.
+Ignored (no wake): Congratulations.
+Ignored (no wake): So I'm going to be here. I'm going to be here. I'm going to be here.
+Ignored (no wake): I'm sorry.
+Ignored (no wake): *Rain*
+Ignored (no wake): Yeah.
+Ignored (no wake): *Rain*
+Ignored (no wake): Oh, she's in love.
+Ignored (no wake): Go!
+Ignored (no wake): Yes.
+Ignored (no wake): The bottom of the bar is the first one.
+Ignored (no wake): -
+Ignored (no wake): Yeah, it was an intense experience.
+Ignored (no wake): Testing, one, two, three.
+Ignored (no wake): SubmittedTrans
+Ignored (no wake): script.
+Ignored (no wake): and then
+Ignored (no wake): incoming previewing
+Ignored (no wake): Okay.
+Ignored (no wake): Thank you.
+Ignored (no wake): things
+Ignored (no wake): somewhere
+Ignored (no wake): and point in
+Ignored (no wake): Thank you.
+Ignored (no wake): I don't know about...
+Ignored (no wake): All right.
+Ignored (no wake): -
+Ignored (no wake): -
+Ignored (no wake): Okay.

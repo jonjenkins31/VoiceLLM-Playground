@@ -1,0 +1,62 @@
+{"t": 1788130629.856085, "app": "command_halfduplex", "kind": "startup", "text": "", "microphone": "HD Pro Webcam C920", "device": 3, "noise_floor": 0.006922, "speech_threshold": 0.014922, "stt": "medium.en", "live_stt": false, "endpoint_ms": 500}
+{"t": 1788130637.174649, "app": "command_halfduplex", "kind": "heard", "text": "and saving and enjoying life now.", "speech_ms": 1560, "endpoint_wait_ms": 510, "stt_ms": 460.0, "peak_rms": 0.116775}
+{"t": 1788130637.175221, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "and saving and enjoying life now."}
+{"t": 1788130640.4774988, "app": "command_halfduplex", "kind": "heard", "text": "I allocate a portion of my income for fun money.", "speech_ms": 2070, "endpoint_wait_ms": 510, "stt_ms": 464.7, "peak_rms": 0.125373}
+{"t": 1788130640.47772, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "I allocate a portion of my income for fun money."}
+{"t": 1788130643.8371909, "app": "command_halfduplex", "kind": "heard", "text": "Have you considered speaking with a financial advisor?", "speech_ms": 1980, "endpoint_wait_ms": 510, "stt_ms": 466.3, "peak_rms": 0.104712}
+{"t": 1788130643.83743, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Have you considered speaking with a financial advisor?"}
+{"t": 1788130645.072505, "app": "command_halfduplex", "kind": "heard", "text": "I thought about it.", "speech_ms": 690, "endpoint_wait_ms": 510, "stt_ms": 381.4, "peak_rms": 0.105996}
+{"t": 1788130645.072729, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "I thought about it."}
+{"t": 1788130649.107224, "app": "command_halfduplex", "kind": "heard", "text": "Do you have any tips for reducing unnecessary expenses?", "speech_ms": 2460, "endpoint_wait_ms": 510, "stt_ms": 454.4, "peak_rms": 0.186923}
+{"t": 1788130649.107459, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Do you have any tips for reducing unnecessary expenses?"}
+{"t": 1788130653.589921, "app": "command_halfduplex", "kind": "heard", "text": "I review my subscriptions regularly and meal plan to reduce food.", "speech_ms": 2880, "endpoint_wait_ms": 510, "stt_ms": 496.1, "peak_rms": 0.119959}
+{"t": 1788130653.590189, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "I review my subscriptions regularly and meal plan to reduce food."}
+{"t": 1788130709.437258, "app": "command_halfduplex", "kind": "heard", "text": "[BLANK_AUDIO]", "speech_ms": 5850, "endpoint_wait_ms": 510, "stt_ms": 425.0, "peak_rms": 0.037529}
+{"t": 1788130709.437515, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "[BLANK_AUDIO]"}
+{"t": 1788130781.876052, "app": "command_halfduplex", "kind": "heard", "text": "[BLANK_AUDIO]", "speech_ms": 720, "endpoint_wait_ms": 510, "stt_ms": 442.4, "peak_rms": 0.14997}
+{"t": 1788130781.876394, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "[BLANK_AUDIO]"}
+{"t": 1788130801.914722, "app": "command_halfduplex", "kind": "startup", "text": "", "microphone": "HD Pro Webcam C920", "device": 3, "noise_floor": 0.007002, "speech_threshold": 0.015002, "stt": "medium.en", "live_stt": false, "endpoint_ms": 500}
+{"t": 1788130808.437793, "app": "command_halfduplex", "kind": "heard", "text": "Wanna have a monthly budget check-in?", "speech_ms": 1350, "endpoint_wait_ms": 510, "stt_ms": 500.1, "peak_rms": 0.095302}
+{"t": 1788130808.4380841, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Wanna have a monthly budget check-in?"}
+{"t": 1788130815.1796942, "app": "command_halfduplex", "kind": "heard", "text": "Conversation 77 Budgeting Tips", "speech_ms": 2160, "endpoint_wait_ms": 510, "stt_ms": 403.0, "peak_rms": 0.128833}
+{"t": 1788130815.179887, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Conversation 77 Budgeting Tips"}
+{"t": 1788130817.867836, "app": "command_halfduplex", "kind": "heard", "text": "Listen and practice.", "speech_ms": 690, "endpoint_wait_ms": 510, "stt_ms": 392.5, "peak_rms": 0.106458}
+{"t": 1788130817.868062, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Listen and practice."}
+{"t": 1788130821.1674602, "app": "command_halfduplex", "kind": "heard", "text": "What's your best budgeting tip?", "speech_ms": 1200, "endpoint_wait_ms": 510, "stt_ms": 452.4, "peak_rms": 0.112416}
+{"t": 1788130821.1676989, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "What's your best budgeting tip?"}
+{"t": 1788130826.379592, "app": "command_halfduplex", "kind": "heard", "text": "I used the 50/30/20 rule. 50% needs.", "speech_ms": 2880, "endpoint_wait_ms": 510, "stt_ms": 503.8, "peak_rms": 0.128412}
+{"t": 1788130826.37982, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "I used the 50/30/20 rule. 50% needs."}
+{"t": 1788130827.7414882, "app": "command_halfduplex", "kind": "heard", "text": "30% wants.", "speech_ms": 810, "endpoint_wait_ms": 510, "stt_ms": 366.3, "peak_rms": 0.104219}
+{"t": 1788130827.741708, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "30% wants."}
+{"t": 1788130829.243115, "app": "command_halfduplex", "kind": "heard", "text": "20% savings.", "speech_ms": 600, "endpoint_wait_ms": 510, "stt_ms": 367.8, "peak_rms": 0.128491}
+{"t": 1788130829.243436, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "20% savings."}
+{"t": 1788130831.023892, "app": "command_halfduplex", "kind": "heard", "text": "How do you budget?", "speech_ms": 690, "endpoint_wait_ms": 510, "stt_ms": 408.6, "peak_rms": 0.104698}
+{"t": 1788130831.024169, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "How do you budget?"}
+{"t": 1788130833.803599, "app": "command_halfduplex", "kind": "heard", "text": "I track every expense in a spreadsheet.", "speech_ms": 1380, "endpoint_wait_ms": 510, "stt_ms": 423.4, "peak_rms": 0.126433}
+{"t": 1788130833.803796, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "I track every expense in a spreadsheet."}
+{"t": 1788130836.165092, "app": "command_halfduplex", "kind": "heard", "text": "Have you tried any budgeting apps?", "speech_ms": 1470, "endpoint_wait_ms": 510, "stt_ms": 449.2, "peak_rms": 0.125346}
+{"t": 1788130836.16534, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Have you tried any budgeting apps?"}
+{"t": 1788130838.268148, "app": "command_halfduplex", "kind": "heard", "text": "Yes, I use myth.", "speech_ms": 810, "endpoint_wait_ms": 510, "stt_ms": 451.8, "peak_rms": 0.10853}
+{"t": 1788130838.268565, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Yes, I use myth."}
+{"t": 1788130841.152107, "app": "command_halfduplex", "kind": "heard", "text": "It's great for categorizing expenses.", "speech_ms": 1500, "endpoint_wait_ms": 510, "stt_ms": 452.1, "peak_rms": 0.104523}
+{"t": 1788130841.152308, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "It's great for categorizing expenses."}
+{"t": 1788130843.7318, "app": "command_halfduplex", "kind": "heard", "text": "How do you handle unexpected costs?", "speech_ms": 1380, "endpoint_wait_ms": 510, "stt_ms": 455.8, "peak_rms": 0.12675}
+{"t": 1788130843.7321, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "How do you handle unexpected costs?"}
+{"t": 1788130846.900955, "app": "command_halfduplex", "kind": "heard", "text": "I have a separate miscellaneous fund.", "speech_ms": 1740, "endpoint_wait_ms": 510, "stt_ms": 444.9, "peak_rms": 0.149107}
+{"t": 1788130846.901626, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "I have a separate miscellaneous fund."}
+{"t": 1788130849.5764291, "app": "command_halfduplex", "kind": "heard", "text": "Do you find it hard to stick to your budget?", "speech_ms": 1560, "endpoint_wait_ms": 510, "stt_ms": 478.1, "peak_rms": 0.156452}
+{"t": 1788130849.576641, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Do you find it hard to stick to your budget?"}
+{"t": 1788130853.133769, "app": "command_halfduplex", "kind": "heard", "text": "Sometimes, especially for social activities.", "speech_ms": 1680, "endpoint_wait_ms": 510, "stt_ms": 436.7, "peak_rms": 0.109603}
+{"t": 1788130853.1340091, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "Sometimes, especially for social activities."}
+{"t": 1788130855.8341708, "app": "command_halfduplex", "kind": "heard", "text": "How do you budget for holidays and gifts?", "speech_ms": 1530, "endpoint_wait_ms": 510, "stt_ms": 438.0, "peak_rms": 0.086982}
+{"t": 1788130855.834462, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "How do you budget for holidays and gifts?"}
+{"t": 1788130858.4896069, "app": "command_halfduplex", "kind": "heard", "text": "I save a little each month for those.", "speech_ms": 1470, "endpoint_wait_ms": 510, "stt_ms": 453.7, "peak_rms": 0.134191}
+{"t": 1788130858.489851, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "I save a little each month for those."}
+{"t": 1788130866.07008, "app": "command_halfduplex", "kind": "heard", "text": "[BLANK_AUDIO]", "speech_ms": 330, "endpoint_wait_ms": 510, "stt_ms": 414.2, "peak_rms": 0.120356}
+{"t": 1788130866.070743, "app": "command_halfduplex", "kind": "ignored_no_wake", "text": "[BLANK_AUDIO]"}
+{"t": 1788130897.161247, "app": "command_halfduplex", "kind": "stt_empty", "text": "", "speech_ms": 360, "endpoint": "silence"}
+{"t": 1788150034.995127, "app": "02_command_halfduplex", "kind": "startup", "text": "", "microphone": "HD Pro Webcam C920", "device": 3, "noise_floor": 0.007925, "speech_threshold": 0.015925, "stt": "medium.en", "live_stt": false, "endpoint_ms": 500}
+{"t": 1788150038.486471, "app": "02_command_halfduplex", "kind": "heard", "text": "Hello, can you hear me?", "speech_ms": 600, "endpoint_wait_ms": 510, "stt_ms": 466.8, "peak_rms": 0.079596}
+{"t": 1788150038.486727, "app": "02_command_halfduplex", "kind": "ignored_no_wake", "text": "Hello, can you hear me?"}
+{"t": 1788150043.06328, "app": "02_command_halfduplex", "kind": "heard", "text": "Casting 1, 2, 3.", "speech_ms": 510, "endpoint_wait_ms": 510, "stt_ms": 425.4, "peak_rms": 0.044225}
+{"t": 1788150043.063478, "app": "02_command_halfduplex", "kind": "ignored_no_wake", "text": "Casting 1, 2, 3."}

@@ -1,0 +1,16 @@
+Ignored (no wake): on the area.
+Ignored (no wake): Are utilities included in the rent?
+Ignored (no wake): Some places include utilities, but it's best to ask each landlord.
+Ignored (no wake): What documents do I need to apply? You'll need proof of income, a credit check, and references.
+Ignored (no wake): How long does the application process take?
+Ignored (no wake): Usually, it takes about a week.
+Ignored (no wake): Can I negotiate the rent price?
+Ignored (no wake): Sometimes, but it depends on the landlord.
+Ignored (no wake): Is there a security deposit required?
+Ignored (no wake): Yes, typically one month's rent as a deposit. Are pets allowed in most departments? It varies. Some places are pet friendly, others are not. Thank you for your help. You're welcome. Good luck with your search.
+Command: Chapter 5, booking a hospital appointment. Listen and practice. I need to book a hospital appointment. Can «you assist» me? Of course. What type of appointment do you need? I need to see a specialist. Which specialist do you need to see? A cardiologist, please. I can check the availability for you. When is the earliest appointment available? The earliest is next Monday at 10 a.m.   (yo assistant 0.80)
+Ignored (no wake): Does that work for you? Yes, that works. What do I need to bring? Please bring your ID, insurance card, and any previous medical records. Is there a copayment required? Yes, depending on your insurance, it could be around $20. Can I reschedule if something comes up? Yes. Please notify us at least 24 hours in advance. Will I get a reminder before appointment?
+Ignored (no wake): Yes, we will send you a reminder via text or email. How long is the appointment expected to last? Typically, around 30 minutes to an hour. Thank you for your assistance.
+Ignored (no wake): You're welcome. See you on Monday. Chapter 6, Consulting About Moving. Listen and practice. I'm planning to move next month.
+Ignored (no wake): Test 1, 2
+Ignored (no wake): three
