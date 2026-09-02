@@ -307,6 +307,15 @@ def converse(mode: str, barge: str, with_vision: bool,
     turn = load_node("para-turn-state-v0")
     wake = load_node("para-wake-spotter-v0")
     fuse = load_node("fusion-context-v0")
+    ecapa = load_node("para-speaker-ecapa-v1")
+    try:
+        ecapa.load()
+        print("[converse] speaker+wake embeddings: ECAPA (trained NN)",
+              flush=True)
+    except Exception as exc:
+        ecapa = None
+        print(f"[converse] ECAPA unavailable ({exc}) — hand fingerprint "
+              f"fallback", flush=True)
     if semantic == "nn":
         print("[converse] semantic channel: TRAINED adapter path "
               "(encoder→adapter→Gemma, no text seam)…", flush=True)
@@ -439,7 +448,24 @@ def converse(mode: str, barge: str, with_vision: bool,
 
     nn_hist: list = []
 
+    def nn_identity(audio, s_out, w_hit):
+        """Trained embeddings replace hand features at the turn seam:
+        ECAPA identity overrides the v0 fingerprint; enrolled wake
+        templates match in the LEARNED space."""
+        if ecapa is None:
+            return s_out, w_hit
+        lab = ecapa.label_turn(audio)
+        if lab["speaker"]:
+            s_out = {**s_out, **lab}
+        if w_hit is None:
+            m = ecapa.wake_match(audio)
+            if m is not None:
+                w_hit = m[0]
+                print(f"  [wake·ecapa] «{m[0]}» sim={m[1]}", flush=True)
+        return s_out, w_hit
+
     def on_utterance_nn_reply(audio, s_out, w_hit):
+        s_out, w_hit = nn_identity(audio, s_out, w_hit)
         """THE OMNI PATH: one model, one generation — audio embeddings in,
         transcript + answer out. Paralinguistic gating first (QbE wake /
         window); text guards run on HEARD afterwards and can discard the
@@ -485,6 +511,7 @@ def converse(mode: str, barge: str, with_vision: bool,
     def on_utterance(audio, s_out, w_hit):
         if nn is not None and reply_mode == "nn":
             return on_utterance_nn_reply(audio, s_out, w_hit)
+        s_out, w_hit = nn_identity(audio, s_out, w_hit)
         if nn is not None:
             text, _nn_metrics = nn.transcribe(
                 np.asarray(audio, np.float32).reshape(-1))
@@ -597,11 +624,17 @@ def main() -> int:
                         args.semantic, args.reply)
     if args.enroll:
         name, wav = args.enroll
-        wk = load_node("para-wake-spotter-v0")
         audio = np.concatenate(wav_frames(wav))
+        wk = load_node("para-wake-spotter-v0")
         wk.enroll(name, audio)
-        print(f"enrolled «{name}» from one example "
-              f"({len(audio)/16000:.1f}s) -> weights/templates.npz")
+        try:
+            ec = load_node("para-speaker-ecapa-v1")
+            ec.load()
+            ec.enroll(name, audio)
+            print(f"enrolled «{name}» in BOTH spaces: hand-feature "
+                  f"(frame-rate latch) + ECAPA (learned, turn-level)")
+        except Exception as exc:
+            print(f"enrolled «{name}» (hand features only — ECAPA: {exc})")
         return 0
     if args.wav:
         run_stream(wav_frames(args.wav), with_stt=not args.no_stt)

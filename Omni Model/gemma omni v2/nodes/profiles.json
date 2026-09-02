@@ -17,7 +17,8 @@
         "semantic-vision-v0",
         "semantic-whisper-v0",
         "text-input-v0",
-        "tts-kokoro-v0"
+        "tts-kokoro-v0",
+        "para-speaker-ecapa-v1"
       ]
     },
     "encoder-bakeoff": {
@@ -36,7 +37,8 @@
         "semantic-vision-v0",
         "semantic-whisper-v0",
         "text-input-v0",
-        "tts-kokoro-v0"
+        "tts-kokoro-v0",
+        "para-speaker-ecapa-v1"
       ]
     },
     "agent-graph-v0": {
@@ -50,7 +52,8 @@
         "semantic-vision-v0",
         "text-input-v0",
         "tts-kokoro-v0",
-        "stock-whisper-medium-stream-bargein-93h"
+        "stock-whisper-medium-stream-bargein-93h",
+        "para-speaker-ecapa-v1"
       ],
       "disabled": [
         "stock-whisper-large-v3-stream-untrained",

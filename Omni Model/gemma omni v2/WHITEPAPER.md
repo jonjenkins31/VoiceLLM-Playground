@@ -248,3 +248,24 @@ Remaining text seam in the entire app: reply text → Kokoro. That is the
 output decoder the forge trains next — and with TTFT at 0.44 s, the
 first-audio gate (<2.0 s; MiniCPM 1.6 s) is now expected to fall to the
 TTS handoff, not the understanding path.
+
+
+## Addendum 2026-09-02 (final) — trained networks mounted for the para channel
+
+Smoke-verified on this machine (ecapa_smoke, all PASS): the parallel
+functions now run on trained networks where trained networks exist:
+
+- **speaker ID**: ECAPA-TDNN via the forge's SpeakerEmbedder/Registry —
+  two synthesized voices separate with perfect purity (S1/S2/S1,
+  conf 1.0) and re-identify across turns.
+- **wake by waveform**: one-shot templates in the LEARNED embedding
+  space — enrolled "hey computer" matches at cosine 0.993; unrelated
+  speech in another voice rejects outright. `--enroll` writes both
+  spaces (hand features remain only as the frame-rate early latch).
+- **turn detection**: the last hand-coded para function. The trained
+  perception heads (81% F1 self-voice-aware barge) already live in the
+  adapter checkpoint; mounting their 25 Hz events into converse gating
+  is the next work order — wiring, not training.
+
+Hand-coded logic survives only as policy (floor policy, dismissal) or as
+the yardstick v0s, exactly per the method.
