@@ -191,11 +191,21 @@ class CascadeWorker(QThread):
         self.text_q.put(text)
 
     def submit_image(self, data_uri: str) -> None:
+        # latest frame wins — a 10 s reply used to queue 10 stale frames and
+        # attach the OLDEST to the next message (review 2026-09-02, #9)
+        with self.image_q.mutex:
+            self.image_q.queue.clear()
         self.image_q.put(data_uri)
 
     @property
     def speaking(self):
         return self.engine.speaking
+
+    def hush(self) -> None:
+        """Force Listen — was a silent no-op (review #10)."""
+        if hasattr(self.engine, "interrupt"):
+            self.engine.interrupt()
+        self._drain_input()
 
     # -- engine events -> Qt signals ----------------------------------------
     #: the left column is what the engine calls things; the right is how the
@@ -265,6 +275,8 @@ class CascadeWorker(QThread):
                 continue
             if self.half_duplex:
                 self.engine.push_audio(frame)
+        if hasattr(self.engine, "shutdown"):
+            self.engine.shutdown()
         self.summary.emit(f"{self._turns} turns · "
                           f"{'half' if self.half_duplex else 'full'} duplex")
         self.status.emit("session ended")

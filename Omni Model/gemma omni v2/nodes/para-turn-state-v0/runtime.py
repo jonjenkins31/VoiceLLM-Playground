@@ -33,6 +33,11 @@ class TurnStateNode:
                 self.in_turn = True
         else:
             self.silence_ms += 30
+            if not self.in_turn and self.silence_ms >= 120:
+                # isolated clicks separated by silence must not sum to the
+                # 300 ms minimum (review 2026-09-02, #7 — ten clicks over
+                # six seconds produced one concatenated "utterance")
+                self.speech_ms = 0
         eot = 0.0
         if self.in_turn and self.silence_ms > 0:
             eot = min(1.0, self.silence_ms / self.hang)

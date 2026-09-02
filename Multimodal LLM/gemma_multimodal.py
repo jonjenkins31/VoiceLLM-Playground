@@ -1791,6 +1791,9 @@ class GemmaMultimodal:
         # lock, so a typed message during duplex speech serializes instead
         # of racing the LLM
         self._respond_lock = threading.Lock()
+        self._shutdown = False
+        self._replay: list = []      # think-period frames, re-ingested in
+                                     # order (review 2026-09-02, #8)
         # rolling conversation memory — the vendored base sent ONE user
         # message per call, so every turn arrived with amnesia ("yeah"
         # meant nothing, stories restarted). Text only: images ride the
@@ -1891,7 +1894,7 @@ class GemmaMultimodal:
         as the final pass, behind one lock, and nothing shown here is ever
         committed: the endpoint flush is still the only writer of record.
         """
-        while True:
+        while not self._shutdown:
             time.sleep(1.0)
             try:
                 self._preview_pass()
@@ -2167,12 +2170,15 @@ class GemmaMultimodal:
     def _ear_loop_quasi(self) -> None:
         while not self._ear_stop.is_set():
             self._tick_hold()
-            try:
-                fr = self._io.q.get(timeout=0.2)
-            except queue.Empty:
-                continue
-            if self.speaking.is_set():
-                continue                    # the speak watcher owns these
+            if self._replay:
+                fr = self._replay.pop(0)
+            else:
+                try:
+                    fr = self._io.q.get(timeout=0.2)
+                except queue.Empty:
+                    continue
+                if self.speaking.is_set():
+                    continue                # the speak watcher owns these
             f1 = fr.reshape(-1)
             self._emit("mic", data=f1)
             self._residue = np.concatenate([self._residue, f1])
@@ -2271,6 +2277,14 @@ class GemmaMultimodal:
         self._last_spoken_at = time.time()
         self.speaking.set()
         io = self._io
+        # frames queued while the LLM was thinking are USER SPEECH heard
+        # before any playback existed — hand them back to the ear loop
+        # instead of letting the barge watcher discard them (review #8)
+        while True:
+            try:
+                self._replay.append(io.q.get_nowait())
+            except queue.Empty:
+                break
         io.clear_barge()
         monitor = BargeMonitor()
         played: list[np.ndarray] = []
@@ -2317,6 +2331,36 @@ class GemmaMultimodal:
                 _SELF_VOICE["until"] = time.time() + SELF_ECHO_WINDOW_S
             self.speaking.clear()
             self._last_spoken_at = time.time()
+
+    def shutdown(self) -> None:
+        """Idempotent teardown — Stop/Start used to leak a whole engine:
+        live ear thread, open duplex device, immortal preview loop (review
+        2026-09-02, #5). Safe to call twice."""
+        self._shutdown = True
+        self._ear_stop.set()
+        t = self._ear_thread
+        if t is not None and t.is_alive():
+            t.join(timeout=1.0)
+        self._ear_thread = None
+        if self._io is not None:
+            try:
+                self._io.interrupt_playback()
+                self._io.__exit__(None, None, None)
+            except Exception:
+                pass
+            self._io = None
+        self.speaking.clear()
+
+    def interrupt(self) -> None:
+        """Force Listen: cut current playback immediately (review #10)."""
+        if self._io is not None:
+            self._io.interrupt_playback()
+        else:
+            try:
+                sd.stop()
+            except Exception:
+                pass
+        self.drain_input()
 
     # -- output 2: audio ---------------------------------------------------
     def _speak(self, text: str) -> None:

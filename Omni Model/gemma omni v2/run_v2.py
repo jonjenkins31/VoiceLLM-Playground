@@ -11,7 +11,9 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import queue
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -150,12 +152,15 @@ def selftest() -> int:
     ok(any(ended), "turn-state channel endpoints speech through silence")
     ok(sum(ended) == 1, "one utterance ends exactly once")
 
+    import tempfile
+    _tmp = Path(tempfile.mkdtemp()) / "templates.npz"
     wk = load_node("para-wake-spotter-v0")
-    wk.templates = {}
+    wk._wfile = lambda: _tmp          # HERMETIC: the selftest once clobbered
+    wk.templates = {}                 # real enrollments (review 2026-09-02 #1)
     phrase = _voice(180, secs=1.0, mod=7.0)      # distinctive cadence
     wk.enroll("test-wake", phrase)
-    ok((HERE / "nodes/para-wake-spotter-v0/weights/templates.npz").exists(),
-       "one-shot enrollment persists a template in the node's own weights")
+    ok(_tmp.exists(),
+       "one-shot enrollment persists — into scratch, never the real weights")
     t, hit = 0.0, None
     for fr in _frames(np.concatenate([np.zeros(16000, np.float32), phrase])):
         t += 0.03
@@ -163,7 +168,10 @@ def selftest() -> int:
         if r.get("wake"):
             hit = r["wake"]
     ok(hit == "test-wake", "the enrolled waveform is spotted — no STT involved")
-    wk2 = load_node("para-wake-spotter-v0")      # fresh instance, loads weights
+    wk2 = load_node("para-wake-spotter-v0")      # fresh instance
+    wk2._wfile = lambda: _tmp
+    wk2.templates = {}
+    wk2._load()                                  # from scratch file only
     t, hit2 = 100.0, None
     for fr in _frames(_voice(95, secs=1.2, mod=1.0)):
         t += 0.03
@@ -286,16 +294,31 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
           f"or type (Enter). Ctrl-C to quit.", flush=True)
 
     state = {"followup": 0.0, "utt": [], "hold": None, "speaking": False,
-             "image": None}
+             "image": None, "pending": [], "last_wake": None}
     q: queue.Queue = queue.Queue()
 
-    def feed(fr, t):
+    def pump(fr, t):
+        """ONE owner for perception events, whoever holds the queue — the
+        playback watcher used to consume endpoints and drop them (review
+        2026-09-02, #4). Endpointed utterances land in state['pending'];
+        only the main loop answers them."""
         s_out = spk.process(fr, t)
         t_out = turn.process(fr, t)
         w_out = wake.process(fr, t)
         if t_out["in_turn"] or t_out["speaking"]:
             state["utt"].append(np.asarray(fr, np.float32).reshape(-1))
-        return s_out, t_out, w_out
+        if w_out.get("wake"):
+            state["last_wake"] = w_out["wake"]
+        if t_out["turn_ended"] and state["utt"]:
+            audio = np.concatenate(state["utt"])
+            state["utt"] = []
+            state["pending"].append((audio, s_out, state["last_wake"]))
+            state["last_wake"] = None
+
+    def drain_pending():
+        while state["pending"] and not state["speaking"]:
+            audio, s_out, w_hit = state["pending"].pop(0)
+            on_utterance(audio, s_out, w_hit)
 
     def speak(reply: str) -> bool:
         state["speaking"] = True
@@ -317,7 +340,7 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
                             fr = io.q.get(timeout=0.05)
                         except queue.Empty:
                             continue
-                        feed(fr.reshape(-1), time.monotonic())
+                        pump(fr.reshape(-1), time.monotonic())
                         if (dxm.BARGE_MODE == "stop" and not stop["barged"]
                                 and mon.feed(fr)):
                             io.interrupt_playback()
@@ -366,12 +389,13 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
         in_win = time.time() < state["followup"]
         print(f"  {rec['context_line']}  {text}", flush=True)
         if state["hold"] and (in_win or hit):
-            text = state["hold"] + " " + text
+            text = state["hold"]["text"] + " " + text
             state["hold"] = None
         if hit is None and not in_win:
             return                              # overheard
         if not rec["complete"] and hit is None:
-            state["hold"] = text                # HOLDING-lite
+            state["hold"] = {"text": text, "rec": rec,
+                             "deadline": time.time() + 8.0}
             print("  [holding — finish your thought]", flush=True)
             return
         if is_dismissal(text):
@@ -390,7 +414,6 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
             callback=lambda ind, n, ti, st: q.put(ind[:, 0].copy()))
         frames_src.start()
     try:
-        last_wake = None
         while True:
             typed = txt.poll()
             if typed:
@@ -400,23 +423,20 @@ def converse(mode: str, barge: str, with_vision: bool) -> int:
                 respond(typed, None, state["image"])
                 state["image"] = None
             src_q = io.q if io is not None else q
+            if (state["hold"]
+                    and time.time() > state["hold"]["deadline"]):
+                h, state["hold"] = state["hold"], None
+                print("  [hold expired — answering]", flush=True)
+                respond(h["text"], h["rec"], None)   # review #6: never leak
             try:
                 fr = src_q.get(timeout=0.2)
             except queue.Empty:
-                if state["hold"] and time.time() > state["followup"]:
-                    pass
+                drain_pending()
                 continue
             if state["speaking"]:
                 continue
-            s_out, t_out, w_out = feed(np.asarray(fr).reshape(-1),
-                                       time.monotonic())
-            if w_out.get("wake"):
-                last_wake = w_out["wake"]
-            if t_out["turn_ended"] and state["utt"]:
-                audio = np.concatenate(state["utt"])
-                state["utt"] = []
-                w_hit, last_wake = last_wake, None
-                on_utterance(audio, s_out, w_hit)
+            pump(np.asarray(fr).reshape(-1), time.monotonic())
+            drain_pending()
     except KeyboardInterrupt:
         print("\nbye", flush=True)
     finally:
