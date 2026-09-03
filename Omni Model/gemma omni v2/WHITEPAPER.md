@@ -285,3 +285,25 @@ false-block either measured case), and full-strength head gating
 (turn_end replacing the envelope, overlap driving barge) is gated on the
 per-head eval against real recorded data — the forge's eval stack, real
 sessions, per-head ROC vs the cascade yardsticks.
+
+
+## Gate scorecard — measured 2026-09-02
+
+| gate | target | measured | verdict |
+|---|---|---|---|
+| time-to-first-audio | < 2.0 s (MiniCPM 1.6 stretch) | **1.38 / 1.47 / 1.64 s** incl. the 500 ms endpoint | **PASS — beats MiniCPM on 2 of 3 turns** |
+| WER clean210 (same harness) | ≤ 2.78 (turbo) | 9.09% | FAIL |
+| WER clean576 | ≤ 1.18 | 5.34% | FAIL |
+| WER AMI | ≤ 26.52 | 69.06% raw / 64.64% gain-normalized | FAIL — and the gain diagnostic proves it is a DISTRIBUTION gap, not level sensitivity |
+| memory/probes | all pass | voice 5/5, text unified (one model, one history) | PASS |
+| wake / speaker | one-shot, learned | ECAPA 0.993 / conf 1.0 | PASS |
+
+**The demo story as of today**: the omni concept is PROVEN on latency and
+architecture — one model, embeddings-native input, trained para heads,
+1.4–1.6 s to first audio — and honestly SHORT on transcription accuracy
+off the training distribution. The training work order that closes it is
+already in-tree: the `stock-whisper-large-v3-stream-untrained` scaffold
+(the stronger encoder turbo uses) + the 600 h campaign with domain mix
+extended toward conversational audio (AMI-like). Numbers to beat:
+2.78 / 1.18 / 26.52. The output speech decoder remains the second
+training campaign. Everything else on the gap list is closed.
