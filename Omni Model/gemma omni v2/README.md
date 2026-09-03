@@ -61,9 +61,14 @@ Ten nodes now: the three series channels (whisper, mmproj vision, typed
 text), the three para heads, fusion (+wpm/+energy for graph-evidence
 guards), llm-gemma, tts-kokoro, and the 48 kHz AEC duplex device.
 
-    python run_v2.py --converse half            # turn-based agent
-    python run_v2.py --converse full --barge stop   # live mic + barge
+    python run_v2.py --converse half            # mic closed while speaking
+    python run_v2.py --converse quasi --barge stop  # open mic + AEC + barge
+    python run_v2.py --converse full            # + streaming: live forming
+                                                #   preview, mid-turn commits
     python run_v2.py --enroll jaeger clip.wav   # one-shot waveform wake
+
+The duplex ladder mirrors the cascade family (01/03/04) tier for tier, so
+the omni graph and the multimodal baseline are compared like for like.
 
 Beat-the-baseline gates live in WHITEPAPER.md — the trained heads replace
 the v0s row by row, never before clearing their number.

@@ -502,11 +502,20 @@ class MlxGemmaAudioTranscriber:
         try:
             self.prefix_ids = self.tokenizer.encode(
                 prefix, add_special_tokens=False)
-            self.suffix_ids = self.tokenizer.encode(
+            # PREFILL the assistant turn with "HEARD:" — with history in
+            # context the model imitates the history's plain-reply shape and
+            # silently drops the two-line format (measured 2026-09-02: every
+            # follow-up turn parsed as heard=""). Forcing the first tokens
+            # pins the format at zero added latency.
+            self.suffix_ids = (self.tokenizer.encode(
                 suffix, add_special_tokens=False)
+                + self.tokenizer.encode("HEARD:", add_special_tokens=False))
             if max_tokens:
                 self.max_tokens = max_tokens
-            return self.transcribe(waveform)
+            raw, met = self.transcribe(waveform)
+            if not raw.lstrip().upper().startswith(("HEARD", "REPLY")):
+                raw = "HEARD:" + raw          # generation excludes the prefill
+            return raw, met
         finally:
             (self.prefix_ids, self.suffix_ids, self.max_tokens) = saved
 

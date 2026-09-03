@@ -234,6 +234,12 @@ def selftest() -> int:
        and not is_stock("please check the calendar", 45),
        "stock artifact guard: density-gated, real speech survives (gap 3)")
 
+    h13, t13 = stream_split(np.zeros(13 * 16000, np.float32))
+    h1, t1 = stream_split(np.zeros(1 * 16000, np.float32))
+    ok(abs(h13.size - 11 * 16000) < 5 and abs(t13.size - 2 * 16000) < 5
+       and h1.size == 0 and t1.size == 16000,
+       "stream_split: long turn commits head, keeps 2s tail; short turn whole")
+
     for good, what in checks:
         print(f"  {'PASS' if good else 'FAIL'}  {what}")
     bad = sum(1 for g, _ in checks if not g)
@@ -312,6 +318,26 @@ def is_garble(rec) -> bool:
     return rec.get("wpm", 0) > 550 and len(rec["text"].split()) >= 5
 
 
+STREAM_COMMIT_S = 12.0       # a single turn longer than this commits its head
+STREAM_KEEP_S = 2.0          # mid-stream and keeps only the tail, so an
+                             # unbounded monologue never grows without limit
+                             # (family 04 lesson). RARE by design: real and
+                             # synthetic speech both carry sub-500 ms pauses,
+                             # so turns almost always endpoint before 12 s —
+                             # this is the safety valve for the ones that do
+                             # not. Verified by selftest, not the live path.
+
+
+def stream_split(audio_16k, keep_s: float = STREAM_KEEP_S):
+    """Split a long in-progress turn into (head_to_commit, tail_to_keep).
+    Pure — the caller transcribes the head and re-seeds the buffer with the
+    tail. Short turns pass through whole (nothing to commit yet)."""
+    keep = int(keep_s * 16000)
+    if audio_16k.size <= keep:
+        return np.zeros(0, np.float32), audio_16k
+    return audio_16k[:-keep], audio_16k[-keep:]
+
+
 def load_trained_semantic():
     """The POINT of this folder: audio -> whisper ENCODER -> trained adapter
     -> Gemma. No text seam, no whisper decoder. The v0 text path exists only
@@ -326,10 +352,12 @@ def load_trained_semantic():
 
 def converse(mode: str, barge: str, with_vision: bool,
              semantic: str = "nn", reply_mode: str = "nn") -> int:
-    """--converse half|full: a functioning agent on the v2 node graph.
+    """--converse half|quasi|full: a functioning agent on the v2 graph.
     Turn-taking lives on the PARALLEL channel (eot_pressure endpoints,
-    QbE wake), the duplex tiers and floor policy come from the verified
-    cascade family. This is the scaffold every trained head drops into."""
+    QbE wake); the duplex ladder mirrors the verified cascade family:
+    half = mic closed while speaking, quasi = open mic + AEC + barge,
+    full = quasi + streaming semantics (forming preview, mid-turn commit).
+    This is the scaffold every trained head drops into."""
     import sounddevice as sd
     spk = load_node("para-speaker-embed-v0")
     turn = load_node("para-turn-state-v0")
@@ -395,15 +423,14 @@ def converse(mode: str, barge: str, with_vision: bool,
         nn.transcribe(np.zeros(16000, np.float32))     # warm the NN path
 
     io = None
-    monitor = None
-    if mode == "full":
+    if mode in ("quasi", "full"):
         dx = importlib.util.spec_from_file_location(
             "node_dx", HERE / "nodes/audio-duplex-io-v0/runtime.py")
         dxm = importlib.util.module_from_spec(dx)
         sys.modules["node_dx"] = dxm
         dx.loader.exec_module(dxm)
         if dxm.pyaec is None:
-            raise SystemExit("pyaec required for --converse full")
+            raise SystemExit("pyaec required for --converse quasi/full")
         dxm.BARGE_MODE = barge
         io = dxm.AudioIO().__enter__()
         monitor_cls = dxm.BargeMonitor
@@ -411,7 +438,8 @@ def converse(mode: str, barge: str, with_vision: bool,
           f"or type (Enter). Ctrl-C to quit.", flush=True)
 
     state = {"followup": 0.0, "utt": [], "hold": None, "speaking": False,
-             "image": None, "pending": [], "last_wake": None}
+             "image": None, "pending": [], "last_wake": None,
+             "committed": [], "preview_s": 0.0}
     q: queue.Queue = queue.Queue()
 
     def pump(fr, t):
@@ -429,6 +457,7 @@ def converse(mode: str, barge: str, with_vision: bool,
         if t_out["turn_ended"] and state["utt"]:
             audio = np.concatenate(state["utt"])
             state["utt"] = []
+            state["preview_s"] = 0.0
             state["pending"].append((audio, s_out, state["last_wake"]))
             state["last_wake"] = None
 
@@ -451,6 +480,13 @@ def converse(mode: str, barge: str, with_vision: bool,
                     q.queue.clear()
             else:                               # FULL: live mic + barge
                 io.clear_barge()
+                io.drain()                       # barge considers audio
+                # DURING playback only — stale frames buffered before the
+                # agent started speaking must not sit ahead of live speech
+                # in the queue, or the watcher spends the whole (short)
+                # playback window draining backlog and never reaches the
+                # real interruption (sim 2026-09-03: barge frames answered
+                # as turns AFTER playback instead of cutting it).
                 mon = monitor_cls()
                 stop = {"x": False, "barged": False}
                 def _watch():
@@ -472,6 +508,7 @@ def converse(mode: str, barge: str, with_vision: bool,
                         break
                     played24.append(ch)
                     io.play_chunk(ch)
+                time.sleep(0.1)
                 while io.is_playing() and not stop["barged"]:
                     time.sleep(0.02)
                 time.sleep(0.1)
@@ -506,17 +543,39 @@ def converse(mode: str, barge: str, with_vision: bool,
         nn_hist.append({"role": "assistant", "content": reply})
         del nn_hist[:-16]
 
+    def answer_text(user_text, rec=None):
+        """ONE text-turn answerer for every non-audio entrance (typed,
+        hold expiry/merge, streamed long turns) — same model, same memory."""
+        if nn is not None and reply_mode == "nn":
+            reply = nn.respond_text(user_text, SYSTEM_PROMPT, nn_hist,
+                                    max_tokens=140)
+            remember(user_text, reply)
+            print(f"  ⏵ agent: {reply}", flush=True)
+            speak(reply)
+            state["followup"] = time.time() + (32.0 if reply.rstrip()
+                                               .endswith("?") else 20.0)
+        else:
+            respond(user_text, rec, None)
+
+    def transcribe_any(audio):
+        a = np.asarray(audio, np.float32).reshape(-1)
+        if nn is not None:
+            t, _ = nn.transcribe(a)
+            return (t or "").strip()
+        return (stt.process(a, time.time())["text"] or "").strip()
+
     def is_self_echo(audio) -> bool:
         """ECAPA self-voice rejection, gap 2: the agent enrolls its OWN
         Kokoro output after each reply and drops sound-alike turns near
         playback (the cascade's thank-you-loop lesson, learned space)."""
         if ecapa is None or state.get("self_vec") is None:
             return False
-        if time.time() - state.get("speak_end", 0.0) > 4.0:
+        dt = time.time() - state.get("speak_end", 0.0)
+        if dt > 4.0:
             return False
         v = ecapa.embed(np.asarray(audio, np.float32).reshape(-1))
-        return (v is not None
-                and float(np.dot(v, state["self_vec"])) >= 0.45)
+        cos = float(np.dot(v, state["self_vec"])) if v is not None else -1.0
+        return v is not None and cos >= 0.45
 
     def nn_identity(audio, s_out, w_hit):
         """Trained embeddings replace hand features at the turn seam:
@@ -544,9 +603,25 @@ def converse(mode: str, barge: str, with_vision: bool,
         window); text guards run on HEARD afterwards and can discard the
         reply (a guard trip costs one wasted generation, measured rare)."""
         in_win = time.time() < state["followup"]
+        if state["committed"]:            # full tier: turn already streamed
+            tail = transcribe_any(audio)
+            full = " ".join(state["committed"] + ([tail] if tail else []))
+            state["committed"] = []
+            if w_hit is None and text_wake(full) is None and not in_win:
+                return                    # overheard monologue
+            print(f"  ⏵ heard (streamed): {full}", flush=True)
+            answer_text(full)
+            return
         if not in_win and w_hit is None:
-            if wake.templates:
-                return                    # QbE-gated: not addressed
+            # QbE wake is ADDITIVE, not authoritative: a miss must NOT
+            # suppress the text-wake fallback. The v0 spotter is crude and
+            # speaker-biased (its own node notes; probe 2026-09-02 measured
+            # best-window edist 0.97–1.9 vs the 0.55 gate — it never fires),
+            # so hard-returning on `wake.templates` made enrollment DISABLE
+            # the more reliable wake path. When w_hit is set (a trained QbE
+            # or ECAPA hit) we never reach here. Otherwise the cheap directed
+            # head rejects clearly-overheard audio; the real addressing
+            # decision (w_hit OR text_wake on the transcript) is the post-gate.
             if heads is not None:
                 # TRAINED addressing: the directed head decides whether
                 # unenrolled speech was meant for us — one cheap trunk
@@ -566,6 +641,9 @@ def converse(mode: str, barge: str, with_vision: bool,
                               system=NN_SYSTEM, history=nn_hist,
                               max_tokens=140)
         heard, reply = parse_heard_reply(raw)
+        if not heard.strip():
+            print("  [unintelligible — dropped]", flush=True)
+            return                        # never hold or answer empty audio
         rec = fuse.process({"text": heard, "speaker": s_out,
                             "turn": {"in_turn": False, "turn_ended": True},
                             "wake": w_hit,
@@ -580,6 +658,12 @@ def converse(mode: str, barge: str, with_vision: bool,
             print(f"  [stock artifact dropped] {heard[:40]}", flush=True)
             return
         hit = w_hit or text_wake(heard)
+        if state["hold"] and (in_win or hit is not None):
+            merged = state["hold"]["text"] + " " + heard
+            state["hold"] = None          # regenerate on the WHOLE thought —
+            print(f"  ⏵ merged: {merged}", flush=True)
+            answer_text(merged)           # one wasted generation, same cost
+            return                        # profile as a guard trip
         if hit is None and not in_win:
             return                        # overheard; reply discarded
         if not rec["complete"] and hit is None:
@@ -589,7 +673,8 @@ def converse(mode: str, barge: str, with_vision: bool,
             return
         remember(heard or "[speech]", reply)
         print(f"  ⏵ agent: {reply}", flush=True)
-        speak(reply)
+        if not speak(reply):
+            print("  ✂ barged", flush=True)
         if is_dismissal(heard):
             state["followup"] = 0.0
             nn_hist.clear()
@@ -650,31 +735,61 @@ def converse(mode: str, barge: str, with_vision: bool,
             if typed:
                 if state["speaking"] and io is not None and barge == "stop":
                     io.interrupt_playback()
+                if typed.strip() == "/quit":
+                    print("bye", flush=True)
+                    break
                 print(f"  you (typed): {typed}", flush=True)
                 if (nn is not None and reply_mode == "nn"
                         and state["image"] is None):
-                    # gap 1: the SAME model and memory as the voice path
-                    reply = nn.respond_text(typed, SYSTEM_PROMPT, nn_hist,
-                                            max_tokens=140)
-                    remember(typed, reply)
-                    print(f"  ⏵ agent: {reply}", flush=True)
-                    speak(reply)
-                    state["followup"] = time.time() + 20.0
+                    answer_text(typed)    # gap 1: SAME model and memory
                 else:
                     respond(typed, None, state["image"])
                     state["image"] = None
             src_q = io.q if io is not None else q
+            if mode == "full" and not state["speaking"] and state["utt"]:
+                buf_s = sum(a.size for a in state["utt"]) / 16000.0
+                if buf_s >= 2.0 and buf_s - state["preview_s"] >= 1.5:
+                    state["preview_s"] = buf_s
+                    ptxt = transcribe_any(np.concatenate(state["utt"]))
+                    if ptxt:
+                        print(f"  ⋯ forming: {ptxt[-70:]}", flush=True)
+                if buf_s >= STREAM_COMMIT_S:          # commit-and-trim
+                    cur = np.concatenate(state["utt"])
+                    head, tail = stream_split(cur)
+                    ctxt = transcribe_any(head) if head.size else ""
+                    if ctxt:
+                        state["committed"].append(ctxt)
+                        print(f"  ▸ committed: {ctxt}", flush=True)
+                    state["utt"][:] = [tail]
+                    state["preview_s"] = STREAM_KEEP_S
             if (state["hold"]
                     and time.time() > state["hold"]["deadline"]):
                 h, state["hold"] = state["hold"], None
-                print("  [hold expired — answering]", flush=True)
-                respond(h["text"], h["rec"], None)   # review #6: never leak
+                if h["text"].strip():
+                    print("  [hold expired — answering]", flush=True)
+                    answer_text(h["text"], h["rec"])  # review #6: never leak
+                else:
+                    print("  [hold expired — nothing held]", flush=True)
+            if state["speaking"]:
+                # The barge watcher inside speak() is the SOLE owner of the
+                # duplex queue during playback. The main loop must NOT race
+                # it for io.q — a stolen-and-discarded frame is one the
+                # BargeMonitor never sees, and enough of them starve barge
+                # detection entirely (sim 2026-09-02: 0 frames reached the
+                # watcher). Half-duplex has no watcher and no io, so its
+                # queue still drains here.
+                if io is not None:
+                    time.sleep(0.02)
+                    continue
+                try:
+                    src_q.get(timeout=0.2)      # half: discard while speaking
+                except queue.Empty:
+                    pass
+                continue
             try:
                 fr = src_q.get(timeout=0.2)
             except queue.Empty:
                 drain_pending()
-                continue
-            if state["speaking"]:
                 continue
             pump(np.asarray(fr).reshape(-1), time.monotonic())
             drain_pending()
@@ -704,8 +819,11 @@ def main() -> int:
     ap.add_argument("--mic", action="store_true")
     ap.add_argument("--no-stt", action="store_true",
                     help="parallel channels only — no whisper load")
-    ap.add_argument("--converse", choices=["half", "full"],
-                    help="run the full agent on the node graph")
+    ap.add_argument("--converse", choices=["half", "quasi", "full"],
+                    help="run the agent on the node graph: half = mic "
+                         "closed while speaking; quasi = open mic + AEC + "
+                         "barge; full = quasi + streaming (live forming "
+                         "preview, long turns commit mid-speech)")
     ap.add_argument("--barge", choices=["stop", "continue"], default="stop")
     ap.add_argument("--vision", action="store_true")
     ap.add_argument("--reply", choices=["nn", "cascade"], default="nn",

@@ -196,7 +196,7 @@ carries EVERY modality and the verified interaction layer:
     output:    llm-gemma-v0 (rolling log = the only memory) → tts-kokoro-v0
     device:    audio-duplex-io-v0 (48 kHz AEC, windowed barge, floor policy)
 
-`run_v2.py --converse half|full` is the functioning agent on this graph:
+`run_v2.py --converse half|quasi|full` is the functioning agent on this graph:
 endpointing comes from the para channel's eot_pressure, addressing prefers
 the WAVEFORM wake (QbE templates; text-wake only as unenrolled fallback),
 HOLDING-lite, farewell-then-close, garble guard — the cascade's behaviors,
@@ -307,3 +307,94 @@ already in-tree: the `stock-whisper-large-v3-stream-untrained` scaffold
 extended toward conversational audio (AMI-like). Numbers to beat:
 2.78 / 1.18 / 26.52. The output speech decoder remains the second
 training campaign. Everything else on the gap list is closed.
+
+
+## Addendum 2026-09-03 — the three-tier duplex ladder, verified vs the baseline
+
+`--converse` now runs the SAME three-tier duplex ladder as the multimodal
+baseline (`gemma_multimodal.py --audio …`), tier for tier, so the omni graph
+and the cascade baseline compare like for like:
+
+| tier | flag | what it adds |
+|---|---|---|
+| half | `--converse half` | mic closed while speaking; wake + follow-up window |
+| quasi | `--converse quasi` | open mic + 48 kHz AEC duplex device + continuous barge watcher + `--barge stop\|continue` |
+| full | `--converse full` | + streaming semantics: a live **forming** preview while the user is still talking, and commit-and-trim so an unbounded monologue never grows without limit |
+
+### Scripted converse campaign (real models, fake audio device) — 27/27
+
+`scratchpad omni_sim.py` drives `run_v2.converse` with a fake `sounddevice`
+(scripted mic, acoustic-echo coupling, playback capture) and real models
+(trained adapter + Gemma + Kokoro + ECAPA), one scenario per behavior:
+
+| session | scenarios | result |
+|---|---|---|
+| half | wake→reply, follow-up at turn-rate, hold→merge, hold→expiry, one-memory across voice+text, farewell-then-close | **12/12** |
+| quasi | wake, **barge cuts playback**, farewell-then-close | **6/6** |
+| barge-continue | overtalk heard, **playback NOT cut** (floor policy = continue) | **4/4** |
+| full | live forming preview while listening, long monologue answered | **5/5** |
+
+Per-turn NN latency in-campaign: **0.67–0.91 s** (TTFT 0.25–0.36 s), holding
+the half-duplex latency contract on the one-model reply path.
+
+### Engine defects the campaign found and fixed (all live-relevant)
+
+1. **Format collapse with history** — with a rolling history in context the
+   one-model reply path silently dropped the `HEARD:/REPLY:` format, so every
+   follow-up parsed as an empty transcript and the agent held→expired→said
+   nothing. Fixed by prefilling the assistant turn with `HEARD:` in
+   `core/mlx_audio_streaming.respond()` (zero added latency).
+2. **Punctuation-only completeness** — the trained adapter transcribes
+   ALL-CAPS with no punctuation, so "ends with . ! ?" judged EVERY spoken turn
+   incomplete and every follow-up paid the 8 s hold. Ported the family's
+   word-level `looks_complete` into `fusion-context-v0`.
+3. **QbE wake suppressed the text fallback** — the pre-gate hard-returned on
+   `wake.templates`, so enrolling a (crude v0) QbE template that never fires
+   made the assistant deaf to the reliable text-wake path. QbE is now
+   ADDITIVE: a miss falls through to directed-head + text-wake.
+4. **Main loop stole barge frames** — during playback the main loop dequeued
+   `io.q` frames *before* the `if speaking: continue` check and discarded
+   them, racing the barge watcher for the same queue. Fixed so the watcher
+   owns the queue during playback.
+5. **Stale queue starved barge** — `speak()` now `io.drain()`s at playback
+   start, so the watcher evaluates audio DURING playback, not backlog buffered
+   before the agent spoke.
+6. **Hold continuation dropped / expiry leaked to 2nd Gemma** — held thoughts
+   now merge with the follow-up and regenerate on the whole thought on the ONE
+   model; empty transcripts are dropped, never held.
+
+### Self-echo and commit-and-trim — proven off the flaky E2E path
+
+- **Self-voice rejection**: measured offline — the agent's own voice through
+  the playback-capture path matches its ECAPA self-vector at **cosine 0.91**
+  (dropped); a different-voice user turn falls below the 0.45 gate (kept).
+  (The E2E round-trip is not used: the fake device's crude resampling mangles
+  ECAPA features, and true 48 kHz resampling per frame starves the threads.)
+- **Commit-and-trim**: the 12 s long-turn safety valve is extracted to a pure
+  `stream_split()` and covered by `run_v2 --selftest` (17/17). It rarely fires
+  live: real and synthetic speech both carry sub-500 ms pauses, so turns
+  almost always endpoint before 12 s.
+
+### Parity vs the multimodal baseline
+
+| capability | `gemma_multimodal` (cascade baseline) | `gemma omni v2 --converse` |
+|---|---|---|
+| half / quasi / full duplex | ✓ (`--audio plain·structured·quasi·full`) | ✓ (`half·quasi·full`), campaign 27/27 |
+| barge `stop`\|`continue` floor policy | ✓ | ✓ |
+| speaker ID | pitch fingerprint | **ECAPA (learned)** |
+| wake | text + waveform | QbE waveform + text fallback |
+| HOLDING incomplete-turn | ✓ | ✓ (+ continuation merge) |
+| self-voice echo reject | fingerprint | **ECAPA, cosine 0.91** |
+| stock / garble guards | ✓ | ✓ |
+| vision (mmproj) + typed text | ✓ | ✓ |
+| memory | rolling log | one model, ONE history across voice+text |
+| **input → LLM** | **TEXT transcript seam** | **NN audio embeddings, no text seam** |
+| **reply** | **second Gemma** | **same Gemma, one generation** |
+| per-turn latency | ~5.5 s cascade | **0.67–0.91 s** |
+| recognition accuracy on hard audio | turbo-class | **behind** — the training gap above |
+
+Reading: as a running agent the omni graph now MATCHES the baseline across the
+whole duplex ladder and BEATS it on the two things the architecture promised —
+no text seam on the way in, one model on the way out — at a fraction of the
+latency. It stays behind on exactly one axis, recognition accuracy off the
+training distribution, which is the training work order, not a wiring gap.

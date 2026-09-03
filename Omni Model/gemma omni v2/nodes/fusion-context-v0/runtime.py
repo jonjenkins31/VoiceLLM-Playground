@@ -3,9 +3,37 @@
 tokens through a separately trained projection into Gemma."""
 import datetime
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+# Family looks_complete lesson, ported: the trained adapter transcribes
+# AMI-style — ALL CAPS, no punctuation — so "ends with . ! ?" judged EVERY
+# spoken turn incomplete and every follow-up paid the 8 s hold (sim
+# 2026-09-02). Punctuation completes a turn when present; when absent the
+# WORDS decide: only a hanging connector/article tail marks a thought
+# unfinished. This is the latency contract: complete turns reply at
+# turn rate.
+_HANG_TAIL = {
+    "and", "or", "but", "of", "the", "a", "an", "to", "with", "in", "on",
+    "at", "for", "by", "so", "because", "if", "then", "is", "are", "was",
+    "were", "my", "your", "their", "his", "her", "its", "our", "that",
+    "which", "who", "whose", "when", "while", "than", "versus", "about",
+    "into", "from", "very", "really", "quite", "plus", "minus", "um", "uh",
+}
+
+
+def looks_complete(text: str) -> bool:
+    t = text.strip()
+    if not t:
+        return False
+    if t.endswith((".", "!", "?")):
+        return True
+    if t.endswith((",", ":", ";", "-")):
+        return False
+    words = re.sub(r"[^a-z0-9' ]+", " ", t.lower()).split()
+    return bool(words) and words[-1] not in _HANG_TAIL
 
 
 class FusionNode:
@@ -30,7 +58,7 @@ class FusionNode:
             "still_speaking": bool(turn.get("in_turn") and
                                    not turn.get("turn_ended")),
             "wake": wake,
-            "complete": text.strip().endswith((".", "!", "?")),
+            "complete": looks_complete(text),
             "iso_time": datetime.datetime.now().isoformat(timespec="seconds"),
         }
         bits = [f"speaker=S{rec['speaker']}",

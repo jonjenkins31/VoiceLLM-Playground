@@ -12,3 +12,8 @@ app/_minicpm_runtime/
 artifacts/*.npy
 artifacts/*.npz
 artifacts/**/*.log
+
+# runtime artifacts — enrolled wake/speaker templates and live node stats
+nodes/*/weights/*.npz
+nodes/*/stats/
+tests/simcache/
