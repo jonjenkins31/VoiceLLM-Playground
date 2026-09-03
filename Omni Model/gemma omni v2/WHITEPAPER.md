@@ -269,3 +269,19 @@ functions now run on trained networks where trained networks exist:
 
 Hand-coded logic survives only as policy (floor policy, dismissal) or as
 the yardstick v0s, exactly per the method.
+
+
+## Addendum 2026-09-02 (heads mount) — trained perception heads live, calibration pending
+
+`para-perception-heads-v1` mounts the checkpoint's five per-frame heads on
+the shared trunk (one 0.25–0.29 s pass, no second model). Smoke, synthetic
+audio: **speaker_change correctly localized a two-voice boundary**
+(frames 55–63 at the clip midpoint); every head ranked in the right
+direction (directed: addressed 0.602 > overheard 0.549; overlap highest
+on the mixed clip at 0.975) — but margins are thin because Kokoro speech
+is out-of-distribution for heads trained on real room audio. Therefore:
+the converse `directed` gate runs CONSERVATIVE (< 0.35 blocks; cannot
+false-block either measured case), and full-strength head gating
+(turn_end replacing the envelope, overlap driving barge) is gated on the
+per-head eval against real recorded data — the forge's eval stack, real
+sessions, per-head ROC vs the cascade yardsticks.

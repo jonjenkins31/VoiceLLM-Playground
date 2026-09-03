@@ -218,6 +218,17 @@ def selftest() -> int:
     ok(h2 == "" and rp2 == "just an answer with no format",
        "format miss degrades to reply-only, never crashes")
 
+    hspec = importlib.util.spec_from_file_location(
+        "heads_math", HERE / "nodes/para-perception-heads-v1/runtime.py")
+    hmod = importlib.util.module_from_spec(hspec)
+    hspec.loader.exec_module(hmod)
+    summ = hmod.summarize_heads({
+        "directed": np.full(20, 3.0), "turn_end": np.linspace(-4, 4, 20),
+        "overlap": np.full(20, -5.0), "speaker_change": np.full(20, -5.0)})
+    ok(summ["directed_p"] > 0.9 and summ["turn_end_p"] > 0.9
+       and summ["overlap_p"] < 0.05 and summ["speaker_change_frames"] == [],
+       "head pooling math: confident logits -> confident probabilities")
+
     for good, what in checks:
         print(f"  {'PASS' if good else 'FAIL'}  {what}")
     bad = sum(1 for g, _ in checks if not g)
@@ -321,10 +332,26 @@ def converse(mode: str, barge: str, with_vision: bool,
               "(encoder→adapter→Gemma, no text seam)…", flush=True)
         nn = load_trained_semantic()
         stt = None
+        try:
+            hspec = importlib.util.spec_from_file_location(
+                "node_heads",
+                HERE / "nodes/para-perception-heads-v1/runtime.py")
+            hm = importlib.util.module_from_spec(hspec)
+            sys.modules["node_heads"] = hm
+            hspec.loader.exec_module(hm)
+            heads = hm.build(transcriber=nn)
+            print("[converse] perception heads: TRAINED (directed / "
+                  "turn_end / overlap / speaker_change on the trunk)",
+                  flush=True)
+        except Exception as exc:
+            heads = None
+            print(f"[converse] perception heads unavailable: {exc}",
+                  flush=True)
     else:
         print("[converse] semantic channel: TEXT FALLBACK (whisper decoder) "
               "— not the omni path", flush=True)
         nn = None
+        heads = None
         stt = load_node("semantic-whisper-v0")
     llm = None                     # loaded LAZILY: nn-reply voice turns
                                    # never need the second Gemma (~5 GB);
@@ -471,8 +498,24 @@ def converse(mode: str, barge: str, with_vision: bool,
         window); text guards run on HEARD afterwards and can discard the
         reply (a guard trip costs one wasted generation, measured rare)."""
         in_win = time.time() < state["followup"]
-        if not in_win and w_hit is None and wake.templates:
-            return                        # QbE-gated: not addressed
+        if not in_win and w_hit is None:
+            if wake.templates:
+                return                    # QbE-gated: not addressed
+            if heads is not None:
+                # TRAINED addressing: the directed head decides whether
+                # unenrolled speech was meant for us — one cheap trunk
+                # pass instead of a wasted full generation
+                hp = heads.analyze(audio)
+                # CONSERVATIVE threshold: smoke 2026-09-02 measured thin
+                # margins on synthetic audio (addressed 0.602 vs overheard
+                # 0.549 — right direction, weak calibration; the heads were
+                # trained on real room audio). 0.35 cannot false-block
+                # either measured case; full-strength gating is gated on
+                # the per-head eval against real data.
+                if hp.get("directed_p", 1.0) < 0.35:
+                    print(f"  [overheard · directed_p="
+                          f"{hp.get('directed_p')}]", flush=True)
+                    return
         raw, met = nn.respond(np.asarray(audio, np.float32).reshape(-1),
                               system=NN_SYSTEM, history=nn_hist,
                               max_tokens=140)
