@@ -245,7 +245,7 @@ run on HEARD post-generation and may discard a reply — one wasted
 generation per guard trip, the honest cost of understanding without text.
 
 Remaining text seam in the entire app: reply text → Kokoro. That is the
-output decoder the forge trains next — and with TTFT at 0.44 s, the
+output decoder the training stack trains next — and with TTFT at 0.44 s, the
 first-audio gate (<2.0 s; MiniCPM 1.6 s) is now expected to fall to the
 TTS handoff, not the understanding path.
 
@@ -255,7 +255,7 @@ TTS handoff, not the understanding path.
 Smoke-verified on this machine (ecapa_smoke, all PASS): the parallel
 functions now run on trained networks where trained networks exist:
 
-- **speaker ID**: ECAPA-TDNN via the forge's SpeakerEmbedder/Registry —
+- **speaker ID**: ECAPA-TDNN via the training stack's SpeakerEmbedder/Registry —
   two synthesized voices separate with perfect purity (S1/S2/S1,
   conf 1.0) and re-identify across turns.
 - **wake by waveform**: one-shot templates in the LEARNED embedding
@@ -283,7 +283,7 @@ is out-of-distribution for heads trained on real room audio. Therefore:
 the converse `directed` gate runs CONSERVATIVE (< 0.35 blocks; cannot
 false-block either measured case), and full-strength head gating
 (turn_end replacing the envelope, overlap driving barge) is gated on the
-per-head eval against real recorded data — the forge's eval stack, real
+per-head eval against real recorded data — the training stack's eval stack, real
 sessions, per-head ROC vs the cascade yardsticks.
 
 
