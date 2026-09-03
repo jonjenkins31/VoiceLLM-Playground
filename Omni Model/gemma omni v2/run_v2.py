@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from scipy.signal import resample_poly
 
 HERE = Path(__file__).resolve().parent
 FRAME = 480                                   # 30 ms at 16 kHz
@@ -229,6 +230,10 @@ def selftest() -> int:
        and summ["overlap_p"] < 0.05 and summ["speaker_change_frames"] == [],
        "head pooling math: confident logits -> confident probabilities")
 
+    ok(is_stock("Thank you.", 45) and not is_stock("Thank you.", 150)
+       and not is_stock("please check the calendar", 45),
+       "stock artifact guard: density-gated, real speech survives (gap 3)")
+
     for good, what in checks:
         print(f"  {'PASS' if good else 'FAIL'}  {what}")
     bad = sum(1 for g, _ in checks if not g)
@@ -288,6 +293,18 @@ def text_wake(text: str):
 def is_dismissal(text: str) -> bool:
     t = " ".join(text.lower().split())
     return any(d in t for d in _DISMISS)
+
+
+_STOCK = {"thank you", "thanks", "thank you for watching",
+          "thanks for watching", "you", "bye", "okay", "thank you bye",
+          "good luck"}
+
+
+def is_stock(heard: str, wpm) -> bool:
+    """Whisper-family silence artifact, gap 3: stock phrases at implausibly
+    low density are residue, not speech (family lesson, live-verified)."""
+    t = " ".join(heard.lower().split()).strip(" .!?")
+    return t in _STOCK and (wpm or 0) < 80
 
 
 def is_garble(rec) -> bool:
@@ -362,6 +379,7 @@ def converse(mode: str, barge: str, with_vision: bool,
         if llm is None:
             llm = load_node("llm-gemma-v0")
             llm.load(vis.handler)
+            llm.history = nn_hist          # ONE memory across models (gap 1)
         return llm
     tts = load_node("tts-kokoro-v0")
     txt = load_node("text-input-v0")
@@ -422,9 +440,11 @@ def converse(mode: str, barge: str, with_vision: bool,
     def speak(reply: str) -> bool:
         state["speaking"] = True
         finished = True
+        played24: list = []
         try:
             if io is None:                      # HALF: device closed
                 for ch in tts.synth(reply):
+                    played24.append(ch)
                     sd.play(ch, 24000); sd.wait()
                 time.sleep(0.1)
                 with q.mutex:
@@ -450,6 +470,7 @@ def converse(mode: str, barge: str, with_vision: bool,
                 for ch in tts.synth(reply):
                     if stop["barged"]:
                         break
+                    played24.append(ch)
                     io.play_chunk(ch)
                 while io.is_playing() and not stop["barged"]:
                     time.sleep(0.02)
@@ -459,6 +480,11 @@ def converse(mode: str, barge: str, with_vision: bool,
                 finished = not stop["barged"]
         finally:
             state["speaking"] = False
+            state["speak_end"] = time.time()
+            if ecapa is not None and played24:
+                a16 = resample_poly(np.concatenate(played24),
+                                    up=2, down=3).astype(np.float32)
+                state["self_vec"] = ecapa.embed(a16)
         return finished
 
     def respond(user_text, rec, image):
@@ -474,6 +500,23 @@ def converse(mode: str, barge: str, with_vision: bool,
                                            .endswith("?") else 20.0)
 
     nn_hist: list = []
+
+    def remember(user_text, reply):
+        nn_hist.append({"role": "user", "content": user_text})
+        nn_hist.append({"role": "assistant", "content": reply})
+        del nn_hist[:-16]
+
+    def is_self_echo(audio) -> bool:
+        """ECAPA self-voice rejection, gap 2: the agent enrolls its OWN
+        Kokoro output after each reply and drops sound-alike turns near
+        playback (the cascade's thank-you-loop lesson, learned space)."""
+        if ecapa is None or state.get("self_vec") is None:
+            return False
+        if time.time() - state.get("speak_end", 0.0) > 4.0:
+            return False
+        v = ecapa.embed(np.asarray(audio, np.float32).reshape(-1))
+        return (v is not None
+                and float(np.dot(v, state["self_vec"])) >= 0.45)
 
     def nn_identity(audio, s_out, w_hit):
         """Trained embeddings replace hand features at the turn seam:
@@ -492,6 +535,9 @@ def converse(mode: str, barge: str, with_vision: bool,
         return s_out, w_hit
 
     def on_utterance_nn_reply(audio, s_out, w_hit):
+        if is_self_echo(audio):
+            print("  [self-voice dropped · ecapa]", flush=True)
+            return
         s_out, w_hit = nn_identity(audio, s_out, w_hit)
         """THE OMNI PATH: one model, one generation — audio embeddings in,
         transcript + answer out. Paralinguistic gating first (QbE wake /
@@ -530,6 +576,9 @@ def converse(mode: str, barge: str, with_vision: bool,
         if is_garble(rec):
             print(f"  [garble dropped] {heard[:60]}", flush=True)
             return
+        if is_stock(heard, rec.get("wpm")):
+            print(f"  [stock artifact dropped] {heard[:40]}", flush=True)
+            return
         hit = w_hit or text_wake(heard)
         if hit is None and not in_win:
             return                        # overheard; reply discarded
@@ -538,9 +587,7 @@ def converse(mode: str, barge: str, with_vision: bool,
                              "deadline": time.time() + 8.0}
             print("  [holding — finish your thought]", flush=True)
             return
-        nn_hist.append({"role": "user", "content": heard or "[speech]"})
-        nn_hist.append({"role": "assistant", "content": reply})
-        del nn_hist[:-16]
+        remember(heard or "[speech]", reply)
         print(f"  ⏵ agent: {reply}", flush=True)
         speak(reply)
         if is_dismissal(heard):
@@ -604,8 +651,18 @@ def converse(mode: str, barge: str, with_vision: bool,
                 if state["speaking"] and io is not None and barge == "stop":
                     io.interrupt_playback()
                 print(f"  you (typed): {typed}", flush=True)
-                respond(typed, None, state["image"])
-                state["image"] = None
+                if (nn is not None and reply_mode == "nn"
+                        and state["image"] is None):
+                    # gap 1: the SAME model and memory as the voice path
+                    reply = nn.respond_text(typed, SYSTEM_PROMPT, nn_hist,
+                                            max_tokens=140)
+                    remember(typed, reply)
+                    print(f"  ⏵ agent: {reply}", flush=True)
+                    speak(reply)
+                    state["followup"] = time.time() + 20.0
+                else:
+                    respond(typed, None, state["image"])
+                    state["image"] = None
             src_q = io.q if io is not None else q
             if (state["hold"]
                     and time.time() > state["hold"]["deadline"]):

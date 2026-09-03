@@ -510,6 +510,47 @@ class MlxGemmaAudioTranscriber:
         finally:
             (self.prefix_ids, self.suffix_ids, self.max_tokens) = saved
 
+    def respond_text(self, text: str, system: str | None = None,
+                     history: tuple | list = (),
+                     max_tokens: int | None = None) -> str:
+        """Text-only generation on the SAME model and history as the audio
+        path — one brain, one memory across modalities. Closes the
+        split-memory gap: typed turns used to run on a second Gemma with
+        its own history."""
+        import mlx.core as mx
+        from mlx_lm.generate import generate_step
+        from mlx_lm.sample_utils import make_logits_processors
+
+        if threading.get_ident() != self._owner_thread:
+            raise RuntimeError(
+                "MLX transcriber must execute on the thread that loaded it")
+        msgs = ([{"role": "system", "content": system}] if system else [])
+        msgs += list(history)
+        msgs += [{"role": "user", "content": text}]
+        rendered = self.tokenizer.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True)
+        ids_list = self.tokenizer.encode(rendered, add_special_tokens=False)
+        ids = mx.array(ids_list, dtype=mx.int32)
+        embeddings = self.model.language_model.model.embed_tokens(
+            ids[None, :])[0]
+        mx.eval(ids, embeddings)
+        processors = make_logits_processors(
+            logit_bias=({t: -1e9 for t in self.thinking_control_ids}
+                        if self.suppress_thinking else None),
+            repetition_penalty=(self.repetition_penalty
+                                if self.repetition_penalty != 1.0 else None),
+            repetition_context_size=self.repetition_context)
+        generated = []
+        for token, _ in generate_step(
+                ids, self.model, input_embeddings=embeddings,
+                max_tokens=max_tokens or self.max_tokens,
+                logits_processors=processors):
+            if token in EOS_IDS:
+                break
+            generated.append(token)
+        return self.tokenizer.decode(
+            generated, skip_special_tokens=True).strip()
+
     def transcribe(self, waveform: np.ndarray) -> tuple[str, dict[str, float | int]]:
         import mlx.core as mx
         from mlx_lm.generate import generate_step
