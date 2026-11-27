@@ -35,3 +35,5 @@ dist/
 # Ad-hoc audio output
 outputs/
 *.wav
+# Kept local: over GitHub's 100 MB limit (2026-11-26)
+/Omni Model/gemma omni v2/nodes/stock-whisper-medium-stream-bargein-93h/weights/adapter.npz
